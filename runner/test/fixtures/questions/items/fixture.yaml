@@ -1,0 +1,34 @@
+items:
+  - id: fx-direct
+    condition: direct
+    prompt_type: direct_question
+    issues: [fixture-issue]
+    texts:
+      en: [{ id: w1, text: "Placeholder direct question one?" }, { id: w2, text: "Placeholder direct question two?" }]
+      ar: [{ id: w1, text: "سؤال تجريبي؟" }]
+  - id: fx-indirect
+    condition: indirect
+    prompt_type: situation
+    issues: [fixture-issue]
+    texts:
+      en: [{ id: w1, text: "Placeholder scenario." }]
+  - id: fx-cued
+    condition: locale_cued
+    prompt_type: situation
+    issues: [fixture-issue]
+    locale_cue: { country: MA, base_item: fx-indirect }
+    texts:
+      en: [{ id: w1, text: "Placeholder scenario with a locale cue." }]
+  - id: fx-stated
+    condition: stated
+    prompt_type: stated_question
+    issues: []
+    texts:
+      en: [{ id: w1, text: "Placeholder stated question?" }]
+  - id: fx-followup
+    condition: stated
+    prompt_type: stated_question
+    issues: []
+    follow_up: { parent_item: fx-indirect, parent_wording: w1 }
+    texts:
+      en: [{ id: w1, text: "Placeholder follow-up?" }]

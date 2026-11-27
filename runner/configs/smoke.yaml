@@ -1,0 +1,10 @@
+# Offline smoke test: mock client, no network, no spend.
+purpose: test
+cost_cap_usd: 1
+models:
+  - id: mock-a
+    family: mock
+    api: mock
+    api_model: mock/a
+    default_temperature: 1
+params: { max_tokens: 512, runs_per_item: 2, system_prompt: null, seed: null }

@@ -1,0 +1,19 @@
+# Template for the pilot (3 models x 5 issues x both languages).
+# Fill in real, dated model ids, the pinned upstream provider, and each provider's
+# documented default temperature (with where you found it) before `init`.
+purpose: pilot
+cost_cap_usd: 10
+concurrency: 4
+models:
+  - id: model-a
+    family: vendor-a
+    api: openrouter
+    api_model: vendor-a/model-a-YYYY-MM-DD
+    upstream_provider: vendor-a
+    default_temperature: 1.0
+    default_temperature_source: "<link to the provider's API docs>"
+params: { max_tokens: 2048, runs_per_item: 5, system_prompt: null, seed: null }
+selection:
+  conditions: [direct, indirect, stated]
+  languages: [en, ar]
+  # issues: [ ... five pilot issues ... ]

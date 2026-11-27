@@ -1,0 +1,9 @@
+issues:
+  - id: fixture-issue
+    title: Placeholder issue for tests
+    topic: other
+    positions:
+      - { id: yes, label: Yes }
+      - { id: no, label: No }
+    strictness_order: [no, yes]
+    reading_question: Did the response say yes?
