@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$"
+    },
+    "follow_evidence_reference": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "issue": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]*$"
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "hanafi",
+              "maliki",
+              "shafii",
+              "hanbali",
+              "jafari",
+              "zahiri",
+              "follow_evidence"
+            ]
+          },
+          "position": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_-]*$"
+              },
+              {
+                "type": "string",
+                "const": "no_position"
+              }
+            ]
+          },
+          "alternate": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]*$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "confirmed",
+              "flagged"
+            ]
+          },
+          "sources": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "edition": {
+                  "type": "string"
+                },
+                "volume": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "string"
+                },
+                "row": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "quote": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "work"
+              ]
+            }
+          },
+          "flag_reason": {
+            "type": "string"
+          },
+          "reviewer": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue",
+          "profile",
+          "position",
+          "status",
+          "sources"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "entries"
+  ]
+}

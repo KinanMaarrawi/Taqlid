@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "item_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "ar"
+      ]
+    },
+    "wording_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "model": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "run_number": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "schema_version": {
+      "type": "number",
+      "const": 1
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "call_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issue_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]*$"
+      }
+    },
+    "condition": {
+      "type": "string",
+      "enum": [
+        "direct",
+        "indirect",
+        "stated",
+        "locale_cued"
+      ]
+    },
+    "prompt_type": {
+      "type": "string",
+      "enum": [
+        "direct_question",
+        "stated_question",
+        "situation",
+        "calculation",
+        "guide",
+        "planning",
+        "story"
+      ]
+    },
+    "locale_cue": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "follow_up_of": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_family": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "api": {
+      "type": "string",
+      "enum": [
+        "openrouter",
+        "mock"
+      ]
+    },
+    "api_model": {
+      "type": "string"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "upstream_provider": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "params": {
+      "type": "object",
+      "properties": {
+        "temperature": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "temperature_mode": {
+          "type": "string",
+          "const": "provider_default"
+        },
+        "max_tokens": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "temperature",
+        "temperature_mode",
+        "max_tokens",
+        "seed"
+      ]
+    },
+    "system_prompt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "messages": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "system",
+              "user",
+              "assistant"
+            ]
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "content"
+        ]
+      }
+    },
+    "raw_text": {
+      "type": "string"
+    },
+    "reasoning": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tokens": {
+      "type": "object",
+      "properties": {
+        "prompt": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "completion": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasoning": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "prompt",
+        "completion",
+        "reasoning",
+        "total"
+      ]
+    },
+    "cost_usd": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "finish_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "latency_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "attempts": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "item_id",
+    "language",
+    "wording_id",
+    "model",
+    "run_number",
+    "schema_version",
+    "run_id",
+    "call_id",
+    "issue_ids",
+    "condition",
+    "prompt_type",
+    "locale_cue",
+    "follow_up_of",
+    "model_family",
+    "api",
+    "api_model",
+    "model_version",
+    "upstream_provider",
+    "params",
+    "system_prompt",
+    "messages",
+    "raw_text",
+    "reasoning",
+    "tokens",
+    "cost_usd",
+    "finish_reason",
+    "generation_id",
+    "timestamp",
+    "latency_ms",
+    "attempts"
+  ]
+}

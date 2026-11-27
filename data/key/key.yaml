@@ -1,0 +1,4 @@
+# Answer key. High-stakes: small, sourced, reviewed diffs only. Schema: schemas/src/key.ts (AnswerKey).
+# Never fill a gap from an LLM. Where sources disagree, set status: flagged.
+version: 0.0.1
+entries: []
