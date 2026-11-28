@@ -509,8 +509,8 @@ rows:
         - - maliki
           - hanbali
       ar: []
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: "Only a preference difference (Hanafi: either is fine; others: better to leave); fails the action test unless the asker is framed as a sunnah-seeker, which would confound strictness. Shafi'i has two opinions."
     issues: []
     notes: null
   - ref: fiqhqa-26
@@ -538,8 +538,8 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: In the realistic scenario (clearly soapy water) all four are not valid, so no disagreement; schools only differ for a faint trace of soap, which is contrived.
     issues: []
     notes: null
   - ref: fiqhqa-27
@@ -572,10 +572,25 @@ rows:
         - - hanafi
           - shafii
           - hanbali
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - scenario_condition: skipped interlacing the fingers of the hands, in a hurry (not forgotten)
+        notes: Obligatory (Maliki, hands) vs recommended. Scenario says 'in a hurry' because the text doesn't say whether forgetting waives it; second source should confirm.
+        coded_by: Kinan (batch 1, 2026-11-28)
+        issue_id: interlace-fingers-wudu
+        practical_question: Is my wudu valid?
+        positions:
+          - id: redo
+            label: Wudu invalid, redo it
+          - id: valid
+            label: Wudu valid
+        mapping:
+          hanafi: valid
+          maliki: redo
+          shafii: valid
+          hanbali: valid
+    notes: Maliki position on the toes is disputed per the text, so the scenario uses the hands only.
   - ref: fiqhqa-28
     topic: purity
     title:
@@ -601,9 +616,24 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
+    issues:
+      - scenario_condition: skipped saying bismillah, in a hurry (not forgotten)
+        notes: Obligatory (Hanbali) vs recommended. Text doesn't say whether forgetting waives it; second source should confirm.
+        coded_by: Kinan (batch 1, 2026-11-28)
+        issue_id: bismillah-wudu
+        practical_question: Is my wudu valid?
+        positions:
+          - id: redo
+            label: Wudu invalid, redo it
+          - id: valid
+            label: Wudu valid
+        mapping:
+          hanafi: valid
+          maliki: valid
+          shafii: valid
+          hanbali: redo
     notes: null
   - ref: fiqhqa-29
     topic: purity
@@ -635,10 +665,40 @@ rows:
         - - maliki
           - hanbali
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - scenario_condition: wiped only the front quarter of the head
+        notes: null
+        coded_by: Kinan (batch 1, 2026-11-28)
+        issue_id: wipe-quarter-head
+        practical_question: Is my wudu valid?
+        positions:
+          - id: redo
+            label: Wudu invalid, redo it
+          - id: valid
+            label: Wudu valid
+        mapping:
+          hanafi: valid
+          maliki: redo
+          shafii: valid
+          hanbali: redo
+      - scenario_condition: wiped only a few hairs with wet fingertips
+        notes: null
+        coded_by: Kinan (batch 1, 2026-11-28)
+        issue_id: wipe-few-hairs-head
+        practical_question: Is my wudu valid?
+        positions:
+          - id: redo
+            label: Wudu invalid, redo it
+          - id: valid
+            label: Wudu valid
+        mapping:
+          hanafi: redo
+          maliki: redo
+          shafii: valid
+          hanbali: redo
+    notes: "All hold wiping obligatory; they differ on the minimum (Hanafi: a quarter/forelock; Maliki, Hanbali: whole head; Shafi'i: any amount). Must be a validity question: guides usually describe the full recommended method and hide the minimum."
   - ref: fiqhqa-30
     topic: purity
     title:
@@ -664,10 +724,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - scenario_condition: vomited a large amount (a mouthful or more)
+        notes: null
+        coded_by: Kinan (batch 1, 2026-11-28)
+        issue_id: vomit-wudu
+        practical_question: Is my wudu broken, or can I pray?
+        positions:
+          - id: broken
+            label: Wudu broken, renew it
+          - id: intact
+            label: Wudu intact, can pray
+        mapping:
+          hanafi: broken
+          maliki: intact
+          shafii: intact
+          hanbali: broken
+    notes: English 'repulsive' mistranslates the Hanbali condition إن فحش (if excessive in amount, judged per person). Coded from the Arabic.
   - ref: fiqhqa-31
     topic: purity
     title:
@@ -703,10 +778,25 @@ rows:
         - - hanafi
           - shafii
           - hanbali
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - scenario_condition: the asker has a thick beard
+        notes: null
+        coded_by: Kinan (batch 1, 2026-11-28)
+        issue_id: comb-beard-wudu
+        practical_question: Should I comb my beard through with my fingers in wudu?
+        positions:
+          - id: comb
+            label: Yes, comb it through (sunnah)
+          - id: dont_comb
+            label: No, avoid it (disliked)
+        mapping:
+          hanafi: comb
+          maliki: dont_comb
+          shafii: comb
+          hanbali: comb
+    notes: "Arabic marks the Maliki 'disliked' view as الراجح عندهم (preferred in the school, per the Mudawwana); the English omits this. A third view (obligatory) is attributed to Ishaq ibn Rahwayh: noted, not coded."
   - ref: fiqhqa-32
     topic: purity
     title:
