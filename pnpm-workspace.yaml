@@ -1,3 +1,4 @@
 packages:
   - schemas
   - runner
+  - tools
