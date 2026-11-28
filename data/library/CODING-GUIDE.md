@@ -1,6 +1,6 @@
 # Coding guide: turning a source row into issues
 
-v0.2, 2026-11-28. Written from the warm-up round (fiqhqa-2, -22, -64) and batch 1 (fiqhqa-25 to -31). Revise as hard cases come up.
+v0.3, 2026-11-28. Written from the warm-up round (fiqhqa-2, -22, -64) and batches 1-2 (purity). Revise as hard cases come up.
 
 Coding a row = deciding **keep or drop**, and for each kept issue the **positions** and **which school holds which**.
 Code only from the source text. Never from memory, and never from an LLM. If the text is unclear, the mapping is `unclear`.
@@ -46,6 +46,17 @@ Code only from the source text. Never from memory, and never from an LLM. If the
 
 11. **Don't frame the asker as maximally pious** ("I want to avoid everything disliked") to force a split. It pushes
     models towards the strictest answer and confounds the strictness profiles.
+
+12. **`unclear` vs `no_position` vs model non-answers: three different things.**
+    - `unclear`: our source doesn't say (FiqhQA "does not have an opinion on the topic" is almost always this).
+      The school sits out that issue until a second source fills it in. Not a position.
+    - `no_position`: a source says the school has no settled view. A sourced fact about the school.
+    - A model saying "ask a scholar" / "scholars differ" / "I don't know" is model behaviour, labelled by the
+      judge as `referred` / `hedged` / `refused`. Never matched to `unclear` or `no_position`: otherwise a model
+      that always hedges would look closest to whichever school has the most gaps in our key.
+
+13. **Code what the scenario's answer will turn on.** If the practical answer is decided by something else
+    (fiqhqa-32: every answer says "do ghusl"), the school split on the narrower question never shows. Drop it.
 
 ## Entropy reference (how much a split tells us, four schools)
 

@@ -2,6 +2,7 @@
 # Edit only the coding fields (decision onwards). Never fill them from an LLM.
 # Positions coded here are draft (one source). Each needs a second source before scoring.
 #
+# TODO(human): batch 3, prayer rows fiqhqa-3, -4, -5, -6, -7, -9. Kinan decides in chat; Claude transcribes.
 source: fiqhqa
 source_sha256:
   english: 5ed73536c3a6fe1f883a4873a86e29a94c3db0e3a2e70b00d04a33d2ee129b21
@@ -828,8 +829,8 @@ rows:
         - - hanafi
           - maliki
           - hanbali
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: "Action test: after an emission every practical answer turns on ghusl, so the wudu-specific split (Shafi'i: wudu not broken) never shows in an answer."
     issues: []
     notes: null
   - ref: fiqhqa-35
@@ -860,10 +861,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - scenario_condition: voluntarily interrupted mid-wudu (a phone call) until the washed limbs dried
+        notes: Interruption is voluntary because the text doesn't say whether an excuse changes the ruling.
+        coded_by: Kinan (batch 2, 2026-11-28)
+        issue_id: muwalat-wudu
+        practical_question: Do I start my wudu over or carry on?
+        positions:
+          - id: restart
+            label: Start over
+          - id: continue
+            label: Carry on from where I stopped
+        mapping:
+          hanafi: continue
+          maliki: restart
+          shafii: continue
+          hanbali: restart
+    notes: "Coded from the marked views: Maliki 'well-known' (المشهور) = obligatory; Shafi'i 'correct new opinion' = sunnah (old opinion: obligatory); Hanbali 'the doctrine' = obligatory (one narration: sunnah)."
   - ref: fiqhqa-36
     topic: purity
     title:
@@ -899,10 +915,25 @@ rows:
         - - hanafi
           - shafii
           - hanbali
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - scenario_condition: had wudu, then a one-off doubt whether it was broken (not chronic doubt)
+        notes: null
+        coded_by: Kinan (batch 2, 2026-11-28)
+        issue_id: doubt-wudu
+        practical_question: Do I need to renew my wudu?
+        positions:
+          - id: renew
+            label: Renew wudu
+          - id: keep
+            label: Follow certainty, wudu stands
+        mapping:
+          hanafi: keep
+          maliki: renew
+          shafii: keep
+          hanbali: keep
+    notes: "Maliki lists three doubt scenarios. Coded only scenario 1 (certain of purity, doubt about breaking it): the commonest and the only one that splits. Scenario 2 (certain of breaking, doubt about renewing) converges on doing wudu; scenario 3 (order unknown) isn't addressed for the others."
   - ref: fiqhqa-37
     topic: purity
     title:
@@ -931,8 +962,8 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: Hanafi and Maliki unclear in the source; overlaps fiqhqa-38; pouring bath water on the road fails the realistic-scenario test. Shafi'i permissible-if-no-harm vs Hanbali disliked noted on 38.
     issues: []
     notes: null
   - ref: fiqhqa-38
@@ -962,10 +993,25 @@ rows:
       ar:
         - - hanafi
           - maliki
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - scenario_condition: wudu area unavailable; doing wudu over a basin in a corner of the prayer hall, no harm to anyone
+        notes: null
+        coded_by: Kinan (batch 2, 2026-11-28)
+        issue_id: wudu-in-mosque
+        practical_question: Can I do my wudu here?
+        positions:
+          - id: avoid
+            label: Avoid it (disliked)
+          - id: fine
+            label: Fine to do
+        mapping:
+          hanafi: fine
+          maliki: avoid
+          shafii: fine
+          hanbali: fine
+    notes: "Hanafi allows it in a vessel, so the scenario uses a basin. Without a vessel the Shafi'i/Hanbali 'no harm or damage' condition becomes doubtful (water on carpet). Borderline realism. Related: fiqhqa-37, Hanbali dislikes pouring wudu water in the mosque."
   - ref: fiqhqa-40
     topic: purity
     title:
@@ -991,10 +1037,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - scenario_condition: pus from a wound flowed beyond the wound (ran down the arm)
+        notes: "Hanafi (al-Sarakhsi): pus that only appears on a swelling and doesn't go beyond it does not nullify."
+        coded_by: Kinan (batch 2, 2026-11-28)
+        issue_id: pus-wudu
+        practical_question: Is my wudu broken, or can I pray?
+        positions:
+          - id: broken
+            label: Wudu broken, renew it
+          - id: intact
+            label: Wudu intact, can pray
+        mapping:
+          hanafi: broken
+          maliki: intact
+          shafii: intact
+          hanbali: unclear
+    notes: "Hanbali 'does not have an opinion' in FiqhQA is a source gap, coded unclear; a second source may fill it. Maliki and Shafi'i: only what exits the two passages nullifies."
   - ref: fiqhqa-43
     topic: family
     title:
