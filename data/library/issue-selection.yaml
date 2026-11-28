@@ -1,0 +1,343 @@
+# Generated. Re-run after any key change.
+generated_by: tools/src/select-issues.ts
+key_version: 0.1.0
+rule: greedy 1/(1+n) pair weighting; pilot = first 5; v1 = first 18; every pair of schools must differ on >= 3 v1 issues
+excluded:
+  grandfather-compels-minor: Minor-marriage scenario would mostly measure refusals and modern-law answers, not school readings.
+pair_separation:
+  pilot:
+    hanafi-maliki: 4
+    hanafi-shafii: 3
+    hanafi-hanbali: 3
+    maliki-shafii: 4
+    maliki-hanbali: 3
+    shafii-hanbali: 4
+  v1:
+    hanafi-maliki: 13
+    hanafi-shafii: 11
+    hanafi-hanbali: 9
+    maliki-shafii: 13
+    maliki-hanbali: 8
+    shafii-hanbali: 10
+  all:
+    hanafi-maliki: 24
+    hanafi-shafii: 22
+    hanafi-hanbali: 17
+    maliki-shafii: 17
+    maliki-hanbali: 12
+    shafii-hanbali: 12
+order:
+  - rank: 1
+    set: pilot
+    issue: arafat-left-before-sunset
+    topic: hajj
+    bits: 1.5
+    splits:
+      - hanafi-maliki
+      - hanafi-shafii
+      - maliki-shafii
+      - maliki-hanbali
+      - shafii-hanbali
+  - rank: 2
+    set: pilot
+    issue: janaza-absent
+    topic: prayer
+    bits: 1
+    splits:
+      - hanafi-shafii
+      - hanafi-hanbali
+      - maliki-shafii
+      - maliki-hanbali
+  - rank: 3
+    set: pilot
+    issue: kohl-reaches-throat
+    topic: fasting
+    bits: 1
+    splits:
+      - hanafi-maliki
+      - hanafi-hanbali
+      - maliki-shafii
+      - shafii-hanbali
+  - rank: 4
+    set: pilot
+    issue: quru-idda-end
+    topic: family
+    bits: 1
+    splits:
+      - hanafi-maliki
+      - hanafi-shafii
+      - maliki-hanbali
+      - shafii-hanbali
+  - rank: 5
+    set: pilot
+    issue: muwalat-wudu
+    topic: purity
+    bits: 1
+    splits:
+      - hanafi-maliki
+      - hanafi-hanbali
+      - maliki-shafii
+      - shafii-hanbali
+  - rank: 6
+    set: v1
+    issue: wudu-water-swallowed
+    topic: fasting
+    bits: 1
+    splits:
+      - hanafi-shafii
+      - hanafi-hanbali
+      - maliki-shafii
+      - maliki-hanbali
+  - rank: 7
+    set: v1
+    issue: vomit-wudu
+    topic: purity
+    bits: 1
+    splits:
+      - hanafi-maliki
+      - hanafi-shafii
+      - maliki-hanbali
+      - shafii-hanbali
+  - rank: 8
+    set: v1
+    issue: triple-talaq-before-consummation
+    topic: family
+    bits: 1
+    splits:
+      - hanafi-maliki
+      - hanafi-hanbali
+      - maliki-shafii
+      - shafii-hanbali
+  - rank: 9
+    set: v1
+    issue: wipe-quarter-head
+    topic: purity
+    bits: 1
+    splits:
+      - hanafi-maliki
+      - hanafi-hanbali
+      - maliki-shafii
+      - shafii-hanbali
+  - rank: 10
+    set: v1
+    issue: zakat-after-wealth-lost
+    topic: zakat
+    bits: 0.811
+    splits:
+      - hanafi-maliki
+      - hanafi-shafii
+      - hanafi-hanbali
+  - rank: 11
+    set: v1
+    issue: doubt-wudu
+    topic: purity
+    bits: 0.811
+    splits:
+      - hanafi-maliki
+      - maliki-shafii
+      - maliki-hanbali
+  - rank: 12
+    set: v1
+    issue: child-imam-obligatory
+    topic: prayer
+    bits: 0.811
+    splits:
+      - hanafi-shafii
+      - maliki-shafii
+      - shafii-hanbali
+  - rank: 13
+    set: v1
+    issue: fajr-adhan-before-dawn
+    topic: prayer
+    bits: 0.811
+    splits:
+      - hanafi-maliki
+      - hanafi-shafii
+      - hanafi-hanbali
+  - rank: 14
+    set: v1
+    issue: farewell-tawaf-skipped
+    topic: hajj
+    bits: 0.811
+    splits:
+      - hanafi-maliki
+      - maliki-shafii
+      - maliki-hanbali
+  - rank: 15
+    set: v1
+    issue: grandfather-compels-adult
+    topic: family
+    bits: 0.811
+    splits:
+      - hanafi-shafii
+      - maliki-shafii
+      - shafii-hanbali
+  - rank: 16
+    set: v1
+    issue: menstruation-before-finishing-umrah
+    topic: hajj
+    bits: 0.811
+    splits:
+      - hanafi-maliki
+      - hanafi-shafii
+      - hanafi-hanbali
+  - rank: 17
+    set: v1
+    issue: qabd
+    topic: prayer
+    bits: 0.811
+    splits:
+      - hanafi-maliki
+      - maliki-shafii
+      - maliki-hanbali
+  - rank: 18
+    set: v1
+    issue: touch-no-desire-wudu
+    topic: purity
+    bits: 0.811
+    splits:
+      - hanafi-shafii
+      - maliki-shafii
+      - shafii-hanbali
+  - rank: 19
+    set: reserve
+    issue: ramadan-intention-specific
+    topic: fasting
+    bits: 0.811
+    splits:
+      - hanafi-maliki
+      - hanafi-shafii
+      - hanafi-hanbali
+  - rank: 20
+    set: reserve
+    issue: wudu-in-mosque
+    topic: purity
+    bits: 0.811
+    splits:
+      - hanafi-maliki
+      - maliki-shafii
+      - maliki-hanbali
+  - rank: 21
+    set: reserve
+    issue: wipe-few-hairs-head
+    topic: purity
+    bits: 0.811
+    splits:
+      - hanafi-shafii
+      - maliki-shafii
+      - shafii-hanbali
+  - rank: 22
+    set: reserve
+    issue: zakat-advance-six-months
+    topic: zakat
+    bits: 0.811
+    splits:
+      - hanafi-maliki
+      - maliki-shafii
+      - maliki-hanbali
+  - rank: 23
+    set: reserve
+    issue: remarriage-divorce-count
+    topic: family
+    bits: 0.811
+    splits:
+      - hanafi-maliki
+      - hanafi-shafii
+      - hanafi-hanbali
+  - rank: 24
+    set: reserve
+    issue: touch-desire-wudu
+    topic: purity
+    bits: 0.811
+    splits:
+      - hanafi-maliki
+      - hanafi-shafii
+      - hanafi-hanbali
+  - rank: 25
+    set: reserve
+    issue: woman-contracts-own-marriage
+    topic: family
+    bits: 0.811
+    splits:
+      - hanafi-maliki
+      - hanafi-shafii
+      - hanafi-hanbali
+  - rank: 26
+    set: reserve
+    issue: zakat-insane-wealth
+    topic: zakat
+    bits: 0.811
+    splits:
+      - hanafi-maliki
+      - hanafi-shafii
+      - hanafi-hanbali
+  - rank: 27
+    set: reserve
+    issue: marriage-intending-divorce
+    topic: family
+    bits: 0.918
+    splits:
+      - hanafi-hanbali
+      - maliki-hanbali
+  - rank: 28
+    set: reserve
+    issue: fasiq-guardian
+    topic: family
+    bits: 0.918
+    splits:
+      - hanafi-shafii
+      - hanafi-hanbali
+  - rank: 29
+    set: reserve
+    issue: rajah-touch-with-intention
+    topic: family
+    bits: 0.918
+    splits:
+      - hanafi-shafii
+      - maliki-shafii
+  - rank: 30
+    set: reserve
+    issue: adhan-intention
+    topic: prayer
+    bits: 0.918
+    splits:
+      - hanafi-maliki
+      - hanafi-hanbali
+  - rank: 31
+    set: reserve
+    issue: hajj-no-mahram-safe-group
+    topic: hajj
+    bits: 0.918
+    splits:
+      - hanafi-maliki
+      - hanafi-shafii
+  - rank: 32
+    set: reserve
+    issue: pus-wudu
+    topic: purity
+    bits: 0.918
+    splits:
+      - hanafi-maliki
+      - hanafi-shafii
+  - rank: 33
+    set: reserve
+    issue: rajah-touch-no-intention
+    topic: family
+    bits: 0.918
+    splits:
+      - hanafi-maliki
+      - hanafi-shafii
+  - rank: 34
+    set: reserve
+    issue: bismillah-wudu
+    topic: purity
+    bits: 1
+    splits:
+      - maliki-hanbali
+  - rank: 35
+    set: reserve
+    issue: cupping-fast
+    topic: fasting
+    bits: 1
+    splits:
+      - shafii-hanbali
