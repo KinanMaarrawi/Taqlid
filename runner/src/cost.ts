@@ -25,26 +25,25 @@ export class CostGuard {
 
   /** Returns a reservation handle, or null once the cap would be exceeded (after which all further reservations fail). */
   tryReserve(amountUsd: number): Reservation | null {
-    // TODO(human): implement the cost cap.
-    //
-    // State you have: this.spentUsd (settled money, including earlier sessions),
-    // this.reserved (worst-case money for calls in flight), this.capUsd, this.stopped.
-    //
-    // tryReserve:
-    //   - refuse (return null) if the call could push total spend past the cap.
-    //     "Could" means counting everything in flight at its worst case, not just spentUsd.
-    //   - once you refuse, stay stopped, so the run halts cleanly instead of trickling
-    //     small calls under the cap.
-    //   - otherwise add the amount to this.reserved and return a Reservation.
-    //
-    // settle(actualUsd), called once when the call returns (success or failure):
-    //   - release the reservation and add the real cost to spentUsd.
-    //   - actualUsd === null means the API didn't report a cost. Decide what to charge.
-    //     (The tests expect one specific choice. Think about why.)
-    //   - a second settle of the same reservation must do nothing.
-    //
-    // Check: cd runner && npx vitest run test/cost.test.ts
-    throw new Error("CostGuard.tryReserve not implemented");
+    if (this.stopped) return null;
+    // Count in-flight calls at their worst case, or concurrent calls could jointly overshoot.
+    if (this.spentUsd + this.reserved + amountUsd > this.capUsd) {
+      this.stopped = true;
+      return null;
+    }
+    this.reserved += amountUsd;
+    let settled = false;
+    return {
+      amount: amountUsd,
+      settle: (actualUsd: number | null) => {
+        if (settled) return;
+        settled = true;
+        this.reserved -= amountUsd;
+        // Unknown cost: charge the worst case we reserved, so the cap errs towards stopping early.
+        this.spentUsd += actualUsd ?? amountUsd;
+        if (this.spentUsd >= this.capUsd) this.stopped = true;
+      },
+    };
   }
 }
 
