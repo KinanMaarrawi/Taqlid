@@ -69,9 +69,7 @@ export function buildRows(en: CsvRow[], ar: CsvRow[]): WorksheetRow[] {
       identical_text: { en: identicalGroups(enAns), ar: identicalGroups(arAns) },
       decision: "todo",
       drop_reason: null,
-      issue_id: null,
-      positions: [],
-      mapping: { hanafi: null, maliki: null, shafii: null, hanbali: null },
+      issues: [],
       notes: null,
     });
   });
