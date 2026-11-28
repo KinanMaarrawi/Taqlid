@@ -6,7 +6,8 @@
   "scripts": {
     "typecheck": "tsc -p .",
     "test": "vitest run",
-    "import-fiqhqa": "tsx src/import-fiqhqa.ts"
+    "import-fiqhqa": "tsx src/import-fiqhqa.ts",
+    "compare-coders": "tsx src/compare-coders.ts"
   },
   "dependencies": {
     "@taqlid/schemas": "workspace:*",
