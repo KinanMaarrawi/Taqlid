@@ -48,3 +48,16 @@ describe("the committed worksheet", () => {
     for (const r of sheet.rows) if (r.decision === "drop") expect(r.drop_reason).toBeTruthy();
   });
 });
+
+describe("the blind second-coder file", () => {
+  it("validates against the coding schema and maps only to its own positions", async () => {
+    const { CodedIssue } = await import("../src/worksheet.ts");
+    const { z } = await import("zod");
+    const Row = z.object({ decision: z.enum(["keep", "drop"]), drop_reason: z.string().nullable(), issues: z.array(CodedIssue), notes: z.string().nullable() });
+    const blind = z.record(z.string(), Row).parse(JSON.parse(readFileSync(join(import.meta.dirname, "../../data/library/blind/claude-fiqhqa.json"), "utf8")));
+    for (const [ref, row] of Object.entries(blind))
+      for (const iss of row.issues)
+        for (const pos of Object.values(iss.mapping))
+          expect(iss.positions.some((p) => p.id === pos) || pos === "unclear" || pos === "no_position", `${ref}/${iss.issue_id}`).toBe(true);
+  });
+});

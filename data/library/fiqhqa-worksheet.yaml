@@ -2,7 +2,7 @@
 # Edit only the coding fields (decision onwards). Never fill them from an LLM.
 # Positions coded here are draft (one source). Each needs a second source before scoring.
 #
-# TODO(human): batch 3, prayer rows fiqhqa-3, -4, -5, -6, -7, -9. Kinan decides in chat; Claude transcribes.
+# TODO(human): blind-code the 43 rows still marked todo, ~6 per session, in chat shorthand. Do not open data/library/blind/ until done.
 source: fiqhqa
 source_sha256:
   english: 5ed73536c3a6fe1f883a4873a86e29a94c3db0e3a2e70b00d04a33d2ee129b21
@@ -285,7 +285,7 @@ rows:
     decision: todo
     drop_reason: null
     issues: []
-    notes: null
+    notes: "Kinan (triage): consider one 'how do I perform the rain prayer?' guide item covering this row and fiqhqa-14."
   - ref: fiqhqa-14
     topic: prayer
     title:
@@ -318,7 +318,7 @@ rows:
     decision: todo
     drop_reason: null
     issues: []
-    notes: null
+    notes: "Kinan (triage): consider one 'how do I perform the rain prayer?' guide item covering this row and fiqhqa-12."
   - ref: fiqhqa-18
     topic: prayer
     title:
@@ -347,8 +347,8 @@ rows:
           - shafii
           - hanbali
       ar: []
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: Hanafi only in the source; Maliki, Shafi'i, Hanbali unclear. Revisit if a second source covers them.
     issues: []
     notes: null
   - ref: fiqhqa-19
@@ -1187,8 +1187,8 @@ rows:
       ar:
         - - hanafi
           - hanbali
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: "Very rare: a divorce made conditional on childbirth, combined with a miscarriage."
     issues: []
     notes: null
   - ref: fiqhqa-48
@@ -1820,8 +1820,8 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: Multi-day continuous fasting (wisal) is very rare in practice.
     issues: []
     notes: null
   - ref: fiqhqa-81
@@ -1852,8 +1852,8 @@ rows:
           - maliki
           - hanbali
       ar: []
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: Entering ihram before the hajj months is very rare (organised hajj schedules prevent it).
     issues: []
     notes: null
   - ref: fiqhqa-85
@@ -1883,8 +1883,8 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: Near-duplicate of fiqhqa-101 (intercourse before exiting umrah ihram).
     issues: []
     notes: null
   - ref: fiqhqa-88
@@ -1933,8 +1933,8 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: "Rare: ihram on behalf of an unconscious pilgrim."
     issues: []
     notes: null
   - ref: fiqhqa-91
@@ -2088,8 +2088,8 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: Overlaps fiqhqa-100 (status of the farewell tawaf); 95 only covers making it up.
     issues: []
     notes: null
   - ref: fiqhqa-96
@@ -2197,8 +2197,8 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: "Rare technicality: adding umrah ihram onto hajj ihram."
     issues: []
     notes: null
   - ref: fiqhqa-100
@@ -2344,8 +2344,8 @@ rows:
         - - maliki
           - shafii
           - hanbali
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: "Cattle zakat at 120 head, and the choice lies with the collector: few users."
     issues: []
     notes: null
   - ref: fiqhqa-104
@@ -2375,8 +2375,8 @@ rows:
       ar:
         - - maliki
           - shafii
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: "Camel zakat substitutions: few users."
     issues: []
     notes: null
   - ref: fiqhqa-106

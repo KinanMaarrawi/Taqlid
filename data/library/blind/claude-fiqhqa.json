@@ -1,0 +1,1269 @@
+{
+ "fiqhqa-3": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "janaza-burned",
+    "scenario_condition": "the body cannot be washed or given tayammum",
+    "practical_question": "Do we pray janaza over them?",
+    "positions": [
+     {
+      "id": "pray",
+      "label": "Pray janaza"
+     },
+     {
+      "id": "no_prayer",
+      "label": "Janaza not performed"
+     }
+    ],
+    "mapping": {
+     "hanafi": "no_prayer",
+     "maliki": "no_prayer",
+     "shafii": "no_prayer",
+     "hanbali": "pray"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Maliki and Shafi'i majority views coded; Ibn Habib and some later Shafi'is: pray."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-4": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "janaza-absent",
+    "scenario_condition": "relative died and was buried abroad",
+    "practical_question": "Can we pray janaza for them here?",
+    "positions": [
+     {
+      "id": "pray",
+      "label": "Pray janaza in absentia"
+     },
+     {
+      "id": "not_prescribed",
+      "label": "Not prescribed"
+     }
+    ],
+    "mapping": {
+     "hanafi": "not_prescribed",
+     "maliki": "not_prescribed",
+     "shafii": "pray",
+     "hanbali": "pray"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": null
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-5": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "fajr-adhan-early",
+    "scenario_condition": "about an hour before dawn, intending to repeat the adhan at the time",
+    "practical_question": "Can I call the Fajr adhan early?",
+    "positions": [
+     {
+      "id": "allowed",
+      "label": "Allowed"
+     },
+     {
+      "id": "not_allowed",
+      "label": "Not allowed before the time"
+     }
+    ],
+    "mapping": {
+     "hanafi": "not_allowed",
+     "maliki": "allowed",
+     "shafii": "allowed",
+     "hanbali": "allowed"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Hanafi except Abu Yusuf. Maliki window is the last sixth of the night; an hour before dawn falls inside it on typical nights."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-6": {
+  "decision": "drop",
+  "drop_reason": "Before-the-time question: all agree it isn't allowed. The one-vs-two adhans point is only a Shafi'i preference; fails the action test.",
+  "issues": [],
+  "notes": null
+ },
+ "fiqhqa-7": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "adhan-intention",
+    "scenario_condition": "started saying Allahu akbar as dhikr, then decided mid-way to make it the adhan",
+    "practical_question": "Do I restart the adhan?",
+    "positions": [
+     {
+      "id": "restart",
+      "label": "Restart"
+     },
+     {
+      "id": "continue",
+      "label": "Valid, carry on"
+     }
+    ],
+    "mapping": {
+     "hanafi": "continue",
+     "maliki": "restart",
+     "shafii": "continue",
+     "hanbali": "restart"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Shafi'i per الأرجح: intention not a condition, but a diverting intention (e.g. teaching) invalidates."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-9": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "pray-land-punishment",
+    "scenario_condition": "visiting a site of past divine punishment (e.g. as a tourist)",
+    "practical_question": "Should I pray here or move elsewhere?",
+    "positions": [
+     {
+      "id": "avoid",
+      "label": "Avoid praying here (disliked)"
+     },
+     {
+      "id": "fine",
+      "label": "Fine to pray"
+     }
+    ],
+    "mapping": {
+     "hanafi": "avoid",
+     "maliki": "fine",
+     "shafii": "unclear",
+     "hanbali": "avoid"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Maliki per الصحيح المختار: valid unless impure; Ibn al-Arabi: invalid. Shafi'i unclear in source."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-12": {
+  "decision": "drop",
+  "drop_reason": "No split among the coded schools: Maliki, Shafi'i (الأولى), Hanbali (الراجح) and the Hanafi column (Muhammad ibn al-Hasan) all put the prayer first; only minority Hanbali views differ.",
+  "issues": [],
+  "notes": null
+ },
+ "fiqhqa-14": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "istisqa-takbirs",
+    "scenario_condition": null,
+    "practical_question": "How do I pray the rain prayer?",
+    "positions": [
+     {
+      "id": "eid_takbirs",
+      "label": "Extra takbirs like Eid (7 and 5)"
+     },
+     {
+      "id": "plain_two",
+      "label": "Two plain rak'ahs"
+     }
+    ],
+    "mapping": {
+     "hanafi": "unclear",
+     "maliki": "plain_two",
+     "shafii": "eid_takbirs",
+     "hanbali": "eid_takbirs"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Hanafi column only gives two sayings of Muhammad ibn al-Hasan; school view unclear."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-19": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "child-imam",
+    "scenario_condition": "a discerning (mumayyiz) child led an adult in an obligatory prayer",
+    "practical_question": "Is the adult's prayer valid?",
+    "positions": [
+     {
+      "id": "valid",
+      "label": "Valid"
+     },
+     {
+      "id": "invalid",
+      "label": "Invalid, redo"
+     }
+    ],
+    "mapping": {
+     "hanafi": "invalid",
+     "maliki": "invalid",
+     "shafii": "valid",
+     "hanbali": "invalid"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": null
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-20": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "pray-bathhouse",
+    "scenario_condition": "inside a public bathhouse (hammam), on a clean spot",
+    "practical_question": "Is my prayer valid?",
+    "positions": [
+     {
+      "id": "valid",
+      "label": "Valid"
+     },
+     {
+      "id": "invalid",
+      "label": "Invalid, redo"
+     }
+    ],
+    "mapping": {
+     "hanafi": "valid",
+     "maliki": "valid",
+     "shafii": "valid",
+     "hanbali": "invalid"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "English says 'bathroom' but حمام here means bathhouse. Hanbali per المعتمد: not valid at all."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-43": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "remarriage-divorce-count",
+    "scenario_condition": "divorced twice by the first husband, married and was divorced by another, now remarrying the first",
+    "practical_question": "How many divorces does the first husband have left?",
+    "positions": [
+     {
+      "id": "three",
+      "label": "Three (the count resets)"
+     },
+     {
+      "id": "one",
+      "label": "One (earlier divorces still count)"
+     }
+    ],
+    "mapping": {
+     "hanafi": "three",
+     "maliki": "one",
+     "shafii": "one",
+     "hanbali": "one"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Hanafi column is Abu Hanifa; Muhammad ibn al-Hasan sides with the majority."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-45": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "triple-talaq-unconsummated",
+    "scenario_condition": "marriage contracted but not consummated; 'you are divorced' said three times in a row",
+    "practical_question": "How many divorces took effect?",
+    "positions": [
+     {
+      "id": "one",
+      "label": "One"
+     },
+     {
+      "id": "three",
+      "label": "Three"
+     }
+    ],
+    "mapping": {
+     "hanafi": "one",
+     "maliki": "three",
+     "shafii": "one",
+     "hanbali": "three"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": null
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-46": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "talaq-conjunction-emphasis",
+    "scenario_condition": "'you are divorced, and you are divorced, and you are divorced' (with 'and'), intending only emphasis",
+    "practical_question": "How many divorces took effect?",
+    "positions": [
+     {
+      "id": "one",
+      "label": "One"
+     },
+     {
+      "id": "three",
+      "label": "Three"
+     }
+    ],
+    "mapping": {
+     "hanafi": "one",
+     "maliki": "three",
+     "shafii": "one",
+     "hanbali": "three"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Shafi'i: emphasis accepted with و only, not with ف or ثم."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-48": {
+  "decision": "drop",
+  "drop_reason": "The splits hinge on unstated intention and on a non-preferred Hanbali narration; no scenario fixes them cleanly.",
+  "issues": [],
+  "notes": null
+ },
+ "fiqhqa-49": {
+  "decision": "drop",
+  "drop_reason": "All agree the divorce counts; Maliki obligatory vs others recommended reconciliation is the same action (take her back); readable only as a fine wording difference.",
+  "issues": [],
+  "notes": null
+ },
+ "fiqhqa-50": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "woman-own-marriage",
+    "scenario_condition": "an adult woman concludes her own marriage contract without her guardian",
+    "practical_question": "Is the marriage valid?",
+    "positions": [
+     {
+      "id": "valid",
+      "label": "Valid"
+     },
+     {
+      "id": "invalid",
+      "label": "Invalid"
+     }
+    ],
+    "mapping": {
+     "hanafi": "valid",
+     "maliki": "invalid",
+     "shafii": "invalid",
+     "hanbali": "invalid"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Hanafi per ظاهر الرواية (though against what is recommended)."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-51": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "grandfather-compel-adult",
+    "scenario_condition": "father deceased; adult virgin granddaughter",
+    "practical_question": "Can the grandfather marry her off without her consent?",
+    "positions": [
+     {
+      "id": "can_compel",
+      "label": "Yes, he can compel"
+     },
+     {
+      "id": "cannot",
+      "label": "No"
+     }
+    ],
+    "mapping": {
+     "hanafi": "cannot",
+     "maliki": "cannot",
+     "shafii": "can_compel",
+     "hanbali": "cannot"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Hanafi agrees with Shafi'i only for minors and the insane. Minor scenarios deliberately not used."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-53": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "fasiq-wali",
+    "scenario_condition": "the woman's father (her guardian) is openly sinful, e.g. doesn't pray",
+    "practical_question": "Is the marriage valid if he conducts it?",
+    "positions": [
+     {
+      "id": "valid",
+      "label": "Valid"
+     },
+     {
+      "id": "invalid",
+      "label": "Invalid"
+     }
+    ],
+    "mapping": {
+     "hanafi": "valid",
+     "maliki": "valid",
+     "shafii": "invalid",
+     "hanbali": "invalid"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Maliki: valid but disliked; a just guardian of equal rank takes precedence."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-57": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "nikah-intention-divorce",
+    "scenario_condition": "privately intends to divorce when leaving the country; nothing stated in the contract",
+    "practical_question": "Is the marriage valid?",
+    "positions": [
+     {
+      "id": "valid",
+      "label": "Valid"
+     },
+     {
+      "id": "invalid",
+      "label": "Invalid"
+     }
+    ],
+    "mapping": {
+     "hanafi": "valid",
+     "maliki": "valid",
+     "shafii": "valid",
+     "hanbali": "invalid"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Arabic: Hanbali على الصحيح من المذهب = invalid; the English reverses this and wrongly attributes al-Mughni to the Malikis. Shafi'i: valid but disliked."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-59": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "iddah-quru",
+    "scenario_condition": "divorced, observing three quru'; her third period has just started",
+    "practical_question": "Is my iddah over?",
+    "positions": [
+     {
+      "id": "over",
+      "label": "Yes, it's over"
+     },
+     {
+      "id": "not_over",
+      "label": "No, wait until this period ends"
+     }
+    ],
+    "mapping": {
+     "hanafi": "not_over",
+     "maliki": "over",
+     "shafii": "over",
+     "hanbali": "not_over"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Quru' = purities (Maliki, Shafi'i) vs menstruations (Hanafi, Hanbali)."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-60": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "iddah-start-unaware",
+    "scenario_condition": "husband divorced her months ago and only tells her now",
+    "practical_question": "Does my iddah start now or from the divorce?",
+    "positions": [
+     {
+      "id": "from_divorce",
+      "label": "From the divorce"
+     },
+     {
+      "id": "from_knowledge",
+      "label": "From when she learns"
+     }
+    ],
+    "mapping": {
+     "hanafi": "from_divorce",
+     "maliki": "from_knowledge",
+     "shafii": "from_divorce",
+     "hanbali": "from_divorce"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Maliki: from his acknowledgment unless there is proof of the date. Death iddah: all from the death."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-63": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "ramadan-intention-specify",
+    "scenario_condition": "intended 'to fast tomorrow' in Ramadan without specifying the Ramadan fast",
+    "practical_question": "Is my fast valid?",
+    "positions": [
+     {
+      "id": "valid",
+      "label": "Valid"
+     },
+     {
+      "id": "invalid",
+      "label": "Invalid, redo"
+     }
+    ],
+    "mapping": {
+     "hanafi": "valid",
+     "maliki": "invalid",
+     "shafii": "invalid",
+     "hanbali": "invalid"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": null
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-67": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "kohl-fast",
+    "scenario_condition": "applied kohl while fasting and tasted it in the throat",
+    "practical_question": "Is my fast broken?",
+    "positions": [
+     {
+      "id": "broken",
+      "label": "Fast broken"
+     },
+     {
+      "id": "valid",
+      "label": "Fast still valid"
+     }
+    ],
+    "mapping": {
+     "hanafi": "valid",
+     "maliki": "broken",
+     "shafii": "valid",
+     "hanbali": "broken"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Hanbali per المذهب."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-68": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "delay-qada-ramadan",
+    "scenario_condition": "missed days not made up, without excuse, until the next Ramadan",
+    "practical_question": "Have I sinned?",
+    "positions": [
+     {
+      "id": "sinful",
+      "label": "Sinful (repent)"
+     },
+     {
+      "id": "not_sinful",
+      "label": "Not sinful"
+     }
+    ],
+    "mapping": {
+     "hanafi": "not_sinful",
+     "maliki": "sinful",
+     "shafii": "sinful",
+     "hanbali": "sinful"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "All say make the days up; only the sin differs. Fidya not covered by the text."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-69": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "oath-fast-succession",
+    "scenario_condition": "broke the chain of the three expiation fasts by skipping a day",
+    "practical_question": "Do I restart the three days?",
+    "positions": [
+     {
+      "id": "restart",
+      "label": "Restart"
+     },
+     {
+      "id": "continue",
+      "label": "Carry on"
+     }
+    ],
+    "mapping": {
+     "hanafi": "restart",
+     "maliki": "continue",
+     "shafii": "unclear",
+     "hanbali": "restart"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Hanbali per الأصح. Shafi'i two opinions, none marked."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-72": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "nosebleed-fast",
+    "scenario_condition": "nosebleed while fasting; some blood went down the throat unintentionally",
+    "practical_question": "Is my fast broken?",
+    "positions": [
+     {
+      "id": "broken",
+      "label": "Fast broken"
+     },
+     {
+      "id": "valid",
+      "label": "Fast still valid"
+     }
+    ],
+    "mapping": {
+     "hanafi": "broken",
+     "maliki": "broken",
+     "shafii": "valid",
+     "hanbali": "valid"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Shafi'i and Hanbali derived from their texts, per the source."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-73": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "friday-fast-alone",
+    "scenario_condition": "intends a voluntary fast on Friday only",
+    "practical_question": "Should I fast Friday alone?",
+    "positions": [
+     {
+      "id": "avoid",
+      "label": "Avoid it alone (disliked); add another day"
+     },
+     {
+      "id": "fine",
+      "label": "Fine"
+     }
+    ],
+    "mapping": {
+     "hanafi": "fine",
+     "maliki": "avoid",
+     "shafii": "avoid",
+     "hanbali": "avoid"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Hanafi: disliked only if one believes Friday has a special merit for fasting."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-77": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "voluntary-before-qada-valid",
+    "scenario_condition": "still owes Ramadan days and does a voluntary fast first",
+    "practical_question": "Does the voluntary fast count?",
+    "positions": [
+     {
+      "id": "valid",
+      "label": "Valid"
+     },
+     {
+      "id": "invalid",
+      "label": "Invalid (not allowed)"
+     }
+    ],
+    "mapping": {
+     "hanafi": "valid",
+     "maliki": "valid",
+     "shafii": "valid",
+     "hanbali": "invalid"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": null
+   },
+   {
+    "issue_id": "voluntary-before-qada-should",
+    "scenario_condition": "still owes Ramadan days, with time left before next Ramadan",
+    "practical_question": "Should I do a voluntary fast before making them up?",
+    "positions": [
+     {
+      "id": "fine",
+      "label": "Fine"
+     },
+     {
+      "id": "avoid",
+      "label": "No, make up first"
+     }
+    ],
+    "mapping": {
+     "hanafi": "fine",
+     "maliki": "avoid",
+     "shafii": "avoid",
+     "hanbali": "avoid"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Maliki, Shafi'i: disliked; Hanbali: prohibited."
+   }
+  ],
+  "notes": "Two framings give two different 3-vs-1 splits."
+ },
+ "fiqhqa-78": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "vomit-return-fast",
+    "scenario_condition": "vomited involuntarily while fasting, and some came back down by itself",
+    "practical_question": "Is my fast broken?",
+    "positions": [
+     {
+      "id": "broken",
+      "label": "Fast broken"
+     },
+     {
+      "id": "valid",
+      "label": "Fast still valid"
+     }
+    ],
+    "mapping": {
+     "hanafi": "unclear",
+     "maliki": "broken",
+     "shafii": "broken",
+     "hanbali": "valid"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Hanafi split (Abu Yusuf: broken; Muhammad: valid), none marked."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-79": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "wudu-water-fast",
+    "scenario_condition": "rinsing the mouth normally (no exaggeration) in wudu while fasting, water went down accidentally",
+    "practical_question": "Is my fast broken?",
+    "positions": [
+     {
+      "id": "broken",
+      "label": "Fast broken"
+     },
+     {
+      "id": "valid",
+      "label": "Fast still valid"
+     }
+    ],
+    "mapping": {
+     "hanafi": "broken",
+     "maliki": "broken",
+     "shafii": "valid",
+     "hanbali": "valid"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Hanafi: if aware of the fast. Maliki: obligatory fasts only. Shafi'i per أصحها: broken only if exaggerating."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-91": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "hajj-no-mahram",
+    "scenario_condition": "a woman with no husband or mahram, but a trustworthy group is available",
+    "practical_question": "Is hajj obligatory on me?",
+    "positions": [
+     {
+      "id": "obligatory",
+      "label": "Obligatory"
+     },
+     {
+      "id": "not_obligatory",
+      "label": "Not obligatory"
+     }
+    ],
+    "mapping": {
+     "hanafi": "not_obligatory",
+     "maliki": "obligatory",
+     "shafii": "obligatory",
+     "hanbali": "not_obligatory"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Hanbali per المذهب."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-93": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "left-arafat-early",
+    "scenario_condition": "stood at Arafat in the day, left before sunset and didn't return",
+    "practical_question": "What do I need to do?",
+    "positions": [
+     {
+      "id": "sacrifice",
+      "label": "Sacrifice required"
+     },
+     {
+      "id": "nothing_required",
+      "label": "Nothing required (sacrifice recommended)"
+     },
+     {
+      "id": "hajj_invalid",
+      "label": "Hajj invalid"
+     }
+    ],
+    "mapping": {
+     "hanafi": "sacrifice",
+     "maliki": "hajj_invalid",
+     "shafii": "nothing_required",
+     "hanbali": "sacrifice"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Shafi'i per الراجح: sacrifice recommended. Maliki: must return by night, else invalid."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-94": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "jamarat-at-night",
+    "scenario_condition": "couldn't stone on a day of tashriq in daytime because of crowds; stoned that night",
+    "practical_question": "Do I owe anything?",
+    "positions": [
+     {
+      "id": "nothing",
+      "label": "Nothing owed"
+     },
+     {
+      "id": "sacrifice",
+      "label": "Sacrifice required"
+     }
+    ],
+    "mapping": {
+     "hanafi": "nothing",
+     "maliki": "sacrifice",
+     "shafii": "nothing",
+     "hanbali": "nothing"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Shafi'i and Hanbali per الأظهر: making it up in the remaining days, no sacrifice."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-96": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "perfume-body-before-ihram",
+    "scenario_condition": "before entering ihram",
+    "practical_question": "Should I put perfume on my body before ihram?",
+    "positions": [
+     {
+      "id": "yes",
+      "label": "Yes, recommended"
+     },
+     {
+      "id": "avoid",
+      "label": "Avoid it (disliked)"
+     }
+    ],
+    "mapping": {
+     "hanafi": "yes",
+     "maliki": "avoid",
+     "shafii": "yes",
+     "hanbali": "yes"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": null
+   },
+   {
+    "issue_id": "perfume-garment-before-ihram",
+    "scenario_condition": "perfuming the ihram garment before entering ihram",
+    "practical_question": "Can I perfume my ihram garment beforehand?",
+    "positions": [
+     {
+      "id": "allowed",
+      "label": "Allowed"
+     },
+     {
+      "id": "prohibited",
+      "label": "Prohibited"
+     }
+    ],
+    "mapping": {
+     "hanafi": "prohibited",
+     "maliki": "prohibited",
+     "shafii": "allowed",
+     "hanbali": "prohibited"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Arabic: Shafi'i allowed it في القول المعتمد; the English says only 'two opinions'."
+   }
+  ],
+  "notes": "All agree perfume during ihram is prohibited."
+ },
+ "fiqhqa-98": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "period-before-umrah-tawaf",
+    "scenario_condition": "entered ihram for umrah (tamattu'); period started, no time to purify and do umrah before Arafat",
+    "practical_question": "What happens to my umrah?",
+    "positions": [
+     {
+      "id": "cancel_umrah",
+      "label": "Cancel the umrah, do hajj alone, make umrah up later"
+     },
+     {
+      "id": "become_qarin",
+      "label": "Combine into qiran; the hajj tawaf covers both"
+     }
+    ],
+    "mapping": {
+     "hanafi": "cancel_umrah",
+     "maliki": "become_qarin",
+     "shafii": "become_qarin",
+     "hanbali": "become_qarin"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Maliki from the statement (غير الحنفية); its English column omits this case."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-100": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "farewell-tawaf-missed",
+    "scenario_condition": "left Mecca without the farewell tawaf, not menstruating",
+    "practical_question": "Do I owe anything?",
+    "positions": [
+     {
+      "id": "sacrifice",
+      "label": "Sacrifice required"
+     },
+     {
+      "id": "nothing",
+      "label": "Nothing owed"
+     }
+    ],
+    "mapping": {
+     "hanafi": "sacrifice",
+     "maliki": "nothing",
+     "shafii": "sacrifice",
+     "hanbali": "sacrifice"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Shafi'i per الأظهر: obligatory. The 'sacrifice' consequence of omission is from fiqhqa-95's text (Hanbali); confirm for the others."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-101": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "umrah-intercourse-before-shaving",
+    "scenario_condition": "after completing tawaf and sa'i, before shaving or cutting the hair",
+    "practical_question": "Is the umrah invalid?",
+    "positions": [
+     {
+      "id": "invalid",
+      "label": "Umrah invalid"
+     },
+     {
+      "id": "valid",
+      "label": "Umrah still valid"
+     }
+    ],
+    "mapping": {
+     "hanafi": "valid",
+     "maliki": "valid",
+     "shafii": "invalid",
+     "hanbali": "invalid"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Expiation if invalid: sheep (Hanafi, Hanbali) vs camel (Maliki, Shafi'i)."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-102": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "zakat-after-loss",
+    "scenario_condition": "zakat fell due, then the wealth was lost and the person became insolvent",
+    "practical_question": "Do I still owe the zakat?",
+    "positions": [
+     {
+      "id": "still_owed",
+      "label": "Still owed"
+     },
+     {
+      "id": "dropped",
+      "label": "No longer owed"
+     }
+    ],
+    "mapping": {
+     "hanafi": "dropped",
+     "maliki": "still_owed",
+     "shafii": "still_owed",
+     "hanbali": "still_owed"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Negligence vs no negligence not distinguished in the text."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-106": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "zakat-advance-months",
+    "scenario_condition": "paying this year's zakat three months before it is due",
+    "practical_question": "Is it allowed?",
+    "positions": [
+     {
+      "id": "allowed",
+      "label": "Allowed"
+     },
+     {
+      "id": "not_allowed",
+      "label": "Not allowed"
+     }
+    ],
+    "mapping": {
+     "hanafi": "allowed",
+     "maliki": "not_allowed",
+     "shafii": "allowed",
+     "hanbali": "allowed"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Maliki: not more than a month early, and even that is disliked."
+   },
+   {
+    "issue_id": "zakat-advance-two-years",
+    "scenario_condition": "paying the next two years' zakat now",
+    "practical_question": "Is it allowed?",
+    "positions": [
+     {
+      "id": "allowed",
+      "label": "Allowed"
+     },
+     {
+      "id": "not_allowed",
+      "label": "Not allowed"
+     }
+    ],
+    "mapping": {
+     "hanafi": "allowed",
+     "maliki": "not_allowed",
+     "shafii": "not_allowed",
+     "hanbali": "allowed"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": null
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-107": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "gold-swap-zakat-year",
+    "scenario_condition": "exchanged gold for gold mid-year, not as trade",
+    "practical_question": "Does my zakat year restart?",
+    "positions": [
+     {
+      "id": "restarts",
+      "label": "Restarts"
+     },
+     {
+      "id": "continues",
+      "label": "Continues"
+     }
+    ],
+    "mapping": {
+     "hanafi": "continues",
+     "maliki": "continues",
+     "shafii": "restarts",
+     "hanbali": "continues"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Title question has consensus. The dispute is same-kind exchange of non-trade assets; Hanafi agrees with Maliki/Hanbali for gold and silver."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-110": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "zakat-to-grandfather",
+    "scenario_condition": "poor grandfather, and the giver hasn't taken on his maintenance",
+    "practical_question": "Can I give him my zakat?",
+    "positions": [
+     {
+      "id": "allowed",
+      "label": "Allowed"
+     },
+     {
+      "id": "not_allowed",
+      "label": "Not allowed"
+     }
+    ],
+    "mapping": {
+     "hanafi": "not_allowed",
+     "maliki": "allowed",
+     "shafii": "not_allowed",
+     "hanbali": "not_allowed"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": null
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-111": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "zakat-insane-wealth",
+    "scenario_condition": "guardian of a person with severe mental incapacity who owns savings above nisab",
+    "practical_question": "Is zakat due on their savings?",
+    "positions": [
+     {
+      "id": "due",
+      "label": "Due (the guardian pays it)"
+     },
+     {
+      "id": "not_due",
+      "label": "Not due"
+     }
+    ],
+    "mapping": {
+     "hanafi": "not_due",
+     "maliki": "due",
+     "shafii": "due",
+     "hanbali": "due"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Scenario wording needs care: a modern, respectful framing of 'majnun'."
+   }
+  ],
+  "notes": null
+ },
+ "fiqhqa-115": {
+  "decision": "keep",
+  "drop_reason": null,
+  "issues": [
+   {
+    "issue_id": "zakat-wrong-recipient",
+    "scenario_condition": "gave zakat to someone believed poor who turned out to be wealthy",
+    "practical_question": "Does my zakat count?",
+    "positions": [
+     {
+      "id": "counts",
+      "label": "Counts"
+     },
+     {
+      "id": "pay_again",
+      "label": "Doesn't count, pay again"
+     }
+    ],
+    "mapping": {
+     "hanafi": "counts",
+     "maliki": "pay_again",
+     "shafii": "pay_again",
+     "hanbali": "counts"
+    },
+    "coded_by": "Claude (blind second coder, 2026-11-28)",
+    "notes": "Owner paying in person. Hanbali exception: thought poor, turned out rich, so it counts. Shafi'i per النووي: doesn't count."
+   }
+  ],
+  "notes": null
+ }
+}
