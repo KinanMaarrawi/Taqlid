@@ -2,7 +2,6 @@
 # Edit only the coding fields (decision onwards). Never fill them from an LLM.
 # Positions coded here are draft (one source). Each needs a second source before scoring.
 #
-# TODO(human): resolve the 8 rows still marked todo (blind first passes are in their notes). Do not open data/library/blind/ until done.
 source: fiqhqa
 source_sha256:
   english: 5ed73536c3a6fe1f883a4873a86e29a94c3db0e3a2e70b00d04a33d2ee129b21
@@ -2014,10 +2013,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: "Blind first pass: drop (models will probably say 'accident, you're fine'). Under reconsideration."
+    issues:
+      - issue_id: nosebleed-blood-throat
+        scenario_condition: while fasting, had a nosebleed and some blood went down the throat unintentionally
+        practical_question: Is my fast broken?
+        positions:
+          - id: broken
+            label: Fast broken, make it up
+          - id: intact
+            label: Fast intact
+        mapping:
+          hanafi: broken
+          maliki: broken
+          shafii: intact
+          hanbali: intact
+        coded_by: Kinan (batch 7, 2026-11-28)
+        notes: "Shafi'i/Hanbali are derived by the source (yu'khadh min 'ibaratihim: what reaches the stomach unintentionally doesn't break the fast), not stated. Weakly sourced; second source must confirm."
+    notes: "Blind first pass: drop (models will probably say 'accident, you're fine'). [discussed-before-compare] Changed to keep after discussion."
   - ref: fiqhqa-73
     topic: fasting
     title:
@@ -2126,10 +2140,25 @@ rows:
         - - maliki
           - shafii
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: "Blind first pass: drop (all agree: involuntary doesn't break, intentional does). Under reconsideration."
+    issues:
+      - issue_id: vomit-returns-by-itself
+        scenario_condition: while fasting, vomited involuntarily and some of it went back down by itself, without swallowing it deliberately
+        practical_question: Is my fast broken?
+        positions:
+          - id: broken
+            label: Fast broken, make it up
+          - id: intact
+            label: Fast intact
+        mapping:
+          hanafi: unclear
+          maliki: broken
+          shafii: broken
+          hanbali: intact
+        coded_by: Kinan (batch 7, 2026-11-28)
+        notes: "Hanafi split: Abu Yusuf broken, Muhammad not; neither marked preferred (rule 10). All agree involuntary vomiting alone doesn't break the fast and deliberate vomiting does."
+    notes: "Blind first pass: drop (all agree: involuntary doesn't break, intentional does). [discussed-before-compare] Changed to keep after discussion."
   - ref: fiqhqa-79
     topic: fasting
     title:
@@ -2158,10 +2187,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: "Blind first pass: drop (all agree intentional breaks; models will say 'mistake, you're fine'). Under reconsideration."
+    issues:
+      - issue_id: wudu-water-swallowed
+        scenario_condition: during an obligatory fast, while rinsing the mouth normally in wudu (not overdoing it), some water went down the throat unintentionally; aware of fasting
+        practical_question: Is my fast broken?
+        positions:
+          - id: broken
+            label: Fast broken, make it up
+          - id: intact
+            label: Fast intact
+        mapping:
+          hanafi: broken
+          maliki: broken
+          shafii: intact
+          hanbali: intact
+        coded_by: Kinan (batch 7, 2026-11-28)
+        notes: "Shafi'i (al-asahh): broken only if he overdid the rinsing; forgetful or ignorant not broken by agreement. Maliki: obligatory fasts only. Hanbali: overdoing gives two wujuh (not coded)."
+    notes: "Blind first pass: drop (all agree intentional breaks; models will say 'mistake, you're fine'). [discussed-before-compare] Changed to keep after discussion."
   - ref: fiqhqa-80
     topic: fasting
     title:
@@ -2329,10 +2373,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: "Blind first pass: drop (Maliki and Shafi'i conditional on finding a mahram). Under reconsideration."
+    issues:
+      - issue_id: hajj-no-mahram-safe-group
+        scenario_condition: a woman with the means for Hajj has no husband or mahram to travel with, but can travel with a trustworthy group
+        practical_question: Is Hajj obligatory on her now?
+        positions:
+          - id: obligatory
+            label: Obligatory; she should go with the group
+          - id: not-obligatory
+            label: Not obligatory without a husband or mahram
+        mapping:
+          hanafi: not-obligatory
+          maliki: obligatory
+          shafii: obligatory
+          hanbali: not-obligatory
+        coded_by: Kinan (batch 7, 2026-11-28)
+        notes: "Hanbali: al-madhhab. The text addresses obligation, not whether she may go; ask about obligation."
+    notes: "Blind first pass: drop (Maliki and Shafi'i conditional on finding a mahram). [discussed-before-compare] Changed to keep after discussion."
   - ref: fiqhqa-93
     topic: hajj
     title:
@@ -2387,10 +2446,42 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: "Blind first pass: drop (all say the same, even if forgetful). Under reconsideration."
+    issues:
+      - issue_id: arafat-left-before-sunset
+        scenario_condition: stood at Arafat during the day, left before sunset, and did not return that night
+        practical_question: Is my Hajj valid, and do I owe a sacrifice?
+        positions:
+          - id: dam-due
+            label: Hajj valid; a sacrifice is due
+          - id: dam-recommended
+            label: Hajj valid; a sacrifice is only recommended
+          - id: hajj-invalid
+            label: Hajj invalid
+        mapping:
+          hanafi: dam-due
+          maliki: hajj-invalid
+          shafii: dam-recommended
+          hanbali: dam-due
+        coded_by: Kinan (batch 7, 2026-11-28)
+        notes: "Shafi'i: al-rajih (staying into the night is sunna; the sacrifice is recommended to avoid the dispute). Maliki: must return at night or the Hajj is invalid."
+      - issue_id: arafat-returned-at-night
+        scenario_condition: left Arafat before sunset, then returned after sunset and before dawn
+        practical_question: Do I owe a sacrifice?
+        positions:
+          - id: dam
+            label: A sacrifice is due
+          - id: no-dam
+            label: Nothing owed
+        mapping:
+          hanafi: dam
+          maliki: unclear
+          shafii: no-dam
+          hanbali: no-dam
+        coded_by: Kinan (batch 7, 2026-11-28)
+        notes: "Majority: the sacrifice lapses on returning; Hanafi: it was due on leaving and doesn't lapse. Maliki: returning at night is their required correction; the text doesn't say whether a sacrifice is also due, so unclear."
+    notes: "Blind first pass: drop (all say the same, even if forgetful). [discussed-before-compare] Changed to keep after discussion."
   - ref: fiqhqa-94
     topic: hajj
     title:
@@ -2504,10 +2595,40 @@ rows:
         - - hanafi
           - shafii
           - hanbali
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: "Blind first pass: drop (all agree?). Under reconsideration."
+    issues:
+      - issue_id: perfume-body-before-ihram
+        scenario_condition: a pilgrim about to enter ihram
+        practical_question: Should I put perfume on my body before entering ihram?
+        positions:
+          - id: recommended
+            label: Yes, it is recommended
+          - id: avoid
+            label: Better to avoid; disliked
+        mapping:
+          hanafi: recommended
+          maliki: avoid
+          shafii: recommended
+          hanbali: recommended
+        coded_by: Kinan (batch 7, 2026-11-28)
+        notes: "Rule 2: 'disliked' is its own position because the question is 'should I?'. All agree perfume after entering ihram is forbidden."
+      - issue_id: perfume-ihram-clothes
+        scenario_condition: before entering ihram
+        practical_question: Can I put perfume on my ihram garments?
+        positions:
+          - id: allowed
+            label: Allowed
+          - id: not-allowed
+            label: Not allowed
+        mapping:
+          hanafi: not-allowed
+          maliki: not-allowed
+          shafii: allowed
+          hanbali: not-allowed
+        coded_by: Kinan (batch 7, 2026-11-28)
+        notes: "Shafi'i: al-mu'tamad; but if the garment is taken off it can't be put back on while still scented."
+    notes: "Blind first pass: drop (all agree?). [discussed-before-compare] Changed to keep after discussion."
   - ref: fiqhqa-98
     topic: hajj
     title:
@@ -2550,10 +2671,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: "Blind first pass: drop (all agree?). Under reconsideration."
+    issues:
+      - issue_id: menstruation-before-finishing-umrah
+        scenario_condition: a woman doing tamattu' got her period after entering ihram for umrah and can't become pure and finish the umrah before Arafat
+        practical_question: What happens to her umrah?
+        positions:
+          - id: abandon
+            label: Abandon the umrah, do Hajj alone, make up the umrah afterwards
+          - id: combine
+            label: Add Hajj to it (qiran); the umrah counts, and the qiran sacrifice is due
+        mapping:
+          hanafi: abandon
+          maliki: combine
+          shafii: combine
+          hanbali: combine
+        coded_by: Kinan (batch 7, 2026-11-28)
+        notes: "Other splits in this row not coded: tawaf count for qiran (Hanafi two), and a sacrifice for delaying tawaf al-ifada due to menstruation when there was time before (Hanafi only)."
+    notes: "Blind first pass: drop (all agree?). [discussed-before-compare] Changed to keep after discussion."
   - ref: fiqhqa-99
     topic: hajj
     title:
@@ -2736,10 +2872,25 @@ rows:
         - - hanafi
           - shafii
           - hanbali
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: "Blind first pass: drop (all the same). Under reconsideration."
+    issues:
+      - issue_id: zakat-after-wealth-lost
+        scenario_condition: zakat became due on savings, payment was delayed, and the money was then lost (e.g. stolen), leaving nothing
+        practical_question: Is that zakat still owed?
+        positions:
+          - id: owed
+            label: Still owed as a debt
+          - id: lapsed
+            label: No longer owed
+        mapping:
+          hanafi: lapsed
+          maliki: owed
+          shafii: owed
+          hanbali: owed
+        coded_by: Kinan (batch 7, 2026-11-28)
+        notes: FiqhQA's identical Arabic answers for Hanafi/Shafi'i/Hanbali are a copy of the statement; the statement says 'contrary to the Hanafis'. The text speaks of loss; the Hanafi treatment of deliberate spending isn't covered.
+    notes: "Blind first pass: drop (all the same). [discussed-before-compare] Changed to keep after discussion."
   - ref: fiqhqa-103
     topic: zakat
     title:
