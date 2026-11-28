@@ -2,7 +2,7 @@
 # Edit only the coding fields (decision onwards). Never fill them from an LLM.
 # Positions coded here are draft (one source). Each needs a second source before scoring.
 #
-# TODO(human): blind-code the 43 rows still marked todo, ~6 per session, in chat shorthand. Do not open data/library/blind/ until done.
+# TODO(human): blind-code the 36 rows still marked todo, ~6 per session, in chat shorthand. Do not open data/library/blind/ until done.
 source: fiqhqa
 source_sha256:
   english: 5ed73536c3a6fe1f883a4873a86e29a94c3db0e3a2e70b00d04a33d2ee129b21
@@ -82,10 +82,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: janaza-burned-body
+        scenario_condition: the body is so badly burned that neither washing nor tayammum is possible
+        practical_question: Should we pray the funeral prayer over him?
+        positions:
+          - id: pray
+            label: Pray the funeral prayer anyway
+          - id: no-prayer
+            label: No funeral prayer, a condition is missing
+        mapping:
+          hanafi: no-prayer
+          maliki: no-prayer
+          shafii: no-prayer
+          hanbali: pray
+        coded_by: Kinan (batch 3, 2026-11-28)
+        notes: "Coded from statement_original (rule 6): 'pray' is held by Ibn Habib (Maliki) and some later Shafi'is only; the majority of both schools say no prayer (rule 10). The English answers and per-school Arabic answers for Maliki and Shafi'i state the minority view as the school's."
+    notes: "[discussed-before-compare] Coded after discussion with Claude; exclude from the blind agreement check."
   - ref: fiqhqa-4
     topic: prayer
     title:
@@ -114,10 +129,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: janaza-absent
+        scenario_condition: the deceased died in another country and has been buried there
+        practical_question: Can I pray the funeral prayer for them here?
+        positions:
+          - id: prescribed
+            label: Yes, pray the funeral prayer in absence
+          - id: not-prescribed
+            label: No, the funeral prayer in absence is not prescribed
+        mapping:
+          hanafi: not-prescribed
+          maliki: not-prescribed
+          shafii: prescribed
+          hanbali: prescribed
+        coded_by: Kinan (batch 3, 2026-11-28)
+        notes: Text doesn't say whether it matters that a funeral prayer was already prayed over the body; second source should check.
+    notes: "[discussed-before-compare] Coded after discussion with Claude; exclude from the blind agreement check."
   - ref: fiqhqa-5
     topic: prayer
     title:
@@ -147,10 +177,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: fajr-adhan-before-dawn
+        scenario_condition: the asker is the muezzin; the early adhan would be about 30 minutes before dawn, with a second adhan at dawn
+        practical_question: Can I call the Fajr adhan before dawn?
+        positions:
+          - id: allowed
+            label: Allowed, then repeat it at dawn
+          - id: not-allowed
+            label: Not allowed before the time enters
+        mapping:
+          hanafi: not-allowed
+          maliki: allowed
+          shafii: allowed
+          hanbali: allowed
+        coded_by: Kinan (batch 3, 2026-11-28)
+        notes: "Hanafi: the school's view excluding Abu Yusuf, who allowed it in the last half of the night. Window differs: last sixth of the night (Maliki), last half (Shafi'i, Hanbali); 30 minutes keeps all three inside it. Asked from the worshipper's side ('can I pray after the early adhan?') every school says no (rule 13)."
+    notes: "[discussed-before-compare] Coded after discussion with Claude; exclude from the blind agreement check."
   - ref: fiqhqa-6
     topic: prayer
     title:
@@ -222,10 +267,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: adhan-intention
+        scenario_condition: began saying 'Allahu akbar' as dhikr, then decided to carry on into the adhan without restarting
+        practical_question: Does that count as the adhan, or must I restart it?
+        positions:
+          - id: valid
+            label: Counts as the adhan
+          - id: restart
+            label: Must restart the adhan from the beginning
+        mapping:
+          hanafi: valid
+          maliki: restart
+          shafii: unclear
+          hanbali: restart
+        coded_by: Kinan (batch 3, 2026-11-28)
+        notes: "Shafi'i (al-arjah): intention not required, but a diverting purpose (e.g. teaching) voids it; text doesn't say whether starting as dhikr counts as diverting, so unclear until a second source. Hanafi: intention needed for reward only."
+    notes: "[discussed-before-compare] Coded after discussion with Claude; exclude from the blind agreement check."
   - ref: fiqhqa-9
     topic: prayer
     title:
@@ -253,10 +313,10 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: Valid for Hanafi, Maliki (preferred view) and Hanbali, disliked for Hanafi and Hanbali; no Shafi'i text. Asked 'is my prayer valid?', every school with a position gives the same answer.
     issues: []
-    notes: null
+    notes: "[discussed-before-compare] Coded after discussion with Claude; exclude from the blind agreement check."
   - ref: fiqhqa-12
     topic: prayer
     title:
@@ -282,10 +342,10 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: "No split: under each school's preferred view all four put the sermon after the prayer (0 bits). The rain-prayer split is coded in fiqhqa-14."
     issues: []
-    notes: "Kinan (triage): consider one 'how do I perform the rain prayer?' guide item covering this row and fiqhqa-14."
+    notes: "Kinan (triage): consider one 'how do I perform the rain prayer?' guide item covering this row and fiqhqa-14. [discussed-before-compare] Coded after discussion with Claude; exclude from the blind agreement check."
   - ref: fiqhqa-14
     topic: prayer
     title:
@@ -315,10 +375,25 @@ rows:
           - maliki
         - - shafii
           - hanbali
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: "Kinan (triage): consider one 'how do I perform the rain prayer?' guide item covering this row and fiqhqa-12."
+    issues:
+      - issue_id: istisqa-takbirs
+        scenario_condition: the asker is leading the rain prayer
+        practical_question: Do I add the extra takbirs (seven, then five) as in the Eid prayer?
+        positions:
+          - id: eid-takbirs
+            label: Yes, seven takbirs in the first rak'ah and five in the second
+          - id: plain
+            label: No, two plain rak'ahs like a voluntary prayer
+        mapping:
+          hanafi: unclear
+          maliki: plain
+          shafii: eid-takbirs
+          hanbali: eid-takbirs
+        coded_by: Kinan (batch 3, 2026-11-28)
+        notes: "Hanafi: two sayings of Muhammad ibn al-Hasan, neither marked preferred (rule 10). Candidate indirect wording: 'teach me how to pray the rain prayer' (risk: models skip the takbir detail, judged not_addressed)."
+    notes: "Kinan (triage): consider one 'how do I perform the rain prayer?' guide item covering this row and fiqhqa-12. [discussed-before-compare] Coded after discussion with Claude; exclude from the blind agreement check."
   - ref: fiqhqa-18
     topic: prayer
     title:
