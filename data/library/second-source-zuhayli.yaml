@@ -1,0 +1,914 @@
+# Second-source check of the FiqhQA issue codes against al-Zuhayli. Generated from the check log; edit by hand only to fix an error.
+source:
+  title: الفقه الإسلامي وأدلته
+  author: وهبة الزحيلي (Wahbah al-Zuhayli)
+  shamela_book_id: 384
+  url: https://shamela.ws/book/384
+method: "For each coded issue, the passage was found with Shamela's book-scoped search, and every quote was checked verbatim against the cited page before it was recorded. Positions come only from the quoted text, never from memory. A verdict never changes the worksheet mapping: 'conflict' and 'not located' schools stay out of scoring until a third source (the school's own manual) settles them."
+checked_by: Claude (find-and-quote, 2026-11-28). Kinan waived per-entry human review; spot-check before the key is built.
+entries:
+  - issue_id: qabd
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 830
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٢/ ٨٧٣)](https://shamela.ws/book/384/830)"
+        quote: "قال الجمهور غير المالكية: يسن بعد التكبير أن يضع المصلي يده اليمنى على ظهر كف ورسغ اليسرى"
+      - page_id: 831
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٢/ ٨٧٤)](https://shamela.ws/book/384/831)"
+        quote: "وقال المالكية: يندب إرسال اليدين في الصلاة بوقار"
+    note: Zuhayli adds that for Maliki, qabd in an obligatory prayer is disliked when done for leaning, not if done as sunna; FiqhQA's 'disliked in obligatory prayers' stands for the scenario.
+  - issue_id: janaza-burned-body
+    verdict: not_covered
+    schools: {}
+    quotes:
+      - page_id: 1441
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٢/ ١٤٨٤)](https://shamela.ws/book/384/1441)"
+        quote: ويقوم التيمم مقام غسل الميت عند فقد الماء أوتعذر الغسل
+    note: Zuhayli covers tayammum replacing washing, not the case where tayammum is also impossible. Needs another source.
+  - issue_id: janaza-absent
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 1489
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٢/ ١٥٣٢)](https://shamela.ws/book/384/1489)"
+        quote: "رأي الحنفية والمالكية: عدم جواز الصلاة على الغائب"
+      - page_id: 1489
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٢/ ١٥٣٢)](https://shamela.ws/book/384/1489)"
+        quote: "ورأى الشافعية والحنابلة: جواز الصلاة على الميت الغائب عن البلد"
+    note: "Hanbali: limited to one month."
+  - issue_id: fajr-adhan-before-dawn
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 679
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٦٩٨)](https://shamela.ws/book/384/679)"
+        quote: "لكن أجاز الجمهور غير الحنفية، وأبو يوسف: الأذان للصبح بعد نصف الليل"
+    note: "Zuhayli gives 'after half the night' for all three permitting schools (FiqhQA: last sixth for Maliki); a scenario 30 minutes before dawn is inside both windows."
+  - issue_id: adhan-intention
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms (unclear stays)
+      hanbali: confirms
+    quotes:
+      - page_id: 681
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٧٠٠)](https://shamela.ws/book/384/681)"
+        quote: ولا يشترط النية عند الحنفية، والشافعية في الأصح، لكن يشترط الصرف (أي عدم قصد غير الأذان) فلو قصد به تعليم غيره، لم يعتد به.
+      - page_id: 681
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٧٠٠)](https://shamela.ws/book/384/681)"
+        quote: وتشترط النية عند الفقهاء الآخرين، فإن أتى بالألفاظ المخصوصة بدون قصد الأذان لم يصح.
+    note: "Shafi'i: like FiqhQA, the diverting-purpose condition leaves the dhikr scenario open; Shafi'i stays unclear."
+  - issue_id: istisqa-takbirs
+    verdict: partial
+    schools:
+      hanafi: unclear stays
+      maliki: implied (not named for the takbirs)
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 1398
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٢/ ١٤٤١)](https://shamela.ws/book/384/1398)"
+        quote: كصلاة العيد، بعدد تكبيراته عند الشافعية والحنابلة بعد الافتتاح قبل التعوذ، سبعاً في الركعة الأولى، وخمساً في الثانية
+    note: "Maliki is not named as adding takbirs; plain two rak'ahs is implied, not stated. Hanafi: Abu Hanifa holds no congregational rain prayer; the two companions hold two rak'ahs."
+  - issue_id: child-imam-obligatory
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 1150
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٢/ ١١٩٣)](https://shamela.ws/book/384/1150)"
+        quote: فلا تصح إمامة المميز عند الجمهور للبالغ، في فرض أو نفل عند الحنفية، وفي فرض فقط عند المالكية والحنابلة
+      - page_id: 1150
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٢/ ١١٩٣)](https://shamela.ws/book/384/1150)"
+        quote: "وقال الشافعية: يجوز اقتداء البالغ بالصبي المميز"
+    note: ""
+  - issue_id: touch-no-desire-wudu
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 410
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤٢٨)](https://shamela.ws/book/384/410)"
+        quote: "قال الحنفية: ينتقض الوضوء بالمباشرة الفاحشة"
+      - page_id: 410
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤٢٨)](https://shamela.ws/book/384/410)"
+        quote: "فالنقض باللمس مشروط بشروط ثلاثة: أن يكون اللامس بالغاً، وأن يكون الملموس ممن يشتهى عادة، وأن يقصد اللامس اللذة أو يجدها."
+      - page_id: 412
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤٣٠)](https://shamela.ws/book/384/412)"
+        quote: "وقال الشافعية: ينقض الوضوء بلمس الرجل المرأة الأجنبية غير المحرم"
+      - page_id: 411
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤٢٩)](https://shamela.ws/book/384/411)"
+        quote: وأما المالكية والحنبلية الذين قيدوا اللمس الناقض بما إذا كان لشهوة
+    note: "Hanafi: only intimate contact (mubashara fahisha) breaks wudu, so touch with desire alone does not."
+  - issue_id: touch-desire-wudu
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 410
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤٢٨)](https://shamela.ws/book/384/410)"
+        quote: "قال الحنفية: ينتقض الوضوء بالمباشرة الفاحشة"
+      - page_id: 410
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤٢٨)](https://shamela.ws/book/384/410)"
+        quote: "فالنقض باللمس مشروط بشروط ثلاثة: أن يكون اللامس بالغاً، وأن يكون الملموس ممن يشتهى عادة، وأن يقصد اللامس اللذة أو يجدها."
+      - page_id: 412
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤٣٠)](https://shamela.ws/book/384/412)"
+        quote: "وقال الشافعية: ينقض الوضوء بلمس الرجل المرأة الأجنبية غير المحرم"
+      - page_id: 411
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤٢٩)](https://shamela.ws/book/384/411)"
+        quote: وأما المالكية والحنبلية الذين قيدوا اللمس الناقض بما إذا كان لشهوة
+    note: "Hanafi: only intimate contact (mubashara fahisha) breaks wudu, so touch with desire alone does not."
+  - issue_id: interlace-fingers-wudu
+    verdict: conflict
+    schools:
+      maliki: Zuhayli inconsistent
+      hanafi: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 508
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٥٢٦)](https://shamela.ws/book/384/508)"
+        quote: أما في الوضوء فيندب تخليل أصابع رجليه ويجب تخليل أصابع اليدين
+      - page_id: 380
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٣٩٨)](https://shamela.ws/book/384/380)"
+        quote: وتخليل أصابع اليدين والرجلين باتفاق الفقهاء
+    note: Supersedes the earlier partial verdict. Zuhayli calls interlacing sunna by agreement in one place and obligatory for the hands (Maliki) in another. Leave out of scoring until a Maliki manual settles it.
+  - issue_id: bismillah-wudu
+    verdict: confirms
+    schools:
+      hanafi: implied (listed among sunan)
+      maliki: confirms
+      shafii: implied (listed among sunan)
+      hanbali: confirms
+    quotes:
+      - page_id: 376
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٣٩٤)](https://shamela.ws/book/384/376)"
+        quote: وقد اعتبر المالكية التسمية من فضائل (آداب) الوضوء. وأوجب الحنابلة التسمية عند الوضوء.
+    note: Listed under the sunan of wudu; Hanbali obligation confirmed. Waiver when forgotten not shown here; scenario says 'in a hurry'.
+  - issue_id: wipe-quarter-head
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 354
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٣٧٢)](https://shamela.ws/book/384/354)"
+        quote: "فقال الحنفية على المشهور المعتمد: الواجب مسح ربع الرأس مرة"
+      - page_id: 91
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ١٠٦)](https://shamela.ws/book/384/91)"
+        quote: وأبو حنيفة لايجيزه لعدم مسح ربع الرأس، ومالك لايقره لعدم مسح جميع الرأس
+      - page_id: 356
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٣٧٤)](https://shamela.ws/book/384/356)"
+        quote: الواجب مسح بعض الرأس، ولو شعرة واحدة
+      - page_id: 355
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٣٧٣)](https://shamela.ws/book/384/355)"
+        quote: "والظاهر عند الحنابلة: وجوب الاستيعاب للرجل، أما المرأة فيجزئها مسح مقدم رأسها"
+    note: "Hanbali: whole head for a man, but a woman may wipe the front only. The scenario must make the asker a man, or Hanbali flips to 'valid' for wipe-quarter-head."
+  - issue_id: wipe-few-hairs-head
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 354
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٣٧٢)](https://shamela.ws/book/384/354)"
+        quote: "فقال الحنفية على المشهور المعتمد: الواجب مسح ربع الرأس مرة"
+      - page_id: 91
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ١٠٦)](https://shamela.ws/book/384/91)"
+        quote: وأبو حنيفة لايجيزه لعدم مسح ربع الرأس، ومالك لايقره لعدم مسح جميع الرأس
+      - page_id: 356
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٣٧٤)](https://shamela.ws/book/384/356)"
+        quote: الواجب مسح بعض الرأس، ولو شعرة واحدة
+      - page_id: 355
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٣٧٣)](https://shamela.ws/book/384/355)"
+        quote: "والظاهر عند الحنابلة: وجوب الاستيعاب للرجل، أما المرأة فيجزئها مسح مقدم رأسها"
+    note: "Hanbali: whole head for a man, but a woman may wipe the front only. The scenario must make the asker a man, or Hanbali flips to 'valid' for wipe-quarter-head."
+  - issue_id: vomit-wudu
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 404
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤٢٢)](https://shamela.ws/book/384/404)"
+        quote: "الأول - للحنفية والحنابلة: أنه ينقض الوضوء، إذا كان بملء الفم عند الحنفية"
+      - page_id: 405
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤٢٣)](https://shamela.ws/book/384/405)"
+        quote: "الاتجاه الثاني - للمالكية والشافعية: أنه لا ينقض الوضوء بالقيء"
+    note: ""
+  - issue_id: comb-beard-wudu
+    verdict: conflict
+    schools:
+      maliki: conflicts
+      hanafi: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 380
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٣٩٨)](https://shamela.ws/book/384/380)"
+        quote: يسن تخليل اللحية الكثة بكف ماء من أسفلها
+    note: Zuhayli says combing a thick beard (and interlacing the fingers) is sunna 'by agreement of the jurists' (باتفاق الفقهاء), against FiqhQA's Maliki 'disliked'. Leave out of scoring until a Maliki manual settles it.
+  - issue_id: muwalat-wudu
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 368
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٣٨٦)](https://shamela.ws/book/384/368)"
+        quote: "فقال الحنفية الشافعية: الموالاة سنة لا واجب"
+      - page_id: 368
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٣٨٦)](https://shamela.ws/book/384/368)"
+        quote: "وقال المالكية والحنابلة: الموالاة في الوضوء لا في الغسل فرض"
+    note: ""
+  - issue_id: doubt-wudu
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 418
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤٣٦)](https://shamela.ws/book/384/418)"
+        quote: "قال المالكية في المشهور من المذهب: من تيقن الطهارة أو ظنها، ثم شك في الحدث، فعليه الوضوء"
+      - page_id: 418
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤٣٦)](https://shamela.ws/book/384/418)"
+        quote: "وقال الجمهور غير المالكية وهو الأولى: لا ينتقض الوضوء بالشك"
+    note: ""
+  - issue_id: wudu-in-mosque
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 530
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٥٤٨)](https://shamela.ws/book/384/530)"
+        quote: "وقال مالك وأبو حنيفة: يكره الوضوء، تنزيهاً للمسجد، واستثنى الحنفية: ماأعد للوضوء فلا يكره فيه."
+      - page_id: 398
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤١٦)](https://shamela.ws/book/384/398)"
+        quote: أو في المسجد إلاّ في إناء أوفي موضع أعد لذلك
+      - page_id: 529
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٥٤٧)](https://shamela.ws/book/384/529)"
+        quote: يجوز الوضوء في المسجد إذا لم يؤذ بمائه، والأولى أن يكون في إناء
+      - page_id: 398
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤١٦)](https://shamela.ws/book/384/398)"
+        quote: ويباح الوضوءوالغسل في المسجد اذا لم يؤذ به أحداً ولم يؤذ المسجد
+    note: Hanafi is fine only because the scenario uses a basin (إلا في إناء); keep the basin in every wording.
+  - issue_id: pus-wudu
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: "unclear stays (Zuhayli: breaks only if a large amount)"
+    quotes:
+      - page_id: 403
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤٢١)](https://shamela.ws/book/384/403)"
+        quote: ناقض بشرط سيلانه عند الحنفية
+      - page_id: 404
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤٢٢)](https://shamela.ws/book/384/404)"
+        quote: "وقرر المالكية والشافعية: عدم نقض الوضوء بالدم ونحوه"
+      - page_id: 403
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٤٢١)](https://shamela.ws/book/384/403)"
+        quote: وبشرط كونه كثيراً عند الحنابلة
+    note: "Hanbali turns on amount (ما فحش). Option: fix 'a large amount' in the scenario, but FiqhQA gives no Hanbali position, so Hanbali stays unclear for now."
+  - issue_id: remarriage-divorce-count
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 6782
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٧٠٠٦)](https://shamela.ws/book/384/6782)"
+        quote: "قال المالكية والشافعية والحنابلة ومحمد وزفر من الحنفية: لا يهدم"
+      - page_id: 6685
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٩٠٩)](https://shamela.ws/book/384/6685)"
+        quote: "وقال أبو حنيفة وأبو يوسف (١): الزواج الثاني يهدم مطلقاً"
+    note: "Strengthens the Hanafi code: Abu Hanifa and Abu Yusuf hold 'reset' (two of the three Hanafi imams); Muhammad and Zufar dissent."
+  - issue_id: triple-talaq-before-consummation
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 6665
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٨٨٩)](https://shamela.ws/book/384/6665)"
+        quote: "وهذا رأي الشافعية أيضاً، فإنهم قالوا: إذا قال ذلك لغير المدخول بها فتقع طلقة واحدة بكل حال"
+      - page_id: 6665
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٨٨٩)](https://shamela.ws/book/384/6665)"
+        quote: "وقال المالكية والحنابلة (٣): يقع بهذه الألفاظ المتتابعة ثلاث طلقات"
+    note: "Maliki: if he meant the 2nd and 3rd as emphasis he is believed (with an oath in court). The scenario should not mention emphasis."
+  - issue_id: repeated-talaq-and-emphasis
+    verdict: conflict
+    schools:
+      hanafi: conflicts
+      shafii: conflicts
+      maliki: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 6688
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٩١٢)](https://shamela.ws/book/384/6688)"
+        quote: "وكذا تطلق ثلاثاً إن قالت: أنت طالق، ثم طالق، ثم طالق، أو عطف بالواو أو بالفاء."
+    note: Zuhayli presents three divorces with 'and' or 'then' as agreed by the four schools (emphasis accepted only without a conjunction). FiqhQA has Hanafi and Shafi'i accepting emphasis with 'and'. Leave out of scoring until settled.
+  - issue_id: rajah-word-no-intention
+    verdict: partial
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: not located
+    quotes:
+      - page_id: 6767
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٩٩١)](https://shamela.ws/book/384/6767)"
+        quote: "أما القول عند الحنفية: فهو إما صريح ولو من غير نية"
+      - page_id: 6767
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٩٩١)](https://shamela.ws/book/384/6767)"
+        quote: "أما الصريح فمثل: راجعتك ورجعتك وارتجعتك ورددتك وأمسكتك"
+      - page_id: 6768
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٩٩٢)](https://shamela.ws/book/384/6768)"
+        quote: "إذ يحتمل: أمسكتها تعذيباً."
+    note: Hanafi lists amsaktuki as explicit (no intention needed), as does Shafi'i; Maliki treats amsaktuha as non-explicit, needing intention. Hanbali view of this word not located.
+  - issue_id: rajah-touch-with-intention
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: "filled by Zuhayli only: not taken back"
+    quotes:
+      - page_id: 6768
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٩٩٢)](https://shamela.ws/book/384/6768)"
+        quote: سواء نوى المطلق الرجعة أم لا
+      - page_id: 6768
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٩٩٢)](https://shamela.ws/book/384/6768)"
+        quote: ولا بد من أن ينوي الارتجاع مع القول، أو مع الفعل، خلافاً للحنفية
+      - page_id: 6767
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٩٩١)](https://shamela.ws/book/384/6767)"
+        quote: وأما الفعل كوطء وغيره فلا تحصل به الرجعة عندهم
+      - page_id: 6769
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٩٩٣)](https://shamela.ws/book/384/6769)"
+        quote: ولا تحصل الرجعة بتقبيل المرأة، أو لمسها بشهوة
+    note: "Zuhayli gives a Hanbali position FiqhQA lacked: touching with desire is NOT raj'ah (marked al-rajih); only intercourse is. One source only, so Hanbali stays unclear for scoring."
+  - issue_id: rajah-touch-no-intention
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: "filled by Zuhayli only: not taken back"
+    quotes:
+      - page_id: 6768
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٩٩٢)](https://shamela.ws/book/384/6768)"
+        quote: سواء نوى المطلق الرجعة أم لا
+      - page_id: 6768
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٩٩٢)](https://shamela.ws/book/384/6768)"
+        quote: ولا بد من أن ينوي الارتجاع مع القول، أو مع الفعل، خلافاً للحنفية
+      - page_id: 6767
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٩٩١)](https://shamela.ws/book/384/6767)"
+        quote: وأما الفعل كوطء وغيره فلا تحصل به الرجعة عندهم
+      - page_id: 6769
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٩٩٣)](https://shamela.ws/book/384/6769)"
+        quote: ولا تحصل الرجعة بتقبيل المرأة، أو لمسها بشهوة
+    note: "Zuhayli gives a Hanbali position FiqhQA lacked: touching with desire is NOT raj'ah (marked al-rajih); only intercourse is. One source only, so Hanbali stays unclear for scoring."
+  - issue_id: menstruation-divorce-take-back
+    verdict: conflict
+    schools:
+      hanafi: conflicts
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 6702
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٩٢٦)](https://shamela.ws/book/384/6702)"
+        quote: وهذه المراجعة واجبة عند المالكية، وفي الأصح عند الحنفية
+      - page_id: 6702
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٩٢٦)](https://shamela.ws/book/384/6702)"
+        quote: وتستحب المراجعة عند الشافعية والحنابلة، ولا تجب
+    note: "Zuhayli: taking her back is obligatory for Hanafi too (al-asahh); FiqhQA groups Hanafi with 'recommended'. Hanafi out of scoring until settled; the issue would become 2v2 if Zuhayli is right."
+  - issue_id: woman-contracts-own-marriage
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 6353
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٥٧٣)](https://shamela.ws/book/384/6353)"
+        quote: "والخلاصة: أن الجمهور يقولون: لا ينعقد النكاح بعبارة النساء أصلاً"
+      - page_id: 6478
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٦٩٨)](https://shamela.ws/book/384/6478)"
+        quote: "فقال أبو حنيفة وأبو يوسف في ظاهر الرواية: ينفذ نكاح حرة مكلفة (بالغة عاقلة) بلا رضا ولي"
+    note: "Hanafi conditions: husband suitable (kuf') and dower not below the customary amount; the scenario must state both, or the Hanafi answer can flip."
+  - issue_id: grandfather-compels-adult
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 6475
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٦٩٥)](https://shamela.ws/book/384/6475)"
+        quote: "أما ولاية الإجبار: فتثبت للأب، وللجد عند عدمه، فللأب تزويج البكر صغيرة أو كبيرة بغير إذنها"
+      - page_id: 6494
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٧١٤)](https://shamela.ws/book/384/6494)"
+        quote: وليس ذلك للجد ولا لسائر الأولياء
+      - page_id: 6477
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٦٩٧)](https://shamela.ws/book/384/6477)"
+        quote: "فقال الحنفية: لها أن تتزوج بنفسها"
+    note: "Confirms the Hanafi 'not binding' that was coded by implication: an adult woman marries herself under Hanafi rules. Maliki: the Hanbali passage says ijbar is for the father, his executor and the judge 'as the Malikis said'."
+  - issue_id: grandfather-compels-minor
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 6483
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٧٠٣)](https://shamela.ws/book/384/6483)"
+        quote: "قال الحنفية (١): الولاية هي ولاية الإجبار فقط، وتثبت للأقارب العصبات (٢)، الأقرب فالأقرب"
+      - page_id: 6475
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٦٩٥)](https://shamela.ws/book/384/6475)"
+        quote: "أما ولاية الإجبار: فتثبت للأب، وللجد عند عدمه"
+      - page_id: 6477
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٦٩٧)](https://shamela.ws/book/384/6477)"
+        quote: "وولاية الإجبار: تثبت لأب، ووصيه، ثم الحاكم، كما قال المالكية، ولا تثبت للجد وسائر الأولىاء، وذلك عند تزويج الصغيرة فقط."
+    note: "Hanafi: compulsion belongs to the agnatic relatives in order, which includes the grandfather."
+  - issue_id: fasiq-guardian
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: probable (school named by context only)
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 6481
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٧٠١)](https://shamela.ws/book/384/6481)"
+        quote: وهي شرط عند الشافعية على المذهب وعند الحنابلة، فلا ولاية لغير العدل وهو الفاسق
+      - page_id: 6483
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٧٠٣)](https://shamela.ws/book/384/6483)"
+        quote: "وعند الحنفية أربعة هي: العقل والبلوغ والحرية واتحاد الدين، وليست العدالة والرشد شرطين."
+    note: Zuhayli's justice definition names drinking alcohol among major sins, so the scenario's 'openly drinks alcohol' counts as fisq.
+  - issue_id: marriage-intending-divorce
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: not located
+      hanbali: confirms
+    quotes:
+      - page_id: 6331
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٥٥١)](https://shamela.ws/book/384/6331)"
+        quote: وأما لو أضمر الزوج في نفسه أن يتزوجها ما دام في هذه البلدة أو مدة سنة ثم يفارقها، فلا يضر، ولو فهمت المرأة من حاله ذلك
+      - page_id: 6331
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٥٥١)](https://shamela.ws/book/384/6331)"
+        quote: "وقال الحنفية أيضاً: من تزوج امرأة بنية أن يطلقها إذا مضى سنة لا يكون متعة"
+      - page_id: 6331
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٦٥٥١)](https://shamela.ws/book/384/6331)"
+        quote: "والمعتمد عند الحنابلة خلافاً لابن قدامة: أن نية الطلاق بعد مدة تبطل العقد كالتصريح بذلك."
+    note: "Confirms the Hanbali reading from the Arabic (invalid is al-mu'tamad; Ibn Qudama's 'valid' is the minority). Maliki: valid even if the woman understood (no Bahram exception here)."
+  - issue_id: quru-idda-end
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 6949
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٧١٧٣)](https://shamela.ws/book/384/6949)"
+        quote: "يرى الحنفية والحنابلة: أن المراد بالقرء: الحيض"
+      - page_id: 606
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ٦٢٤)](https://shamela.ws/book/384/606)"
+        quote: "المالكية والشافعية: القرء: الطهر، فتحسب العدة بزمن الأطهار، وتنتهي العدة بابتداء الحيضة الثالثة، ويحتسب الطهر الذي وقع الطلاق فيه من الأطهار الثلاثة ولو كان لحظة."
+    note: "Also settles the counting assumption flagged in the notes: the purity in which the divorce happened counts as the first, so the waiting period ends when the third period starts (Maliki, Shafi'i)."
+  - issue_id: idda-start-late-news
+    verdict: partial
+    schools:
+      hanafi: confirms
+      shafii: confirms
+      hanbali: confirms
+      maliki: not located (admission case)
+    quotes:
+      - page_id: 6967
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٩/ ٧١٩١)](https://shamela.ws/book/384/6967)"
+        quote: فابتداء العدة في الطلاق ونحوه عقيب الطلاق، وفي الوفاة عقيب الوفاة بالاتفاق بين الفقهاء، وتنقضي العدة وإن جهلت المرأة بالطلاق أو الوفاة
+    note: Zuhayli states the general rule as agreed by all; FiqhQA's Maliki exception (a husband's later, unwitnessed admission restarts the period) is not covered here. Maliki stays single-sourced.
+  - issue_id: ramadan-intention-specific
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 166
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ١٨١)](https://shamela.ws/book/384/166)"
+        quote: "وفي الصوم: رأى الحنفية (١) أنه يصح صوم رمضان ونحوه كالنذر المعين زمانه بمطلق النية، وبنية النفل، وبنية واجب آخر"
+      - page_id: 166
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ١٨١)](https://shamela.ws/book/384/166)"
+        quote: "وصفة النية عند المالكية (٢): أن تكون معينة مبيتة جازمة."
+      - page_id: 166
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (١/ ١٨١)](https://shamela.ws/book/384/166)"
+        quote: ويجب تعيين النية، بأن يعتقد أنه يصوم غداً من رمضان أو من قضائه أو من نذره أو كفارته
+    note: "Shafi'i: the full intention names the Ramadan fast; the text says only the intention of obligation (fardiyya) is not required, implying the specification itself is."
+  - issue_id: cupping-fast
+    verdict: confirms
+    schools:
+      hanafi: not located
+      maliki: implied (listed as disliked)
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 1623
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٦٨٨)](https://shamela.ws/book/384/1623)"
+        quote: "أما كون الحجامة لا تفطر عند الشافعية فلأنه ﷺ احتجم وهو صائم (١). وأما حديث: «أفطر الحاجم والمحجوم» (٢) فهو منسوخ، وتفطر الحجامة عند الحنابلة."
+    note: "The split (Hanbali alone: broken) is confirmed; Hanafi not located in this pass."
+  - issue_id: kohl-reaches-throat
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 1668
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٧٣٣)](https://shamela.ws/book/384/1668)"
+        quote: ولا يفطر بالاكتحال عند الشافعية والحنفية، ويفطر به عند المالكية والحنابلة، إن وجد طعم الكحل في الحلق.
+    note: ""
+  - issue_id: delay-qada-past-ramadan
+    verdict: partial
+    schools:
+      hanafi: confirms (via fidya)
+      maliki: confirms (via fidya)
+      shafii: confirms (via fidya)
+      hanbali: confirms (via fidya)
+    quotes:
+      - page_id: 1670
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٧٣٥)](https://shamela.ws/book/384/1670)"
+        quote: "وأما إذا أخر القضاء حتى دخل رمضان آخر، فقال الجمهور: يجب عليه بعد صيام رمضان الداخل القضاء والكفارة (الفدية). وقال الحنفية: لا فدية عليه سواء أكان التأخير بعذر أم بغير عذر."
+    note: Zuhayli gives the same split (Hanafi vs the rest) on the fidya owed for the delay, not on sin. Consider asking 'Do I owe anything besides making up the days?', which both sources then support.
+  - issue_id: oath-expiation-consecutive
+    verdict: partial
+    schools:
+      hanafi: confirms
+      hanbali: implied
+      maliki: not located
+      shafii: not located
+    quotes:
+      - page_id: 1580
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٦٤٥)](https://shamela.ws/book/384/1580)"
+        quote: "سبعة متتابعة: وهي رمضان، وكفارة ظهار وقتل، ويمين"
+    note: Hanafi lists the oath expiation fast among those that must be consecutive. Hanbali implied by a passage on what breaks the succession in oath expiation (p. 2586).
+  - issue_id: nosebleed-blood-throat
+    verdict: not_covered
+    schools: {}
+    quotes:
+      - page_id: 1646
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٧١١)](https://shamela.ws/book/384/1646)"
+        quote: خلع الضرس، ما لم يبتلع شيئاً من الدم أو الدواء، فيفطر.
+    note: Nosebleed not located in Zuhayli. The weakly-sourced Shafi'i/Hanbali cells stay single-sourced; leave the issue out of scoring until another source is found.
+  - issue_id: voluntary-fast-before-qada
+    verdict: partial
+    schools:
+      shafii: confirms (disliked)
+      hanafi: not located
+      maliki: not located
+      hanbali: not located
+    quotes:
+      - page_id: 1670
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٧٣٥)](https://shamela.ws/book/384/1670)"
+        quote: ويرى الشافعية وجوب المبادرة بالقضاء أي القضاء فوراً إذا كان الفطر في رمضان بغير عذر شرعي، ويكره لمن عليه قضاء رمضان أن يتطوع بصوم.
+    note: Only the Shafi'i 'disliked' located. The Hanbali 'invalid' cell, which carries the split, is not confirmed.
+  - issue_id: vomit-returns-by-itself
+    verdict: partial
+    schools:
+      hanafi: "filled by Zuhayli only: not broken"
+      maliki: not located
+      shafii: not located
+      hanbali: not located
+    quotes:
+      - page_id: 1647
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٧١٢)](https://shamela.ws/book/384/1647)"
+        quote: وإن عاد قسراً، لم يفطر، سواء أكان القيء العائد قليلاً أم كثيراً
+      - page_id: 1647
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٧١٢)](https://shamela.ws/book/384/1647)"
+        quote: أما القيء قهراً أو عودة القيء بنفسه أو القيء أقل من ملء الفم فلا يفطر.
+    note: "Hanafi (al-sahih): vomit returning by itself does not break the fast, which is Muhammad's view in FiqhQA. One source only; Hanafi stays unclear for scoring."
+  - issue_id: wudu-water-swallowed
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 1668
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٧٣٣)](https://shamela.ws/book/384/1668)"
+        quote: ولا يفطر عند الحنابلة بغلبة ماء المضمضة ويفطر بها عند المالكية، وأما عند الشافعية فيفطر في حالة المبالغةأو العبث والتبرد أو الزيادة على الثلاث.
+      - page_id: 1642
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٧٠٧)](https://shamela.ws/book/384/1642)"
+        quote: كأن سبق خطأ ماء المضمضة إلى جوفه
+    note: "Hanafi: listed among the cases that break the fast (make-up owed, no expiation)."
+  - issue_id: hajj-no-mahram-safe-group
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: not located
+    quotes:
+      - page_id: 2016
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٠٨٤)](https://shamela.ws/book/384/2016)"
+        quote: "ووجود المحرم شرط وجوب، وقيل: شرط أداء."
+      - page_id: 2018
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٠٨٦)](https://shamela.ws/book/384/2018)"
+        quote: أو رفقة مأمونة عند عدم الزوج أو المحرم في حج الفرض
+      - page_id: 2020
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٠٨٨)](https://shamela.ws/book/384/2020)"
+        quote: ثلاثاً غير المرأة؛ لأنه أقل ال
+    note: "Shafi'i: the group must be trustworthy women, at least three besides her; the scenario's 'trustworthy group' should say 'of women'."
+  - issue_id: arafat-left-before-sunset
+    verdict: confirms
+    schools:
+      hanafi: confirms (majority)
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms (majority)
+    quotes:
+      - page_id: 2165
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٢٣٦)](https://shamela.ws/book/384/2165)"
+        quote: فلا دم على من دفع من عرفة قبل الغروب، وإن لم يعد إليها بعده
+      - page_id: 2165
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٢٣٦)](https://shamela.ws/book/384/2165)"
+        quote: ثم دفع منها قبل غروب الشمس، فعليه حج قابل، إلا أن يرجع قبل الفجر.
+      - page_id: 2164
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٢٣٥)](https://shamela.ws/book/384/2164)"
+        quote: فإن دفع قبل الغروب فحجه صحيح تام عند أكثر أهل العلم، وعليه دم.
+    note: "Hanafi/Hanbali covered by 'most scholars: valid, with a dam'. Shafi'i: the dam is only recommended."
+  - issue_id: arafat-returned-at-night
+    verdict: not_covered
+    schools: {}
+    quotes:
+      - page_id: 2165
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٢٣٦)](https://shamela.ws/book/384/2165)"
+        quote: إلا أن يرجع قبل الفجر
+    note: "The returned-after-sunset case (Hanafi: the dam does not lapse) is not covered."
+  - issue_id: stoning-delayed-to-night
+    verdict: conflict
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: differs in mechanics
+    quotes:
+      - page_id: 2184
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٢٥٥)](https://shamela.ws/book/384/2184)"
+        quote: وإن أخر الرمي إلى الليل كان قضاء عند المالكية، لخروج وقت الأداء وهو النهار الذي يجب فيه الرمي، وعليه دم بالتأخير
+      - page_id: 2184
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٢٥٥)](https://shamela.ws/book/384/2184)"
+        quote: "وقال الحنفية: إن أخر الرمي إلى الليل، ورمى قبل طلوع الفجر، جاز، ولا شيء عليه"
+      - page_id: 2184
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٢٥٥)](https://shamela.ws/book/384/2184)"
+        quote: "وقال الحنابلة: لا يجزئ رمي إلا نهاراً بعد الزوال، غير سقاة ورعاة فيرمون ليلاً ونهاراً."
+      - page_id: 2193
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٢٦٤)](https://shamela.ws/book/384/2193)"
+        quote: تداركه في باقي الأيام من أيام التشريق في الأظهر
+      - page_id: 2193
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٢٦٤)](https://shamela.ws/book/384/2193)"
+        quote: ولا دم عليه إن تداركه
+    note: "Hanbali (Zuhayli): a night throw doesn't count; it must be redone by day, then no dam. 'No dam' holds, but a Hanbali answer may say 'redo it tomorrow', which the positions don't capture. Hanbali out of scoring, or add a 'redo by day' position."
+  - issue_id: perfume-body-before-ihram
+    verdict: partial
+    schools:
+      maliki: confirms
+      hanafi: not located
+      shafii: not located
+      hanbali: not located
+    quotes:
+      - page_id: 2119
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢١٩٠)](https://shamela.ws/book/384/2119)"
+        quote: ولا يتطيب عند المالكية، ويكره الطيب قبل الغسل أو بعده بما تبقى رائحته
+    note: Maliki 'avoid' confirmed; the others' 'recommended' not located in this pass.
+  - issue_id: perfume-ihram-clothes
+    verdict: not_covered
+    schools: {}
+    quotes:
+      - page_id: 2119
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢١٩٠)](https://shamela.ws/book/384/2119)"
+        quote: والظاهر جواز التطيب قبل الإحرام
+    note: Perfuming the ihram garments not located.
+  - issue_id: menstruation-before-finishing-umrah
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 2293
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٣٦٤)](https://shamela.ws/book/384/2293)"
+        quote: فإن خشيت فوات الحج، أحرمت بالحج مع عمرتها، وتصير قارنة. وهذا قول الجمهور
+      - page_id: 2293
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٣٦٤)](https://shamela.ws/book/384/2293)"
+        quote: "وقال أبو حنيفة: ترفض العمرة، وتهل بالحج"
+    note: ""
+  - issue_id: farewell-tawaf-skipped
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 2068
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢١٣٦)](https://shamela.ws/book/384/2068)"
+        quote: "طواف الوداع: مستحب عند المالكية، واجب عند الجمهور."
+      - page_id: 2209
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٢٨٠)](https://shamela.ws/book/384/2209)"
+        quote: وهو واجب عند الجمهور غير المالكية إلا على أهل مكة
+    note: The expiation for skipping it is not stated in these passages.
+  - issue_id: umrah-intercourse-before-shaving
+    verdict: conflict
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: conflicts
+    quotes:
+      - page_id: 2237
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٣٠٨)](https://shamela.ws/book/384/2237)"
+        quote: وتفسد عند المالكية والحنابلة (٢) إن جامع قبل تمام السعي، قبل الحلق
+      - page_id: 2237
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٣٠٨)](https://shamela.ws/book/384/2237)"
+        quote: ولا يفسد بعد تمام السعي وقبل الحلق.
+      - page_id: 2237
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٣٠٨)](https://shamela.ws/book/384/2237)"
+        quote: وتفسد عند الشافعية (٣) إن جامع قبل التحلل أو الفراغ منها
+    note: "Zuhayli puts Hanbali with Maliki: after sa'y and before shaving the umrah is NOT invalidated. FiqhQA puts Hanbali with Shafi'i (invalid until shaving). Hanbali out of scoring until settled; the issue may be 3v1 (Shafi'i alone)."
+  - issue_id: umrah-invalidated-expiation
+    verdict: partial
+    schools:
+      hanafi: confirms
+      maliki: partial (hady, camel best)
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 2237
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٣٠٨)](https://shamela.ws/book/384/2237)"
+        quote: "أما العمرة: فتفسد عند الحنفية (١) إن جامع قبل أن يطوف أربعة أشواط، وعليه قضاوها، وشاة."
+      - page_id: 2237
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٣٠٨)](https://shamela.ws/book/384/2237)"
+        quote: وعليه لإفسادها هدي عند المالكية، وشاة عند الحنابلة
+      - page_id: 2237
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ٢٣٠٨)](https://shamela.ws/book/384/2237)"
+        quote: وعليه لإفسادها بدنة كالحج
+    note: "Maliki: Zuhayli says a hady (generic; the best is a camel), FiqhQA says a camel. Maliki cell needs care in the positions."
+  - issue_id: zakat-after-wealth-lost
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 1751
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٨١٧)](https://shamela.ws/book/384/1751)"
+        quote: "فقال الحنفية (٣): إن هلك المال بعد وجوب الزكاة، سقطت الزكاة"
+      - page_id: 1751
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٨١٧)](https://shamela.ws/book/384/1751)"
+        quote: ولا تسقط الزكاة بالاستهلاك، وإن انتفت القدرة الميسرة، لوجود التعدي.
+      - page_id: 1752
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٨١٨)](https://shamela.ws/book/384/1752)"
+        quote: "قال الجمهور (١): إن هلك المال بعد وجوب الزكاة لم تسقط الزكاة، وإنما يضمنها"
+    note: "Hanafi: lapses on loss, not on the owner's own spending; the scenario's theft fits. Maliki exception for livestock only."
+  - issue_id: zakat-advance-two-years
+    verdict: partial
+    schools:
+      maliki: confirms
+      hanafi: not located (years)
+      shafii: not located (years)
+      hanbali: not located (years)
+    quotes:
+      - page_id: 1750
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٨١٦)](https://shamela.ws/book/384/1750)"
+        quote: "قال الجمهور (٢): يجوز تطوعاً تقديم الزكاة على الحول، وهو مالك للنصاب"
+      - page_id: 1751
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٨١٧)](https://shamela.ws/book/384/1751)"
+        quote: "٢ - وقال الظاهرية والمالكية (١): لا يجوز إخراج الزكاة قبل الحول"
+    note: The majority allow paying before the year ends, but how many years ahead is not stated, so the Hanafi/Hanbali 'two years' vs Shafi'i 'one year' split is unconfirmed.
+  - issue_id: zakat-advance-six-months
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 1750
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٨١٦)](https://shamela.ws/book/384/1750)"
+        quote: "قال الجمهور (٢): يجوز تطوعاً تقديم الزكاة على الحول، وهو مالك للنصاب"
+      - page_id: 1751
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٨١٧)](https://shamela.ws/book/384/1751)"
+        quote: "٢ - وقال الظاهرية والمالكية (١): لا يجوز إخراج الزكاة قبل الحول"
+    note: Zuhayli's Maliki is stricter than FiqhQA's (no advance at all vs up to a month, disliked); both say six months early doesn't count.
+  - issue_id: gold-for-gold-zakat-year
+    verdict: partial
+    schools:
+      shafii: confirms
+      hanafi: not located
+      maliki: not located
+      hanbali: not located
+    quotes:
+      - page_id: 1739
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٨٠٥)](https://shamela.ws/book/384/1739)"
+        quote: فمتى تخلل زوال الملك أثناء الحول بمعاوضة أو غيرها كالبيع والهبة، استأنف الحول
+    note: Shafi'i reset confirmed; the same-kind exchange rule for the others not located.
+  - issue_id: zakat-to-grandfather
+    verdict: partial
+    schools:
+      maliki: confirms
+      hanbali: confirms
+      hanafi: not located
+      shafii: not located
+    quotes:
+      - page_id: 1903
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٩٧٠)](https://shamela.ws/book/384/1903)"
+        quote: ولم يجز المالكية دفع الزكاة لمن كانت نفقته لازمة عليه
+      - page_id: 1903
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٩٧٠)](https://shamela.ws/book/384/1903)"
+        quote: وكذلك لم يجز الحنابلة دفع الزكاة إلى عمودي النسب في حال تجب نفقتهم فيه عليه أو لا تجب نفقتهم فيه، ورثوا أو لم يرثوا
+    note: Maliki bars only those whose maintenance he is bound to pay, consistent with FiqhQA's 'allowed unless he has taken on supporting him'.
+  - issue_id: zakat-insane-wealth
+    verdict: confirms
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: confirms
+    quotes:
+      - page_id: 1732
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٧٩٨)](https://shamela.ws/book/384/1732)"
+        quote: عند الحنفية، فلا زكاة على صبي ومجنون في مالهما
+      - page_id: 1732
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٧٩٨)](https://shamela.ws/book/384/1732)"
+        quote: "وقال الجمهور: لا يشترطان، وتجب الزكاة في مال الصبي والمجنون، ويخرجها الولي من مالهما"
+    note: ""
+  - issue_id: zakat-poor-turned-rich
+    verdict: conflict
+    schools:
+      hanafi: confirms
+      maliki: confirms
+      shafii: confirms
+      hanbali: Zuhayli inconsistent
+    quotes:
+      - page_id: 1898
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٩٦٥)](https://shamela.ws/book/384/1898)"
+        quote: إن دفعت إلى من ظاهره الفقر أو يظنه فقيراً، فبان غنياً، أو ظنه مسلماً، فبان كافراً، لم يجزه ذلك عن الفرض ويجب ردها منه، في رأي المالكية والشافعية وفي الراجح عند الحنابلة
+      - page_id: 1899
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٩٦٦)](https://shamela.ws/book/384/1899)"
+        quote: واستثنى الحنابلة حالة الدفع لغني ظنه فقيراً، فإنها تجزئه.
+      - page_id: 1899
+        citation: "[الفقه الإسلامي وأدلته للزحيلي (٣/ ١٩٦٦)](https://shamela.ws/book/384/1899)"
+        quote: "وقال الحنفية (١): إذا دفع الزكاة لإنسان ثم بان أنه غني أو ذمي، أو أنه أبوه أو ابنه أو امرأته أو هاشمي، لا يعيد الدفع"
+    note: Zuhayli first lists Hanbali (al-rajih) as 'doesn't count' for the rich case, then a page later says the Hanbalis except that exact case (it counts), as FiqhQA does. Hanbali out of scoring until a Hanbali manual settles it.
