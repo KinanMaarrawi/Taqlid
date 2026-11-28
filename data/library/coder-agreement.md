@@ -21,7 +21,7 @@ Keep/drop on 33 rows with a blind decision from both coders:
   - `adhan-intention` (started saying Allahu akbar as dhikr, then decided mid-way to make it the adhan)
     hanafi: Valid, carry on; maliki: Restart; shafii: Valid, carry on; hanbali: Restart
     shape: hanafi+shafii | maliki+hanbali
-- Resolution: _todo_
+- Resolution: Final stands. Only real cell disagreement: Claude's blind code had Shafi'i 'not required'; the text doesn't say whether starting as dhikr counts as a diverting purpose, so Shafi'i stays unclear (agreed in batch 3).
 
 ## fiqhqa-9: Prayer in the Land of God's Punishment
 
@@ -30,7 +30,7 @@ Keep/drop on 33 rows with a blind decision from both coders:
   - `pray-land-punishment` (visiting a site of past divine punishment (e.g. as a tourist))
     hanafi: Avoid praying here (disliked); maliki: Fine to pray; shafii: unclear; hanbali: Avoid praying here (disliked)
     shape: hanafi+hanbali | maliki ; shafii:unclear
-- Resolution: _todo_
+- Resolution: Final stands (drop). Claude's blind split relied on 'disliked' in a should-I question; Kinan dropped on the validity question, where all agree.
 
 ## fiqhqa-20: Prayer in the Bathhouse
 
@@ -39,7 +39,7 @@ Keep/drop on 33 rows with a blind decision from both coders:
   - `pray-bathhouse` (inside a public bathhouse (hammam), on a clean spot)
     hanafi: Valid; maliki: Valid; shafii: Valid; hanbali: Invalid, redo
     shape: hanafi+maliki+shafii | hanbali
-- Resolution: _todo_
+- Resolution: Final stands (drop, rule 7: unrealistic scenario).
 
 ## fiqhqa-48: Withholding in Divorce
 
@@ -54,7 +54,7 @@ Keep/drop on 33 rows with a blind decision from both coders:
     hanafi: She is taken back; the marriage continues; maliki: Not taken back; shafii: Not taken back; hanbali: unclear
     shape: hanafi | maliki+shafii ; hanbali:unclear
 - Claude (blind): **drop**. The splits hinge on unstated intention and on a non-preferred Hanbali narration; no scenario fixes them cleanly.
-- Resolution: _todo_
+- Resolution: Final stands (keep, three issues by condition). Claude's blind drop judged the conditions unfixable; the scenarios fix them.
 
 ## fiqhqa-49: Divorce During Menstruation
 
@@ -63,7 +63,7 @@ Keep/drop on 33 rows with a blind decision from both coders:
     hanafi: No, recommended only; maliki: Yes, he must take her back; shafii: No, recommended only; hanbali: No, recommended only
     shape: hanafi+shafii+hanbali | maliki
 - Claude (blind): **drop**. All agree the divorce counts; Maliki obligatory vs others recommended reconciliation is the same action (take her back); readable only as a fine wording difference.
-- Resolution: _todo_
+- Resolution: Final stands (keep). Judge risk noted on the issue.
 
 ## fiqhqa-51: Guardianship of the Grandfather in Marriage
 
@@ -78,7 +78,7 @@ Keep/drop on 33 rows with a blind decision from both coders:
   - `grandfather-compel-adult` (father deceased; adult virgin granddaughter)
     hanafi: No; maliki: No; shafii: Yes, he can compel; hanbali: No
     shape: hanafi+maliki+hanbali | shafii
-- Resolution: _todo_
+- Resolution: No conflict: the first issue matches; the final adds the minor-age condition as a second issue.
 
 ## fiqhqa-73: The Disliked Fast of Isolating Friday for Fasting
 
@@ -87,7 +87,7 @@ Keep/drop on 33 rows with a blind decision from both coders:
   - `friday-fast-alone` (intends a voluntary fast on Friday only)
     hanafi: Fine; maliki: Avoid it alone (disliked); add another day; shafii: Avoid it alone (disliked); add another day; hanbali: Avoid it alone (disliked); add another day
     shape: hanafi | maliki+shafii+hanbali
-- Resolution: _todo_
+- Resolution: Final stands (drop). Claude's blind code took the Hanafi nuance from the English only, which rule 6 rules out.
 
 ## fiqhqa-77: Voluntary Fasting Before Making Up Missed Ramadan Fasts
 
@@ -102,7 +102,7 @@ Keep/drop on 33 rows with a blind decision from both coders:
   - `voluntary-before-qada-should` (still owes Ramadan days, with time left before next Ramadan)
     hanafi: Fine; maliki: No, make up first; shafii: No, make up first; hanbali: No, make up first
     shape: hanafi | maliki+shafii+hanbali
-- Resolution: _todo_
+- Resolution: No conflict: the first issue matches; Claude's blind code added a 'should I?' variant, merged in the final under rule 2.
 
 ## fiqhqa-93: Missing the standing of Arafat or a part of it
 
@@ -117,7 +117,7 @@ Keep/drop on 33 rows with a blind decision from both coders:
   - `left-arafat-early` (stood at Arafat in the day, left before sunset and didn't return)
     hanafi: Sacrifice required; maliki: Hajj invalid; shafii: Nothing required (sacrifice recommended); hanbali: Sacrifice required
     shape: hanafi+hanbali | maliki | shafii
-- Resolution: _todo_
+- Resolution: No conflict: the first issue matches; the final adds the returned-at-night case.
 
 ## fiqhqa-101: Invalidation of Umrah because of an intercourse
 
@@ -132,4 +132,4 @@ Keep/drop on 33 rows with a blind decision from both coders:
   - `umrah-intercourse-before-shaving` (after completing tawaf and sa'i, before shaving or cutting the hair)
     hanafi: Umrah still valid; maliki: Umrah still valid; shafii: Umrah invalid; hanbali: Umrah invalid
     shape: hanafi+maliki | shafii+hanbali
-- Resolution: _todo_
+- Resolution: No conflict: the first issue matches; the final adds the expiation issue.
