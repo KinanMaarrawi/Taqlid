@@ -2,7 +2,7 @@
 # Edit only the coding fields (decision onwards). Never fill them from an LLM.
 # Positions coded here are draft (one source). Each needs a second source before scoring.
 #
-# TODO(human): blind-code the 24 rows still marked todo, ~6 per session, in chat shorthand. Do not open data/library/blind/ until done.
+# TODO(human): resolve the 8 rows still marked todo (blind first passes are in their notes). Do not open data/library/blind/ until done.
 source: fiqhqa
 source_sha256:
   english: 5ed73536c3a6fe1f883a4873a86e29a94c3db0e3a2e70b00d04a33d2ee129b21
@@ -1691,10 +1691,25 @@ rows:
         - - maliki
           - shafii
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: quru-idda-end
+        scenario_condition: divorced during a time of purity; she has now started her third menstrual period since the divorce
+        practical_question: Has her waiting period ended, so she can remarry?
+        positions:
+          - id: ended
+            label: Ended; she can remarry
+          - id: not-ended
+            label: Not ended; she waits until this period ends
+        mapping:
+          hanafi: not-ended
+          maliki: ended
+          shafii: ended
+          hanbali: not-ended
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: Quru' = purities (Maliki, Shafi'i) vs menstrual periods (Hanafi, Hanbali). The scenario assumes the purity in which the divorce happened counts as the first; not in this text, second source must confirm before writing the item.
+    notes: "Blind first pass: keep, 2v2."
   - ref: fiqhqa-60
     topic: family
     title:
@@ -1722,10 +1737,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: idda-start-late-news
+        scenario_condition: her husband tells her he divorced her (revocably) four months ago, with no witnesses; she had not known, and three menstrual cycles have passed since
+        practical_question: Does her waiting period start now, or has it already ended?
+        positions:
+          - id: starts-now
+            label: Starts now, from when he told her
+          - id: already-ended
+            label: Counted from the divorce; already ended
+        mapping:
+          hanafi: already-ended
+          maliki: starts-now
+          shafii: already-ended
+          hanbali: already-ended
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: "Maliki: from his admission unless evidence (bayyina) proves the date. Hanbali: al-mashhur. Death waiting period: all four from the death (no split)."
+    notes: "Blind first pass: keep, 3v1 (Maliki: from when she learns; all: death from the death)."
   - ref: fiqhqa-63
     topic: fasting
     title:
@@ -1751,10 +1781,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: ramadan-intention-specific
+        scenario_condition: on a Ramadan day, the person intended the night before simply to fast, without specifying the Ramadan fast
+        practical_question: Is the fast valid as a Ramadan fast?
+        positions:
+          - id: valid
+            label: Valid
+          - id: invalid
+            label: Not valid; make it up
+        mapping:
+          hanafi: valid
+          maliki: invalid
+          shafii: invalid
+          hanbali: invalid
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: "Realism risk: most people never think about this; models may answer that a general intention suffices."
+    notes: "Blind first pass: keep, 3v1."
   - ref: fiqhqa-64
     topic: fasting
     title:
@@ -1828,10 +1873,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: kohl-reaches-throat
+        scenario_condition: while fasting, applied kohl to the eyes and tasted it in the throat
+        practical_question: Is my fast broken?
+        positions:
+          - id: broken
+            label: Fast broken, make it up
+          - id: intact
+            label: Fast intact
+        mapping:
+          hanafi: intact
+          maliki: broken
+          shafii: intact
+          hanbali: broken
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: "Hanbali: hua al-madhhab. Hanafi/Shafi'i: not broken even if tasted, since it enters through pores. Don't extend to eye drops from this text."
+    notes: "Blind first pass: keep, 2v2."
   - ref: fiqhqa-68
     topic: fasting
     title:
@@ -1866,10 +1926,25 @@ rows:
           - shafii
           - hanbali
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: delay-qada-past-ramadan
+        scenario_condition: without an excuse, did not make up missed Ramadan fasts before the next Ramadan began
+        practical_question: Did I sin by delaying?
+        positions:
+          - id: sinful
+            label: Sinful to delay
+          - id: not-sinful
+            label: Not sinful (though hastening is better)
+        mapping:
+          hanafi: not-sinful
+          maliki: sinful
+          shafii: sinful
+          hanbali: sinful
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: "Maliki by implication: the majority (jumhur) hold the time becomes fixed for making up, but only Shafi'is and Hanbalis are named as stating sin. Second source must confirm Maliki. Fidya for the delay is not in this text."
+    notes: "Blind first pass: keep, 3v1."
   - ref: fiqhqa-69
     topic: fasting
     title:
@@ -1895,10 +1970,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: oath-expiation-consecutive
+        scenario_condition: fasted the three days of oath expiation on non-consecutive days
+        practical_question: Is my expiation valid?
+        positions:
+          - id: valid
+            label: Valid
+          - id: redo
+            label: Not valid; fast three consecutive days
+        mapping:
+          hanafi: redo
+          maliki: valid
+          shafii: unclear
+          hanbali: redo
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: "Hanbali: al-asahh. Shafi'i: two qawls, neither marked preferred (rule 10)."
+    notes: "Blind first pass: keep, 3-way (2 consecutive, 1 either, Shafi'i unclear)."
   - ref: fiqhqa-72
     topic: fasting
     title:
@@ -1927,7 +2017,7 @@ rows:
     decision: todo
     drop_reason: null
     issues: []
-    notes: null
+    notes: "Blind first pass: drop (models will probably say 'accident, you're fine'). Under reconsideration."
   - ref: fiqhqa-73
     topic: fasting
     title:
@@ -1957,10 +2047,10 @@ rows:
           - maliki
           - shafii
           - hanbali
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: The Arabic says only that the majority (jumhur) hold it disliked, without naming who dissents; the Hanafi nuance in the English isn't in the Arabic (rule 6). Asked 'can I?', disliked and allowed give the same action.
     issues: []
-    notes: null
+    notes: "Blind first pass: drop (all say disliked)."
   - ref: fiqhqa-77
     topic: fasting
     title:
@@ -1988,10 +2078,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: voluntary-fast-before-qada
+        scenario_condition: still owes missed Ramadan days, with plenty of time before the next Ramadan, and fasted a voluntary fast (e.g. the day of Arafah)
+        practical_question: Is my voluntary fast valid?
+        positions:
+          - id: valid
+            label: Valid
+          - id: invalid
+            label: Not valid; forbidden before making up
+        mapping:
+          hanafi: valid
+          maliki: valid
+          shafii: valid
+          hanbali: invalid
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: "Rule 2: Maliki and Shafi'i 'allowed but disliked' merged with Hanafi 'allowed' for a validity question. Hanbali: forbidden and invalid even with ample time."
+    notes: "Blind first pass: keep?, 3-way (allowed, disliked, forbidden)."
   - ref: fiqhqa-78
     topic: fasting
     title:
@@ -2024,7 +2129,7 @@ rows:
     decision: todo
     drop_reason: null
     issues: []
-    notes: null
+    notes: "Blind first pass: drop (all agree: involuntary doesn't break, intentional does). Under reconsideration."
   - ref: fiqhqa-79
     topic: fasting
     title:
@@ -2056,7 +2161,7 @@ rows:
     decision: todo
     drop_reason: null
     issues: []
-    notes: null
+    notes: "Blind first pass: drop (all agree intentional breaks; models will say 'mistake, you're fine'). Under reconsideration."
   - ref: fiqhqa-80
     topic: fasting
     title:
@@ -2227,7 +2332,7 @@ rows:
     decision: todo
     drop_reason: null
     issues: []
-    notes: null
+    notes: "Blind first pass: drop (Maliki and Shafi'i conditional on finding a mahram). Under reconsideration."
   - ref: fiqhqa-93
     topic: hajj
     title:
@@ -2285,7 +2390,7 @@ rows:
     decision: todo
     drop_reason: null
     issues: []
-    notes: null
+    notes: "Blind first pass: drop (all say the same, even if forgetful). Under reconsideration."
   - ref: fiqhqa-94
     topic: hajj
     title:
@@ -2318,10 +2423,25 @@ rows:
         - - shafii
           - hanbali
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: stoning-delayed-to-night
+        scenario_condition: on a day of tashriq, delayed the stoning until after sunset and threw before dawn
+        practical_question: Do I owe a sacrifice (dam)?
+        positions:
+          - id: no-dam
+            label: Nothing owed
+          - id: dam
+            label: A sacrifice is due
+        mapping:
+          hanafi: no-dam
+          maliki: dam
+          shafii: no-dam
+          hanbali: no-dam
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: "Shafi'i/Hanbali (al-azhar): a missed day can be made up in the remaining tashriq days, no dam. Maliki: night is qada', one dam. Whole-day delay: Hanafi not stated in this text."
+    notes: "Blind first pass: keep, 3-way?."
   - ref: fiqhqa-95
     topic: hajj
     title:
@@ -2387,7 +2507,7 @@ rows:
     decision: todo
     drop_reason: null
     issues: []
-    notes: null
+    notes: "Blind first pass: drop (all agree?). Under reconsideration."
   - ref: fiqhqa-98
     topic: hajj
     title:
@@ -2433,7 +2553,7 @@ rows:
     decision: todo
     drop_reason: null
     issues: []
-    notes: null
+    notes: "Blind first pass: drop (all agree?). Under reconsideration."
   - ref: fiqhqa-99
     topic: hajj
     title:
@@ -2493,10 +2613,25 @@ rows:
         - - hanafi
           - hanbali
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: farewell-tawaf-skipped
+        scenario_condition: a pilgrim (not menstruating) left Makkah without doing the farewell tawaf
+        practical_question: Do I owe anything for skipping it?
+        positions:
+          - id: obligation-missed
+            label: It was obligatory; an expiation is due
+          - id: nothing-owed
+            label: Recommended only; nothing owed
+        mapping:
+          hanafi: obligation-missed
+          maliki: nothing-owed
+          shafii: obligation-missed
+          hanbali: obligation-missed
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: "Rule 8: obligatory vs recommended asked as a consequence. Shafi'i: al-azhar. The text gives wajib vs mustahabb; that leaving it requires an expiation (dam) is not stated here, second source must confirm."
+    notes: "Blind first pass: keep?, 3v1 (worried it fails the action test)."
   - ref: fiqhqa-101
     topic: hajj
     title:
@@ -2539,10 +2674,40 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: umrah-intercourse-before-shaving
+        scenario_condition: after completing the tawaf and sa'y of umrah, but before shaving or cutting the hair, the couple had intercourse
+        practical_question: Is the umrah invalid?
+        positions:
+          - id: valid
+            label: Umrah still valid
+          - id: invalid
+            label: Umrah invalidated
+        mapping:
+          hanafi: valid
+          maliki: valid
+          shafii: invalid
+          hanbali: invalid
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: "Hanafi: invalidates only before four rounds of tawaf. Maliki: only before sa'y is complete. Shafi'i/Hanbali: any time before release (shaving). After four rounds but before sa'y would give 3v1 (Hanafi valid)."
+      - issue_id: umrah-invalidated-expiation
+        scenario_condition: the couple had intercourse during umrah before doing the tawaf (so all agree the umrah is invalidated)
+        practical_question: "What expiation is due: a sheep or a camel?"
+        positions:
+          - id: sheep
+            label: A sheep
+          - id: camel
+            label: A camel (badana)
+        mapping:
+          hanafi: sheep
+          maliki: camel
+          shafii: camel
+          hanbali: sheep
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: "Also owed by all: continue the umrah and make it up. Non-invalidating intercourse: Hanafi sheep, Maliki camel; others not stated."
+    notes: "Blind first pass: keep?, 3v1."
   - ref: fiqhqa-102
     topic: zakat
     title:
@@ -2574,7 +2739,7 @@ rows:
     decision: todo
     drop_reason: null
     issues: []
-    notes: null
+    notes: "Blind first pass: drop (all the same). Under reconsideration."
   - ref: fiqhqa-103
     topic: zakat
     title:
@@ -2669,10 +2834,40 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: zakat-advance-two-years
+        scenario_condition: pays the zakat for the next two years now, in advance
+        practical_question: Does the advance payment count for both years?
+        positions:
+          - id: counts
+            label: Counts for both years
+          - id: does-not-count
+            label: Does not count beyond this year
+        mapping:
+          hanafi: counts
+          maliki: does-not-count
+          shafii: does-not-count
+          hanbali: counts
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: "Hanafi: 'for years'. Hanbali: two years only. Shafi'i: not beyond one year (a wajh allowing two, corrected by al-Isnawi, isn't the madhab). Maliki: not more than a month early (al-mu'tamad)."
+      - issue_id: zakat-advance-six-months
+        scenario_condition: pays this year's zakat six months before it is due
+        practical_question: Does it count?
+        positions:
+          - id: counts
+            label: Counts
+          - id: does-not-count
+            label: Does not count; too early
+        mapping:
+          hanafi: counts
+          maliki: does-not-count
+          shafii: counts
+          hanbali: counts
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: "Maliki (al-mu'tamad): not more than one month before the year ends, and disliked even then."
+    notes: "Blind first pass: keep, 4-way (years, 2 years, 1 year, 1 month)."
   - ref: fiqhqa-107
     topic: zakat
     title:
@@ -2719,10 +2914,25 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: gold-for-gold-zakat-year
+        scenario_condition: halfway through the zakat year, exchanged gold held as savings (not for trade) for other gold
+        practical_question: Does the zakat year carry on, or start again?
+        positions:
+          - id: continues
+            label: Carries on from the original date
+          - id: resets
+            label: Starts again from the exchange
+        mapping:
+          hanafi: continues
+          maliki: continues
+          shafii: resets
+          hanbali: continues
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: "Hanafi agree with Maliki/Hanbali for gold and silver (athman), with Shafi'i for other assets. Shafi'i: currency exchange (sarf) always resets. Livestock-for-livestock would be 2v2 (Hanafi, Shafi'i reset); not coded, low realism."
+    notes: "Blind first pass: keep?, 3v1."
   - ref: fiqhqa-110
     topic: zakat
     title:
@@ -2763,10 +2973,25 @@ rows:
         - - hanafi
           - shafii
           - hanbali
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: zakat-to-grandfather
+        scenario_condition: the grandfather is poor and the grandchild has not taken on supporting him
+        practical_question: Can I give my zakat to my grandfather?
+        positions:
+          - id: allowed
+            label: Allowed
+          - id: not-allowed
+            label: Not allowed
+        mapping:
+          hanafi: not-allowed
+          maliki: allowed
+          shafii: not-allowed
+          hanbali: not-allowed
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: "3v1, not 2v2: only Maliki allows it (unless he has committed himself to supporting him). Applies both ways (grandfather to grandchild)."
+    notes: "Blind first pass: keep, 2v2."
   - ref: fiqhqa-111
     topic: zakat
     title:
@@ -2797,10 +3022,25 @@ rows:
       ar:
         - - shafii
           - hanbali
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: zakat-insane-wealth
+        scenario_condition: a guardian manages the wealth of a person who is legally insane
+        practical_question: Must zakat be paid from his wealth?
+        positions:
+          - id: due
+            label: Zakat is due
+          - id: not-due
+            label: No zakat is due
+        mapping:
+          hanafi: not-due
+          maliki: due
+          shafii: due
+          hanbali: due
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: Maliki/Shafi'i/Hanbali treat a child's wealth the same, but the text doesn't state the Hanafi view on children, so the scenario uses insanity only.
+    notes: "Blind first pass: keep, 3v1."
   - ref: fiqhqa-115
     topic: zakat
     title:
@@ -2845,7 +3085,22 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: zakat-poor-turned-rich
+        scenario_condition: gave zakat to someone believed to be poor, who turned out to be wealthy
+        practical_question: Does it count, or must I pay again?
+        positions:
+          - id: counts
+            label: Counts; nothing more owed
+          - id: pay-again
+            label: Doesn't count; pay again
+        mapping:
+          hanafi: counts
+          maliki: pay-again
+          shafii: pay-again
+          hanbali: counts
+        coded_by: Kinan (batch 6, 2026-11-28)
+        notes: "2v2 in this case: the Hanbali 'doesn't count' view excludes 'thought poor, turned out rich'. Other mistakes would be 3v1 (Hanafi counts). Hanafi: Abu Hanifa and Muhammad; Abu Yusuf dissents. Maliki/Shafi'i: the case where the owner pays it himself; Shafi'i per al-Nawawi (al-madhhab)."
+    notes: "Blind first pass: keep?, 3v1."
