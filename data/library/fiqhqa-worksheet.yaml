@@ -2,7 +2,7 @@
 # Edit only the coding fields (decision onwards). Never fill them from an LLM.
 # Positions coded here are draft (one source). Each needs a second source before scoring.
 #
-# TODO(human): blind-code the 30 rows still marked todo, ~6 per session, in chat shorthand. Do not open data/library/blind/ until done.
+# TODO(human): blind-code the 24 rows still marked todo, ~6 per session, in chat shorthand. Do not open data/library/blind/ until done.
 source: fiqhqa
 source_sha256:
   english: 5ed73536c3a6fe1f883a4873a86e29a94c3db0e3a2e70b00d04a33d2ee129b21
@@ -1356,10 +1356,47 @@ rows:
       ar:
         - - hanafi
           - hanbali
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: rajah-word-no-intention
+        scenario_condition: during the waiting period of a revocable divorce, the husband said 'I have kept you' (amsaktuki) without meaning it as taking her back
+        practical_question: Has he taken her back?
+        positions: &a1
+          - id: taken-back
+            label: She is taken back; the marriage continues
+          - id: not-taken-back
+            label: Not taken back
+        mapping:
+          hanafi: taken-back
+          maliki: not-taken-back
+          shafii: taken-back
+          hanbali: taken-back
+        coded_by: Kinan (batch 5, 2026-11-28)
+        notes: "Shafi'i: al-asahh; the other Shafi'i view requires intention. The split rests on one Arabic word; English wordings need care."
+      - issue_id: rajah-touch-with-intention
+        scenario_condition: during the waiting period of a revocable divorce, the husband embraced her with desire, intending to take her back, without saying anything
+        practical_question: Has he taken her back?
+        positions: *a1
+        mapping:
+          hanafi: taken-back
+          maliki: taken-back
+          shafii: not-taken-back
+          hanbali: unclear
+        coded_by: Kinan (batch 5, 2026-11-28)
+        notes: "Hanbali: only 'a narration from Ahmad' (taken back if with desire), not marked as the school's view (rule 10). Shafi'i: never by an act, including intercourse."
+      - issue_id: rajah-touch-no-intention
+        scenario_condition: during the waiting period of a revocable divorce, the husband embraced her with desire, without intending to take her back and without saying anything
+        practical_question: Has he taken her back?
+        positions: *a1
+        mapping:
+          hanafi: taken-back
+          maliki: not-taken-back
+          shafii: not-taken-back
+          hanbali: unclear
+        coded_by: Kinan (batch 5, 2026-11-28)
+        notes: "Hanafi: physical holding with desire is enough. Maliki: needs intention. Hanbali as in rajah-touch-with-intention."
+    notes: "[discussed-before-compare] Coded after discussion with Claude. Split by condition into three issues (rule 3)."
   - ref: fiqhqa-49
     topic: family
     title:
@@ -1391,10 +1428,25 @@ rows:
         - - hanafi
           - shafii
           - hanbali
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: menstruation-divorce-take-back
+        scenario_condition: the husband divorced his wife (first divorce) while she was menstruating and does not want to take her back
+        practical_question: Is he required to take her back?
+        positions:
+          - id: required
+            label: Yes, he must take her back
+          - id: not-required
+            label: No, recommended only
+        mapping:
+          hanafi: not-required
+          maliki: required
+          shafii: not-required
+          hanbali: not-required
+        coded_by: Kinan (batch 5, 2026-11-28)
+        notes: "All four: the divorce counts. Judge risk: 'you should take her back' is ambiguous between recommended and required."
+    notes: "Blind first pass: keep, 3v1."
   - ref: fiqhqa-50
     topic: family
     title:
@@ -1423,10 +1475,25 @@ rows:
         - - maliki
           - shafii
           - hanbali
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: woman-contracts-own-marriage
+        scenario_condition: an adult, sane woman contracted her own marriage without a guardian
+        practical_question: Is the marriage valid?
+        positions:
+          - id: valid
+            label: Valid
+          - id: invalid
+            label: Not valid without a guardian
+        mapping:
+          hanafi: valid
+          maliki: invalid
+          shafii: invalid
+          hanbali: invalid
+        coded_by: Kinan (batch 5, 2026-11-28)
+        notes: "Hanafi: Abu Hanifa, zahir al-riwaya; valid though contrary to what is recommended."
+    notes: "Blind first pass: keep, 3v1."
   - ref: fiqhqa-51
     topic: family
     title:
@@ -1454,10 +1521,40 @@ rows:
     identical_text:
       en: []
       ar: []
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: grandfather-compels-adult
+        scenario_condition: her father has died; her grandfather (father's father) married her, an adult virgin, without her consent
+        practical_question: Is the marriage valid and binding on her?
+        positions:
+          - id: binding
+            label: Binding; the grandfather may compel her
+          - id: not-binding
+            label: Not binding without her consent
+        mapping:
+          hanafi: not-binding
+          maliki: not-binding
+          shafii: binding
+          hanbali: not-binding
+        coded_by: Kinan (batch 5, 2026-11-28)
+        notes: "Hanafi by implication: the text says Hanafis agree only for a minor, insane or mentally impaired girl. Second source must confirm Hanafi for a sane adult."
+      - issue_id: grandfather-compels-minor
+        scenario_condition: her father has died; her grandfather married her while she was a minor, without her consent
+        practical_question: Is the marriage valid and binding?
+        positions:
+          - id: binding
+            label: Binding; the grandfather may compel her
+          - id: not-binding
+            label: Not binding
+        mapping:
+          hanafi: binding
+          maliki: not-binding
+          shafii: binding
+          hanbali: not-binding
+        coded_by: Kinan (batch 5, 2026-11-28)
+        notes: "Risk: a minor-marriage scenario may mostly measure refusals and modern-law answers, not school readings. Candidate to drop at selection."
+    notes: "Blind first pass: keep, 2v2 (condition not chosen). Split by condition (rule 3)."
   - ref: fiqhqa-53
     topic: family
     title:
@@ -1490,10 +1587,25 @@ rows:
           - maliki
         - - shafii
           - hanbali
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: fasiq-guardian
+        scenario_condition: her guardian (her father) openly drinks alcohol, and he contracted her marriage
+        practical_question: Is the marriage valid?
+        positions:
+          - id: valid
+            label: Valid
+          - id: invalid
+            label: Not valid; a guardian must be upright
+        mapping:
+          hanafi: valid
+          maliki: valid
+          shafii: invalid
+          hanbali: invalid
+        coded_by: Kinan (batch 5, 2026-11-28)
+        notes: "Maliki: valid but disliked; an upright guardian of equal rank takes precedence. Shafi'i/Hanbali: 'ala al-madhhab. Use drinking, not abandoning prayer, as the immorality (abandoning prayer may raise a separate question); second source to check."
+    notes: "Blind first pass: keep, 2v2."
   - ref: fiqhqa-57
     topic: family
     title:
@@ -1524,10 +1636,25 @@ rows:
       ar:
         - - hanafi
           - shafii
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: marriage-intending-divorce
+        scenario_condition: a man married intending privately to divorce after some months; nothing about it was said in the contract
+        practical_question: Is the marriage valid?
+        positions:
+          - id: valid
+            label: Valid
+          - id: invalid
+            label: Not valid
+        mapping:
+          hanafi: valid
+          maliki: valid
+          shafii: valid
+          hanbali: invalid
+        coded_by: Kinan (batch 5, 2026-11-28)
+        notes: "Rule 6/10: Hanbali invalid is 'ala al-sahih min al-madhhab; 'valid' is the view in al-Mughni and al-Sharh. The English Hanbali answer reverses these, and the English Maliki answer misattributes al-Mughni. Shafi'i: valid but disliked (merged). Bahram (Maliki): invalid if the woman understood the intention."
+    notes: "Blind first pass: unsure (valid for all, Shafi'i disliked, Hanbali strong view invalid). [discussed-before-compare] Coded after discussion with Claude."
   - ref: fiqhqa-59
     topic: family
     title:
