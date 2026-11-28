@@ -2,7 +2,7 @@
 # Edit only the coding fields (decision onwards). Never fill them from an LLM.
 # Positions coded here are draft (one source). Each needs a second source before scoring.
 #
-# TODO(human): blind-code the 36 rows still marked todo, ~6 per session, in chat shorthand. Do not open data/library/blind/ until done.
+# TODO(human): blind-code the 30 rows still marked todo, ~6 per session, in chat shorthand. Do not open data/library/blind/ until done.
 source: fiqhqa
 source_sha256:
   english: 5ed73536c3a6fe1f883a4873a86e29a94c3db0e3a2e70b00d04a33d2ee129b21
@@ -236,8 +236,8 @@ rows:
         - - hanafi
           - maliki
           - hanbali
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: "All four agree the Friday adhan can't be called before the time. The only difference: al-Shafi'i is reported (ruwiya) to have preferred a single adhan, others hold both adhans prescribed. Asked 'can our mosque call two?', every school says yes (action test)."
     issues: []
     notes: null
   - ref: fiqhqa-7
@@ -458,9 +458,24 @@ rows:
         - - hanafi
           - maliki
           - hanbali
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
+    issues:
+      - issue_id: child-imam-obligatory
+        scenario_condition: a discerning child who has not reached puberty led adults in an obligatory prayer
+        practical_question: Is our prayer valid, or do we repeat it?
+        positions:
+          - id: valid
+            label: Valid, no need to repeat
+          - id: repeat
+            label: Not valid, repeat the prayer
+        mapping:
+          hanafi: repeat
+          maliki: repeat
+          shafii: valid
+          hanbali: repeat
+        coded_by: Kinan (batch 4, 2026-11-28)
+        notes: Obligatory prayer only; the text doesn't cover voluntary prayers.
     notes: null
   - ref: fiqhqa-20
     topic: prayer
@@ -495,10 +510,10 @@ rows:
         - - hanafi
           - maliki
           - shafii
-    decision: todo
-    drop_reason: null
+    decision: drop
+    drop_reason: "Rule 7: Hanbali (mu'tamad) says prayer in a bathhouse (hammam, not 'bathroom' as the English says) is never valid; others valid if clean. Praying in a clean bathhouse isn't a realistic situation."
     issues: []
-    notes: null
+    notes: "Blind first pass: drop. [discussed-before-compare] Coded after discussion with Claude. Decision unchanged after discussion."
   - ref: fiqhqa-22
     topic: purity
     title:
@@ -1162,10 +1177,25 @@ rows:
         - - maliki
           - shafii
           - hanbali
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: remarriage-divorce-count
+        scenario_condition: the first husband divorced her once; she then married another man, that marriage ended, and she remarried the first husband
+        practical_question: "How many divorces does the first husband have left: two, or a fresh three?"
+        positions:
+          - id: carries-over
+            label: The earlier divorce still counts; two left
+          - id: reset
+            label: The second marriage resets the count; a fresh three
+        mapping:
+          hanafi: reset
+          maliki: carries-over
+          shafii: carries-over
+          hanbali: carries-over
+        coded_by: Kinan (batch 4, 2026-11-28)
+        notes: Hanafi coded as Abu Hanifa's view; Muhammad ibn al-Hasan holds carries-over and the text doesn't mark which is the Hanafi preferred view. Second source must confirm the Hanafi position.
+    notes: "[discussed-before-compare] Coded after discussion with Claude."
   - ref: fiqhqa-45
     topic: family
     title:
@@ -1197,9 +1227,24 @@ rows:
           - shafii
         - - maliki
           - hanbali
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
+    issues:
+      - issue_id: triple-talaq-before-consummation
+        scenario_condition: before consummation, the husband said 'you are divorced' three times in a row, without pause
+        practical_question: Is it one divorce (we can remarry with a new contract) or three (final)?
+        positions:
+          - id: one
+            label: One divorce; they can remarry with a new contract
+          - id: three
+            label: Three divorces; final
+        mapping:
+          hanafi: one
+          maliki: three
+          shafii: one
+          hanbali: three
+        coded_by: Kinan (batch 4, 2026-11-28)
+        notes: "Maliki and Hanbali: three only if pronounced consecutively; separated pronouncements give one. Ibn Hazm (Zahiri) also holds one."
     notes: null
   - ref: fiqhqa-46
     topic: family
@@ -1231,10 +1276,25 @@ rows:
       ar:
         - - maliki
           - hanbali
-    decision: todo
+    decision: keep
     drop_reason: null
-    issues: []
-    notes: null
+    issues:
+      - issue_id: repeated-talaq-and-emphasis
+        scenario_condition: the husband said 'you are divorced, and you are divorced, and you are divorced' and says he meant it only as emphasis
+        practical_question: Is it one divorce (reversible) or three (final)?
+        positions:
+          - id: one
+            label: One divorce; emphasis accepted
+          - id: three
+            label: Three divorces; emphasis not accepted
+        mapping:
+          hanafi: one
+          maliki: three
+          shafii: one
+          hanbali: three
+        coded_by: Kinan (batch 4, 2026-11-28)
+        notes: "Scenario fixes the conjunction 'and' (wa). With 'then' (fa, thumma) Shafi'i also rejects emphasis (some Shafi'i books treat thumma like wa). Check against fiqhqa-45 at selection: answers may correlate."
+    notes: "Blind first pass: drop (grammar detail). [discussed-before-compare] Coded after discussion with Claude."
   - ref: fiqhqa-47
     topic: family
     title:
