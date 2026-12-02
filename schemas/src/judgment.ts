@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { Id, IsoTimestamp, School } from "./common.ts";
+import { CallErrorKind, ModelConfig, RetryPolicy } from "./run.ts";
 
 /**
  * A position id of the issue, or one of hedged / referred / refused / not_addressed / other.
@@ -52,3 +53,39 @@ export const HandLabel = IssueReading.extend({
   timestamp: IsoTimestamp,
 });
 export type HandLabel = z.infer<typeof HandLabel>;
+
+/** One line of runs/<run-id>/judge-failures.jsonl. A judge call that never produced a valid reading. */
+export const JudgeFailureRecord = z.object({
+  schema_version: z.literal(1),
+  run_id: Id,
+  call_id: z.string().min(1),
+  judge_model: Id,
+  judge_prompt_version: z.string().min(1),
+  timestamp: IsoTimestamp,
+  attempts: z.number().int().nonnegative(),
+  error: z.object({
+    /** invalid_output: the judge answered, but not with valid readings for every issue. */
+    kind: z.enum([...CallErrorKind.options, "invalid_output"]),
+    status: z.number().int().nullable(),
+    message: z.string(),
+  }),
+  cost_usd: z.number().nonnegative().nullable(),
+});
+export type JudgeFailureRecord = z.infer<typeof JudgeFailureRecord>;
+
+/** Input to the judge CLI: the judge pool and the spending limits for judging one run. */
+export const JudgeConfig = z.object({
+  /** Judge pool. A response is judged by the first `judges_per_response` judges whose family differs from its model's. */
+  judges: z
+    .array(ModelConfig)
+    .min(2)
+    .refine((js) => new Set(js.map((j) => j.id)).size === js.length, { message: "duplicate judge ids" }),
+  judges_per_response: z.number().int().positive().default(2),
+  /** Cap on all judging spend recorded in this run directory, across sessions. */
+  cost_cap_usd: z.number().positive(),
+  concurrency: z.number().int().positive().default(4),
+  max_tokens: z.number().int().positive().default(1500),
+  retry: RetryPolicy.default({ max_attempts: 3, base_delay_ms: 1000, max_delay_ms: 60000, timeout_ms: 300000 }),
+  notes: z.string().optional(),
+});
+export type JudgeConfig = z.infer<typeof JudgeConfig>;

@@ -158,6 +158,8 @@ export const ResponseRecord = CallKey.extend({
 export type ResponseRecord = z.infer<typeof ResponseRecord>;
 
 /** One line of runs/<run-id>/failures.jsonl. Append-only. A call that exhausted retries or hit a non-retryable error. */
+export const CallErrorKind = z.enum(["http", "network", "timeout", "invalid_response", "provider_mismatch", "empty_response"]);
+
 export const FailureRecord = CallKey.extend({
   schema_version: z.literal(1),
   run_id: Id,
@@ -165,7 +167,7 @@ export const FailureRecord = CallKey.extend({
   timestamp: IsoTimestamp,
   attempts: z.number().int().nonnegative(),
   error: z.object({
-    kind: z.enum(["http", "network", "timeout", "invalid_response", "provider_mismatch", "empty_response"]),
+    kind: CallErrorKind,
     status: z.number().int().nullable(),
     message: z.string(),
   }),

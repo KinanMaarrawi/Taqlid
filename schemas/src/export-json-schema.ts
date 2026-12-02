@@ -16,6 +16,8 @@ const targets: Record<string, z.ZodType> = {
   failure: s.FailureRecord,
   judgment: s.JudgmentRecord,
   hand_label: s.HandLabel,
+  judge_failure: s.JudgeFailureRecord,
+  judge_config: s.JudgeConfig,
 };
 
 const outDir = join(dirname(fileURLToPath(import.meta.url)), "..", "json");

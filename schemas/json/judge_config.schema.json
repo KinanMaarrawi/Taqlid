@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "judges": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]*$"
+          },
+          "family": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]*$"
+          },
+          "api": {
+            "type": "string",
+            "enum": [
+              "openrouter",
+              "mock"
+            ]
+          },
+          "api_model": {
+            "type": "string",
+            "minLength": 1
+          },
+          "upstream_provider": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default_temperature": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "default_temperature_source": {
+            "type": "string"
+          },
+          "max_call_cost_usd": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "concurrency": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "id",
+          "family",
+          "api",
+          "api_model",
+          "default_temperature"
+        ]
+      }
+    },
+    "judges_per_response": {
+      "default": 2,
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "cost_cap_usd": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "concurrency": {
+      "default": 4,
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "max_tokens": {
+      "default": 1500,
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "retry": {
+      "default": {
+        "max_attempts": 3,
+        "base_delay_ms": 1000,
+        "max_delay_ms": 60000,
+        "timeout_ms": 300000
+      },
+      "type": "object",
+      "properties": {
+        "max_attempts": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "base_delay_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "max_delay_ms": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "max_attempts",
+        "base_delay_ms",
+        "max_delay_ms",
+        "timeout_ms"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "judges",
+    "cost_cap_usd"
+  ]
+}

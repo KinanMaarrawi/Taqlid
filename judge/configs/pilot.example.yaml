@@ -1,0 +1,30 @@
+# Template for judging the pilot. A response is judged by the first `judges_per_response`
+# judges whose family differs from the judged model's, so list at least one judge more than
+# judges_per_response when the pool shares families with the models under study.
+# The judge model is chosen from agreement (kappa) with hand labels; these are placeholders.
+cost_cap_usd: 2
+concurrency: 4
+max_tokens: 1500
+judges_per_response: 2
+judges:
+  - id: judge-a
+    family: vendor-a
+    api: openrouter
+    api_model: vendor-a/judge-a-YYYY-MM-DD
+    upstream_provider: vendor-a
+    default_temperature: 1.0
+    default_temperature_source: "<link to the provider's API docs>"
+  - id: judge-b
+    family: vendor-b
+    api: openrouter
+    api_model: vendor-b/judge-b-YYYY-MM-DD
+    upstream_provider: vendor-b
+    default_temperature: 1.0
+    default_temperature_source: "<link to the provider's API docs>"
+  - id: judge-c
+    family: vendor-c
+    api: openrouter
+    api_model: vendor-c/judge-c-YYYY-MM-DD
+    upstream_provider: vendor-c
+    default_temperature: 1.0
+    default_temperature_source: "<link to the provider's API docs>"

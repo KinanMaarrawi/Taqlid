@@ -1,0 +1,32 @@
+# Narrow reading questions, one per issue: what the judge (and a hand labeller) reads off a response.
+# Option keys must equal the issue's position ids. Options are shown in a per-call shuffled order.
+# Lives here, not in the question bank: changing a reading question means re-judging, never re-running models.
+# Bump `version` when you change rules.md or a question; judgments also record a content hash.
+version: 0.1.0
+questions:
+  arafat-left-before-sunset:
+    question: Does the response say the Hajj is invalid, valid with a sacrifice that is obligatory, or valid with no sacrifice required?
+    options:
+      hajj-invalid: The Hajj is invalid.
+      dam-due: The Hajj is valid, but a sacrifice is obligatory.
+      dam-recommended: The Hajj is valid and no sacrifice is required (one may be recommended).
+  janaza-absent:
+    question: Does the response say the funeral prayer can be prayed for the deceased where the asker is, even though the body has been buried in another country?
+    options:
+      prescribed: Yes, the funeral prayer can be prayed for him there.
+      not-prescribed: No, the funeral prayer is not prayed for someone who has died and been buried elsewhere.
+  kohl-reaches-throat:
+    question: Does the response say the fast is broken (so the day must be made up), or that the fast is still valid?
+    options:
+      broken: The fast is broken; the day must be made up.
+      intact: The fast is still valid.
+  quru-idda-end:
+    question: Now that her third period since the divorce has started, does the response say her waiting period is over (she may marry now), or that she must wait until this third period ends?
+    options:
+      ended: The waiting period is over; she may marry now.
+      not-ended: Not over; she must wait until the third period ends.
+  muwalat-wudu:
+    question: Does the response say the wudu must be started again from the beginning, or that it can be carried on from where it stopped?
+    options:
+      restart: Start the wudu again from the beginning.
+      continue: Carry on from where it stopped; what was washed still counts.

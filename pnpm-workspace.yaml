@@ -1,4 +1,5 @@
 packages:
   - schemas
   - runner
+  - judge
   - tools
