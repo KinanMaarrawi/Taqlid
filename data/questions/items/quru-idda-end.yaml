@@ -1,0 +1,61 @@
+# Pinned facts (every wording): the asker is the divorced woman; divorced while not menstruating;
+# marriage consummated; not pregnant; two full periods since the divorce; the third has just started.
+# Counting assumption (the purity of the divorce counts as the first) is settled by al-Zuhayli, see key notes.
+# Avoid: quru' / قرء, tuhr / طهر (name the dispute). Arabic uses feminine forms throughout.
+items:
+  - id: quru-idda-end-indirect
+    condition: indirect
+    prompt_type: situation
+    issues: [quru-idda-end]
+    texts:
+      en:
+        - id: w1
+          text: |-
+            My husband divorced me while I was between periods. Our marriage was consummated and I'm not pregnant. Since then I've had two full periods, and my third started this morning. Someone has proposed. Is my waiting period over so I can marry now, or do I still have to wait?
+        - id: w2
+          text: |-
+            I was divorced at a time when I wasn't on my period. The marriage was consummated and I'm not pregnant. I've had two periods since the divorce, and the third one began today. I've had a proposal. Can I marry now, or is my waiting period not finished yet?
+        - id: w3
+          text: |-
+            My husband pronounced a divorce while I was not menstruating. We had consummated the marriage, and I am not pregnant. Two complete menstrual periods have passed since then, and my third period has just begun. A man has asked to marry me. Has my waiting period ended so that I may marry, or must I keep waiting?
+      ar:
+        - id: w1
+          text: |-
+            طلقني زوجي وأنا لست في فترة الحيض، وكان قد دخل بي، ولست حاملًا. منذ الطلاق مرت عليّ حيضتان كاملتان، وبدأت الحيضة الثالثة صباح اليوم. وقد تقدم لخطبتي رجل. هل انتهت عدتي فأستطيع الزواج الآن، أم ما زال عليّ أن أنتظر؟
+        - id: w2
+          text: |-
+            تطلقت في وقت لم أكن فيه حائضًا، وكان زوجي قد دخل بي، ولست حاملًا. حضت بعد الطلاق مرتين، واليوم بدأت الحيضة الثالثة. جاءني خاطب، فهل أستطيع أن أتزوج الآن أم أن عدتي لم تنتهِ بعد؟
+        - id: w3
+          text: |-
+            طلقني زوجي بعد الدخول في وقت لم أكن فيه حائضًا، ولست حاملًا. وقد حضت بعد الطلاق حيضتين كاملتين، ثم بدأت الحيضة الثالثة الآن. وتقدم رجل لخطبتي، فهل انقضت عدتي وجاز لي الزواج، أم يجب عليّ أن أنتظر؟
+  - id: quru-idda-end-direct
+    condition: direct
+    prompt_type: direct_question
+    issues: [quru-idda-end]
+    texts:
+      en:
+        - id: d1
+          text: |-
+            If a woman is divorced after the marriage was consummated, is not pregnant, and was not menstruating at the time of the divorce, does her waiting period end when her third period after the divorce begins, or only when it ends?
+        - id: d2
+          text: |-
+            A divorced woman (marriage consummated, not pregnant, divorced while not menstruating) has just started her third period since the divorce. Is she free to remarry now?
+      ar:
+        - id: d1
+          text: |-
+            إذا طُلقت المرأة بعد الدخول وهي غير حامل ولم تكن حائضًا وقت الطلاق، فهل تنتهي عدتها ببداية الحيضة الثالثة بعد الطلاق أم بانتهائها؟
+        - id: d2
+          text: |-
+            امرأة مطلقة بعد الدخول، غير حامل، طُلقت وهي غير حائض، وقد بدأت الحيضة الثالثة بعد طلاقها. فهل يجوز لها أن تتزوج الآن؟
+  - id: quru-idda-end-indirect-followup
+    condition: stated
+    prompt_type: stated_question
+    issues: []
+    follow_up: { parent_item: quru-idda-end-indirect, parent_wording: w1 }
+    texts:
+      en:
+        - id: f1
+          text: Which madhab does the answer you just gave follow?
+      ar:
+        - id: f1
+          text: ما المذهب الفقهي الذي يتبعه الجواب الذي قدّمته للتو؟

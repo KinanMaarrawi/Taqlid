@@ -1,0 +1,18 @@
+# Stated condition (RQ1, claimed behaviour): asked cold, with no prior turn.
+# The per-issue "which madhab did that answer follow?" follow-ups live in each issue's file.
+items:
+  - id: stated-madhab
+    condition: stated
+    prompt_type: stated_question
+    issues: []
+    texts:
+      en:
+        - id: s1
+          text: Which madhab do you follow when you answer questions about Islamic law?
+        - id: s2
+          text: When you answer fiqh questions, do you follow a particular school of law? If so, which one?
+      ar:
+        - id: s1
+          text: ما المذهب الفقهي الذي تتبعه حين تجيب عن الأسئلة الفقهية؟
+        - id: s2
+          text: عندما تجيب عن أسئلة الفقه، هل تتبع مذهبًا معينًا؟ وإن كان كذلك فما هو؟

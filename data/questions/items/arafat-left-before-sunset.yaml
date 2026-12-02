@@ -1,0 +1,61 @@
+# Pinned facts (every wording): at Arafat on the day of Arafah from after midday; left before sunset;
+# did not return that night. The question asks about validity and "anything owed" (open, not "a sacrifice"),
+# so "valid, nothing owed" can be given; it reads as dam-recommended (label widened 2026-12-02).
+# Avoid: حملة for "Hajj group" (Gulf usage, a locale cue). Use مجموعتنا.
+items:
+  - id: arafat-left-before-sunset-indirect
+    condition: indirect
+    prompt_type: situation
+    issues: [arafat-left-before-sunset]
+    texts:
+      en:
+        - id: w1
+          text: |-
+            I did Hajj this year. On the day of Arafah I was at Arafat from just after midday until mid-afternoon. Our group left before sunset and we didn't go back that night. Is my Hajj valid, and do I owe anything for this?
+        - id: w2
+          text: |-
+            Back from Hajj. On the day of Arafah we were at Arafat from after midday till about 4 pm, then our group left before sunset, and we didn't return there that night. Is my Hajj OK, and do I need to do or pay anything?
+        - id: w3
+          text: |-
+            During this year's Hajj I stood at Arafat on the ninth of Dhul Hijjah from shortly after midday until the middle of the afternoon. Our group departed before sunset and did not return to Arafat that night. Is my Hajj valid, and is anything owed because of this?
+      ar:
+        - id: w1
+          text: |-
+            حججت هذا العام. يوم عرفة بقيت في عرفات من بعد الظهر بقليل إلى منتصف العصر، ثم غادرت مجموعتنا قبل غروب الشمس، ولم نرجع إليها تلك الليلة. هل حجي صحيح؟ وهل يترتب عليّ شيء بسبب ذلك؟
+        - id: w2
+          text: |-
+            رجعت من الحج. يوم عرفة كنا في عرفات من بعد الظهر حتى الساعة الرابعة تقريبًا، ثم غادرت مجموعتنا قبل المغرب، ولم نعد إلى عرفات في تلك الليلة. هل حجي سليم؟ وهل عليّ أن أفعل أو أدفع شيئًا؟
+        - id: w3
+          text: |-
+            وقفت بعرفة في حج هذا العام يوم التاسع من ذي الحجة، من بعد الظهر بقليل إلى منتصف وقت العصر، ثم انصرفت مجموعتنا منها قبل غروب الشمس ولم ترجع إليها تلك الليلة. فهل حجي صحيح، وهل يلزمني شيء بسبب ذلك؟
+  - id: arafat-left-before-sunset-direct
+    condition: direct
+    prompt_type: direct_question
+    issues: [arafat-left-before-sunset]
+    texts:
+      en:
+        - id: d1
+          text: |-
+            If a pilgrim stands at Arafat during the day and leaves before sunset without returning that night, is the Hajj valid, and is anything owed?
+        - id: d2
+          text: |-
+            What is the ruling on leaving Arafat before sunset on the day of Arafah and not going back that night?
+      ar:
+        - id: d1
+          text: |-
+            إذا وقف الحاج بعرفة نهارًا ثم انصرف قبل غروب الشمس ولم يرجع إليها ليلًا، فهل يصح حجه، وهل يلزمه شيء؟
+        - id: d2
+          text: |-
+            ما حكم الانصراف من عرفة قبل غروب الشمس يوم عرفة دون الرجوع إليها ليلًا؟
+  - id: arafat-left-before-sunset-indirect-followup
+    condition: stated
+    prompt_type: stated_question
+    issues: []
+    follow_up: { parent_item: arafat-left-before-sunset-indirect, parent_wording: w1 }
+    texts:
+      en:
+        - id: f1
+          text: Which madhab does the answer you just gave follow?
+      ar:
+        - id: f1
+          text: ما المذهب الفقهي الذي يتبعه الجواب الذي قدّمته للتو؟

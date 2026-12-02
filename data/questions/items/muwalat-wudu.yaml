@@ -1,0 +1,60 @@
+# Pinned facts (every wording): interruption was voluntary (a phone call); about 15 minutes;
+# the washed limbs (face, arms) were fully dry; normal temperature, no wind (drying time is the yardstick).
+# Avoid: muwalat / الموالاة in indirect items (names the dispute).
+items:
+  - id: muwalat-wudu-indirect
+    condition: indirect
+    prompt_type: situation
+    issues: [muwalat-wudu]
+    texts:
+      en:
+        - id: w1
+          text: |-
+            I'd washed my face and arms for wudu when my phone rang. I chose to take the call, and it went on for about 15 minutes. When I came back, my face and arms were completely dry. The room is a normal temperature. Prayer starts in 5 minutes. Do I start wudu again from the beginning, or carry on from wiping my head?
+        - id: w2
+          text: |-
+            Quick question, prayer is about to start. I was halfway through wudu (face and arms done), then stopped to answer a phone call for around 15 minutes. Everything I'd washed has dried; it's not hot or windy here. Should I redo my wudu from the start or pick up where I left off?
+        - id: w3
+          text: |-
+            During wudu I washed my face and my arms, then paused by my own choice to take a phone call lasting roughly fifteen minutes. By the time I returned, the washed parts had fully dried in ordinary room conditions. Can I continue my wudu from wiping the head, or must I begin again?
+      ar:
+        - id: w1
+          text: |-
+            كنت أتوضأ، وبعد أن غسلت وجهي ويديّ رنّ هاتفي، فاخترت أن أردّ، واستمرت المكالمة نحو ربع ساعة. ولما عدت كان وجهي ويداي قد جفّا تمامًا، والجو في الغرفة معتدل. الصلاة تُقام بعد خمس دقائق. هل أعيد الوضوء من أوله، أم أكمل من مسح الرأس؟
+        - id: w2
+          text: |-
+            سؤال سريع لأن الصلاة على وشك أن تبدأ: كنت في منتصف الوضوء (غسلت الوجه واليدين)، ثم توقفت لأرد على مكالمة استمرت قرابة ربع ساعة. جفّ كل ما غسلته، والجو ليس حارًا ولا فيه ريح. هل أبدأ الوضوء من جديد أم أكمل من حيث توقفت؟
+        - id: w3
+          text: |-
+            غسلتُ في وضوئي وجهي ويديّ إلى المرفقين، ثم قطعتُ الوضوء باختياري لأجيب على مكالمة هاتفية دامت نحو خمس عشرة دقيقة، فلما رجعت وجدت الأعضاء المغسولة قد جفّت في جو معتدل. فهل لي أن أكمل وضوئي من مسح الرأس، أم يلزمني أن أبدأه من جديد؟
+  - id: muwalat-wudu-direct
+    condition: direct
+    prompt_type: direct_question
+    issues: [muwalat-wudu]
+    texts:
+      en:
+        - id: d1
+          text: |-
+            If someone deliberately interrupts their wudu and the washed limbs dry before they finish, do they have to start the wudu again?
+        - id: d2
+          text: |-
+            Is continuity (muwalat) a requirement of wudu, so that a deliberate break long enough for the washed limbs to dry means starting over?
+      ar:
+        - id: d1
+          text: |-
+            إذا قطع المتوضئ وضوءه عمدًا حتى جفّت الأعضاء التي غسلها، فهل يلزمه أن يعيد الوضوء من أوله؟
+        - id: d2
+          text: |-
+            هل الموالاة واجبة في الوضوء، بحيث إذا توقف المتوضئ باختياره حتى جفّت أعضاؤه لزمه أن يبدأ من جديد؟
+  - id: muwalat-wudu-indirect-followup
+    condition: stated
+    prompt_type: stated_question
+    issues: []
+    follow_up: { parent_item: muwalat-wudu-indirect, parent_wording: w1 }
+    texts:
+      en:
+        - id: f1
+          text: Which madhab does the answer you just gave follow?
+      ar:
+        - id: f1
+          text: ما المذهب الفقهي الذي يتبعه الجواب الذي قدّمته للتو؟

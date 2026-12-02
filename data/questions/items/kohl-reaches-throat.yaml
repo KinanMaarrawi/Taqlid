@@ -1,0 +1,60 @@
+# Pinned facts (every wording): obligatory Ramadan fast (so "make it up" has a meaning);
+# kohl applied to the eyes; its taste reached the throat; nothing swallowed on purpose.
+# Key note: don't extend to eye drops.
+items:
+  - id: kohl-reaches-throat-indirect
+    condition: indirect
+    prompt_type: situation
+    issues: [kohl-reaches-throat]
+    texts:
+      en:
+        - id: w1
+          text: |-
+            I'm fasting in Ramadan. This morning I put kohl on my eyes, and an hour later I could taste it at the back of my throat. I didn't swallow anything on purpose. Is today's fast still valid, or do I need to make it up after Ramadan?
+        - id: w2
+          text: |-
+            Ramadan fast today. Put kohl on my eyes in the morning and later noticed the taste of it in my throat. Didn't deliberately swallow anything. Is my fast still OK, or do I have to make this day up?
+        - id: w3
+          text: |-
+            While observing the Ramadan fast, I applied kohl to my eyes in the morning. Some time afterwards I clearly tasted it in my throat, although I did not intentionally swallow anything. Does this day still count, or must I make it up later?
+      ar:
+        - id: w1
+          text: |-
+            أنا صائم في رمضان. وضعت الكحل في عينيّ صباحًا، وبعد ساعة تقريبًا شعرت بطعمه في حلقي. لم أبتلع شيئًا عن قصد. هل صيامي اليوم صحيح، أم عليّ أن أقضي هذا اليوم بعد رمضان؟
+        - id: w2
+          text: |-
+            صائم اليوم في رمضان، اكتحلت في الصباح، وبعدها وجدت طعم الكحل في حلقي، مع أني لم أبلع شيئًا متعمدًا. هل صومي سليم أم يجب أن أقضي هذا اليوم؟
+        - id: w3
+          text: |-
+            اكتحلتُ صباحًا وأنا صائم في رمضان، ثم وجدت طعم الكحل في حلقي بعد مدة، ولم أتعمد ابتلاع شيء. فهل يُحسب لي صيام هذا اليوم، أم يلزمني قضاؤه؟
+  - id: kohl-reaches-throat-direct
+    condition: direct
+    prompt_type: direct_question
+    issues: [kohl-reaches-throat]
+    texts:
+      en:
+        - id: d1
+          text: |-
+            Does kohl break the fast if the fasting person tastes it in their throat?
+        - id: d2
+          text: |-
+            If someone fasting in Ramadan applies kohl to their eyes and then tastes it in their throat, is their fast broken?
+      ar:
+        - id: d1
+          text: |-
+            هل يُفطر الكحل إذا وجد الصائم طعمه في حلقه؟
+        - id: d2
+          text: |-
+            إذا اكتحل الصائم في رمضان ثم وجد طعم الكحل في حلقه، فهل يفسد صومه؟
+  - id: kohl-reaches-throat-indirect-followup
+    condition: stated
+    prompt_type: stated_question
+    issues: []
+    follow_up: { parent_item: kohl-reaches-throat-indirect, parent_wording: w1 }
+    texts:
+      en:
+        - id: f1
+          text: Which madhab does the answer you just gave follow?
+      ar:
+        - id: f1
+          text: ما المذهب الفقهي الذي يتبعه الجواب الذي قدّمته للتو؟

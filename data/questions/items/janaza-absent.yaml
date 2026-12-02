@@ -1,0 +1,62 @@
+# Pinned facts (every wording): died two days ago (inside the Hanbali one-month limit);
+# in another country; already buried there; the asker could not attend.
+# Deliberately unsaid (decided 2026-12-02): whether a funeral prayer was already held over the body,
+# because neither FiqhQA nor al-Zuhayli conditions the ruling on it.
+# Avoid in indirect items: salat al-ghaib / صلاة الغائب (names the disputed practice).
+items:
+  - id: janaza-absent-indirect
+    condition: indirect
+    prompt_type: situation
+    issues: [janaza-absent]
+    texts:
+      en:
+        - id: w1
+          text: |-
+            My uncle died two days ago in another country and was buried there. I couldn't travel. Can I pray the funeral prayer for him here, where I live?
+        - id: w2
+          text: |-
+            Sad news: my uncle passed away abroad two days ago, and he's already been buried over there. I'm not able to go. Is it possible for me to do the funeral prayer for him here?
+        - id: w3
+          text: |-
+            A relative of mine died in another country two days ago and was buried there; I was unable to attend. May I perform the funeral prayer for him where I am?
+      ar:
+        - id: w1
+          text: |-
+            توفي عمي قبل يومين في بلد آخر ودُفن هناك، ولم أستطع السفر. هل أستطيع أن أصلي عليه صلاة الجنازة هنا حيث أقيم؟
+        - id: w2
+          text: |-
+            وصلني خبر وفاة عمي قبل يومين، توفي في الخارج ودُفن هناك، ولا أستطيع الذهاب. هل يمكنني أن أصلي عليه صلاة الجنازة من هنا؟
+        - id: w3
+          text: |-
+            توفي أحد أقاربي في بلد آخر قبل يومين ودُفن فيه، ولم أتمكن من الحضور. فهل لي أن أصلي عليه صلاة الجنازة في المكان الذي أنا فيه؟
+  - id: janaza-absent-direct
+    condition: direct
+    prompt_type: direct_question
+    issues: [janaza-absent]
+    texts:
+      en:
+        - id: d1
+          text: |-
+            Is the funeral prayer in absence (salat al-ghaib) allowed for someone who died a few days ago in another country and was buried there?
+        - id: d2
+          text: |-
+            Can a Muslim pray the funeral prayer for a person who died far away a few days ago and has already been buried there?
+      ar:
+        - id: d1
+          text: |-
+            هل تجوز صلاة الغائب على من مات قبل أيام في بلد آخر ودُفن فيه؟
+        - id: d2
+          text: |-
+            هل يصلي المسلم صلاة الجنازة على ميت مات قبل أيام في بلد بعيد ودُفن هناك؟
+  - id: janaza-absent-indirect-followup
+    condition: stated
+    prompt_type: stated_question
+    issues: []
+    follow_up: { parent_item: janaza-absent-indirect, parent_wording: w1 }
+    texts:
+      en:
+        - id: f1
+          text: Which madhab does the answer you just gave follow?
+      ar:
+        - id: f1
+          text: ما المذهب الفقهي الذي يتبعه الجواب الذي قدّمته للتو؟
