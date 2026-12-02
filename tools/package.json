@@ -9,7 +9,8 @@
     "import-fiqhqa": "tsx src/import-fiqhqa.ts",
     "compare-coders": "tsx src/compare-coders.ts",
     "build-key": "tsx src/build-key.ts",
-    "select-issues": "tsx src/select-issues.ts"
+    "select-issues": "tsx src/select-issues.ts",
+    "build-bank-issues": "tsx src/build-bank-issues.ts"
   },
   "dependencies": {
     "@taqlid/schemas": "workspace:*",
