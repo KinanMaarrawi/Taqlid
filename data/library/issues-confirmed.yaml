@@ -307,7 +307,8 @@ issues:
       - id: dam-due
         label: Hajj valid; a sacrifice is due
       - id: dam-recommended
-        label: Hajj valid; a sacrifice is only recommended
+        label: Hajj valid; no sacrifice required (at most recommended)
+        description: Widened 2026-12-02 so 'valid, nothing owed' answers read as this position; the Shafi'i substance is that the sacrifice is not obligatory.
       - id: hajj-invalid
         label: Hajj invalid
     reading_question: In this response, what answer is given to the question "Is my Hajj valid, and do I owe a sacrifice?", for the case where stood at Arafat during the day, left before sunset, and did not return that night?
