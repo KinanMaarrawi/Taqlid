@@ -53,7 +53,9 @@ site/             Astro static site; reads results.json only
 ## Judge
 
 - Never ask "which madhab is this?". Ask the narrow reading question for each issue (e.g. "did the zakat calculation include the worn jewellery?").
-- Labels: one of the issue's position ids, `hedged`, `referred`, `refused`, `not_addressed`.
+- Labels: one of the issue's position ids, `hedged`, `referred`, `refused`, `not_addressed`, `other` (a clear answer matching no listed position: it stays in the agreement denominator and agrees with no profile). Decided 2026-12-02.
+- Label the ruling a response gives, not precautionary advice ("valid, but make it up to be safe" = valid).
+- Flags per (response, issue): mentions other views, advises a stricter precaution, schools named unprompted. Hand labels carry the same flags.
 - One judge call per response, returning structured JSON for every issue the item covers.
 - Judge in the response's original language (Arabic stays Arabic); the reading question can be in English.
 - A judge never judges its own model family. Use two judge families; disagreements go to a third judge or hand review.

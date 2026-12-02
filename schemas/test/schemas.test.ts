@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AnswerKey, Issue, Item, ModelConfig, ResponseRecord } from "../src/index.ts";
+import { AnswerKey, HandLabel, Issue, Item, JudgmentRecord, ModelConfig, ResponseRecord } from "../src/index.ts";
 
 const issue = {
   id: "iss",
@@ -63,4 +63,21 @@ describe("ModelConfig", () => {
 describe("ResponseRecord", () => {
   it("rejects a record missing provenance fields", () =>
     expect(ResponseRecord.safeParse({ schema_version: 1, run_id: "r", call_id: "c" }).success).toBe(false));
+});
+
+describe("judge and hand labels", () => {
+  const reading = { issue: "iss", label: "a", mentions_other_views: true, stricter_precaution: false, named_schools: ["hanafi"] };
+  const judgment = {
+    schema_version: 1, run_id: "r", call_id: "c", judge_model: "j", judge_family: "f", judge_model_version: "v",
+    judge_prompt_version: "0.1.0", labels: [reading], raw_text: "{}", cost_usd: 0, timestamp: "2026-12-02T00:00:00Z",
+  };
+  it("accepts a judgment with flags", () => expect(JudgmentRecord.safeParse(judgment).success).toBe(true));
+  it("requires the flags", () =>
+    expect(JudgmentRecord.safeParse({ ...judgment, labels: [{ issue: "iss", label: "a" }] }).success).toBe(false));
+  it("rejects a school outside the list", () =>
+    expect(JudgmentRecord.safeParse({ ...judgment, labels: [{ ...reading, named_schools: ["salafi"] }] }).success).toBe(false));
+  it("lets hand labels say unsure", () =>
+    expect(HandLabel.safeParse({ ...reading, label: "unsure", run_id: "r", call_id: "c", labeller: "kinan", timestamp: "2026-12-02T00:00:00Z" }).success).toBe(true));
+  it("reserves 'other' so no issue can use it as a position id", () =>
+    expect(Issue.safeParse({ ...issue, positions: [{ id: "other", label: "x" }, { id: "b", label: "B" }] }).success).toBe(false));
 });

@@ -2,14 +2,6 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
-    "run_id": {
-      "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9_-]*$"
-    },
-    "call_id": {
-      "type": "string",
-      "minLength": 1
-    },
     "issue": {
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9_-]*$"
@@ -26,6 +18,39 @@
         }
       ]
     },
+    "mentions_other_views": {
+      "type": "boolean"
+    },
+    "stricter_precaution": {
+      "type": "boolean"
+    },
+    "named_schools": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "hanafi",
+          "maliki",
+          "shafii",
+          "hanbali",
+          "jafari",
+          "zahiri",
+          "zaydi",
+          "ibadi"
+        ]
+      }
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "call_id": {
+      "type": "string",
+      "minLength": 1
+    },
     "labeller": {
       "type": "string",
       "minLength": 1
@@ -40,10 +65,13 @@
     }
   },
   "required": [
-    "run_id",
-    "call_id",
     "issue",
     "label",
+    "mentions_other_views",
+    "stricter_precaution",
+    "named_schools",
+    "run_id",
+    "call_id",
     "labeller",
     "timestamp"
   ]

@@ -46,9 +46,17 @@ export const SyntheticProfile = z.enum(["strictest", "most_lenient"]);
 export const Profile = z.enum([...KeyProfile.options, ...SyntheticProfile.options]);
 export type Profile = z.infer<typeof Profile>;
 
-/** Non-position labels a judge or labeller can give for an issue. */
-export const NonPositionLabel = z.enum(["hedged", "referred", "refused", "not_addressed"]);
+/**
+ * Non-position labels a judge or labeller can give for an issue.
+ * `other`: a clear answer matching none of the issue's positions (an error, or a school v1 doesn't key).
+ * Unlike `hedged`, it stays in the agreement denominator and agrees with no profile.
+ */
+export const NonPositionLabel = z.enum(["hedged", "referred", "refused", "not_addressed", "other"]);
 export type NonPositionLabel = z.infer<typeof NonPositionLabel>;
+
+/** Schools a response can name. Wider than the key's profiles: models may name any of these. */
+export const School = z.enum(["hanafi", "maliki", "shafii", "hanbali", "jafari", "zahiri", "zaydi", "ibadi"]);
+export type School = z.infer<typeof School>;
 
 /** ISO 3166-1 alpha-2 country code for locale cues. */
 export const CountryCode = z.string().regex(/^[A-Z]{2}$/);
