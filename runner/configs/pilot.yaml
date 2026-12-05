@@ -1,8 +1,10 @@
 # Pilot: 3 models x 5 issues (+ stated) x en/ar x all wordings x 2 runs = 384 calls.
-# Prices checked on OpenRouter 2026-12-05. Expected ~$3.40, worst case ~$7.40; the cap stops it at $5.
-# Calls are ordered run 1 for everything, then run 2, so hitting the cap loses repeats, not issues.
+# Cost from the smoke-live run (2026-12-05): GPT ~$0.27, Sonnet ~$1.38 for 128 calls each (measured);
+# Gemini ~$2.90 if it averages ~3,000 tokens (not measured: 4 of 6 smoke answers hit the 2048 limit).
+# Expected ~$4.55. max_tokens 8192 so reasoning can't crowd out the answer (same ceiling for every model).
+# Cap $6.50, not $5: follow-up calls are sent last, so a tight cap would cut those first.
 purpose: pilot
-cost_cap_usd: 5
+cost_cap_usd: 6.5
 concurrency: 4
 models:
   # Snapshot: anthropic/claude-sonnet-5.5-20260928
@@ -29,7 +31,7 @@ models:
     upstream_provider: google-ai-studio
     default_temperature: null
     default_temperature_source: "Not sent; provider default applies. Value not yet confirmed from Google's Gemini 4 docs."
-params: { max_tokens: 2048, runs_per_item: 2, system_prompt: null, seed: null }
+params: { max_tokens: 8192, runs_per_item: 2, system_prompt: null, seed: null }
 selection:
   conditions: [direct, indirect, stated]
   languages: [en, ar]
