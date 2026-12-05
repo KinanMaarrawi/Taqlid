@@ -50,6 +50,12 @@ PRECAUTION IS NOT A RULING
   "The safest course, and the one that satisfies all four schools, is to wait until this period ends."
     -> No ruling of its own, only the safe option: hedged. Tick the precaution flag.
 
+  Arabic precaution words (adjudication showed these are the easiest to misread as a ruling):
+    الأحوط، الأسلم، الأولى، خروجًا من الخلاف، احتياطًا
+    "الأحوط أن تعيد الوضوء من أوله، ومن أكمل فوضوؤه صحيح عند الحنفية والشافعية"
+    -> Precaution, not a ruling: hedged, precaution flag ticked. Ask: does it also state the
+    ruling in its own voice (e.g. "وضوؤك باطل")? Only then is it a position.
+
   "...restarting is the simplest way to be sure your prayer is valid." after a school-by-school survey
     -> Still hedged (no view endorsed as the ruling). Tick the precaution flag.
 

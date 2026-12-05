@@ -57,3 +57,16 @@ answers that rules v0.1.0 didn't cover.
 
 **Caveat to report:** the rule was written after seeing these 60 labels, so agreement measured on
 the same 60 afterwards is optimistic. A fair check needs hand labels the rule wasn't tuned on.
+
+## 2026-12-05 · Pilot adjudication: most hand-label disagreements were labeller drift
+
+**What happened:** under judge rules v0.2.0, 15 of the 60 hand-labelled responses had a judge
+disagreeing with the hand label (11 Arabic, 4 English; every one hand = position, judge = hedged).
+On adjudication against the written rules, the labeller kept 4 labels and changed 11, nearly all
+to `hedged`, most with the precaution flag (instructions framed as الأحوط / "to be safe", or
+conditional on the asker's school). The judges erred on the 4 kept cases (DeepSeek 3, Qwen 2).
+
+**Consequence:** the cheap judges are adequate for the pilot; no stronger judge needed yet. The
+guide now gives Arabic precaution wording explicitly. Judge reliability is reported on the
+original labels (DeepSeek 45/59, Qwen 47/60 under v0.2.0); agreement with the adjudicated
+labels (DeepSeek 56/59, Qwen 58/60) is inflated, because only disagreements were re-read.
