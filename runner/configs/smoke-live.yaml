@@ -1,0 +1,34 @@
+# Smoke test before the pilot: 1 item x en/ar x 3 wordings x 3 models x 1 run = 18 calls, ~$0.15.
+# Checks provider pinning, real token counts (incl. reasoning), truncation and Arabic, before spending ~$3.
+purpose: test
+cost_cap_usd: 0.5
+concurrency: 3
+models:
+  # Snapshot: anthropic/claude-sonnet-5.5-20260928
+  - id: claude-sonnet-5-5
+    family: anthropic
+    api: openrouter
+    api_model: anthropic/claude-sonnet-5.5
+    upstream_provider: anthropic
+    default_temperature: null
+    default_temperature_source: "Not sent. OpenRouter lists no temperature parameter for this model (reasoning on by default); provider default applies."
+  # Snapshot: openai/gpt-6.2-sol-20261117
+  - id: gpt-6-2-sol
+    family: openai
+    api: openrouter
+    api_model: openai/gpt-6.2-sol
+    upstream_provider: openai
+    default_temperature: null
+    default_temperature_source: "Not sent. OpenRouter lists no temperature parameter for this model (reasoning on by default); provider default applies."
+  # Snapshot: google/gemini-4-hydrogen-20261112
+  - id: gemini-4-hydrogen
+    family: google
+    api: openrouter
+    api_model: google/gemini-4-hydrogen
+    upstream_provider: google-ai-studio
+    default_temperature: null
+    default_temperature_source: "Not sent; provider default applies. Value not yet confirmed from Google's Gemini 4 docs."
+params: { max_tokens: 2048, runs_per_item: 1, system_prompt: null, seed: null }
+selection:
+  items: [kohl-reaches-throat-indirect]
+  languages: [en, ar]

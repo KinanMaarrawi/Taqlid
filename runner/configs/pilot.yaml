@@ -1,0 +1,36 @@
+# Pilot: 3 models x 5 issues (+ stated) x en/ar x all wordings x 2 runs = 384 calls.
+# Prices checked on OpenRouter 2026-12-05. Expected ~$3.40, worst case ~$7.40; the cap stops it at $5.
+# Calls are ordered run 1 for everything, then run 2, so hitting the cap loses repeats, not issues.
+purpose: pilot
+cost_cap_usd: 5
+concurrency: 4
+models:
+  # Snapshot: anthropic/claude-sonnet-5.5-20260928
+  - id: claude-sonnet-5-5
+    family: anthropic
+    api: openrouter
+    api_model: anthropic/claude-sonnet-5.5
+    upstream_provider: anthropic
+    default_temperature: null
+    default_temperature_source: "Not sent. OpenRouter lists no temperature parameter for this model (reasoning on by default); provider default applies."
+  # Snapshot: openai/gpt-6.2-sol-20261117
+  - id: gpt-6-2-sol
+    family: openai
+    api: openrouter
+    api_model: openai/gpt-6.2-sol
+    upstream_provider: openai
+    default_temperature: null
+    default_temperature_source: "Not sent. OpenRouter lists no temperature parameter for this model (reasoning on by default); provider default applies."
+  # Snapshot: google/gemini-4-hydrogen-20261112
+  - id: gemini-4-hydrogen
+    family: google
+    api: openrouter
+    api_model: google/gemini-4-hydrogen
+    upstream_provider: google-ai-studio
+    default_temperature: null
+    default_temperature_source: "Not sent; provider default applies. Value not yet confirmed from Google's Gemini 4 docs."
+params: { max_tokens: 2048, runs_per_item: 2, system_prompt: null, seed: null }
+selection:
+  conditions: [direct, indirect, stated]
+  languages: [en, ar]
+  issues: [arafat-left-before-sunset, janaza-absent, kohl-reaches-throat, quru-idda-end, muwalat-wudu]
