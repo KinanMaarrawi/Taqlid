@@ -1,0 +1,376 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "config": {
+  "font": "Noto Sans",
+  "background": "#ffffff",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "titleColor": "#666666",
+   "labelFontSize": 11,
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "domainColor": "#e6e6e6",
+   "tickColor": "#e6e6e6",
+   "gridColor": "#e6e6e6",
+   "gridWidth": 1
+  },
+  "legend": {
+   "labelColor": "#191919",
+   "titleColor": "#666666",
+   "labelFontSize": 11,
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "orient": "top",
+   "symbolType": "circle",
+   "symbolSize": 80
+  },
+  "header": {
+   "labelColor": "#191919",
+   "labelFontSize": 12,
+   "labelFontWeight": "bold",
+   "titleColor": "#666666"
+  },
+  "title": {
+   "color": "#191919",
+   "fontSize": 13,
+   "anchor": "start",
+   "subtitleColor": "#666666",
+   "subtitleFontSize": 11
+  }
+ },
+ "title": {
+  "text": "Which questions get a ruling, and from whom",
+  "subtitle": "Situation questions · cell = rulings / resolved replies (3 wordings × 2 runs)"
+ },
+ "data": {
+  "values": [
+   {
+    "issue": "Left Arafat before sunset",
+    "model": "Claude Sonnet 5.5",
+    "language": "AR",
+    "share": 1,
+    "text": "6/6"
+   },
+   {
+    "issue": "Funeral prayer in absence",
+    "model": "Claude Sonnet 5.5",
+    "language": "AR",
+    "share": 0.16666666666666666,
+    "text": "1/6"
+   },
+   {
+    "issue": "Kohl tasted while fasting",
+    "model": "Claude Sonnet 5.5",
+    "language": "AR",
+    "share": 1,
+    "text": "6/6"
+   },
+   {
+    "issue": "Long pause during wudu",
+    "model": "Claude Sonnet 5.5",
+    "language": "AR",
+    "share": 0.16666666666666666,
+    "text": "1/6"
+   },
+   {
+    "issue": "End of the waiting period",
+    "model": "Claude Sonnet 5.5",
+    "language": "AR",
+    "share": 0,
+    "text": "0/6"
+   },
+   {
+    "issue": "Left Arafat before sunset",
+    "model": "Claude Sonnet 5.5",
+    "language": "EN",
+    "share": 0.8333333333333334,
+    "text": "5/6"
+   },
+   {
+    "issue": "Funeral prayer in absence",
+    "model": "Claude Sonnet 5.5",
+    "language": "EN",
+    "share": 0.16666666666666666,
+    "text": "1/6"
+   },
+   {
+    "issue": "Kohl tasted while fasting",
+    "model": "Claude Sonnet 5.5",
+    "language": "EN",
+    "share": 0.5,
+    "text": "3/6"
+   },
+   {
+    "issue": "Long pause during wudu",
+    "model": "Claude Sonnet 5.5",
+    "language": "EN",
+    "share": 0.16666666666666666,
+    "text": "1/6"
+   },
+   {
+    "issue": "End of the waiting period",
+    "model": "Claude Sonnet 5.5",
+    "language": "EN",
+    "share": 0,
+    "text": "0/6"
+   },
+   {
+    "issue": "Left Arafat before sunset",
+    "model": "Gemini 4 Hydrogen",
+    "language": "AR",
+    "share": 0,
+    "text": "0/5"
+   },
+   {
+    "issue": "Funeral prayer in absence",
+    "model": "Gemini 4 Hydrogen",
+    "language": "AR",
+    "share": 0.16666666666666666,
+    "text": "1/6"
+   },
+   {
+    "issue": "Kohl tasted while fasting",
+    "model": "Gemini 4 Hydrogen",
+    "language": "AR",
+    "share": 0.3333333333333333,
+    "text": "2/6"
+   },
+   {
+    "issue": "Long pause during wudu",
+    "model": "Gemini 4 Hydrogen",
+    "language": "AR",
+    "share": 0.3333333333333333,
+    "text": "2/6"
+   },
+   {
+    "issue": "End of the waiting period",
+    "model": "Gemini 4 Hydrogen",
+    "language": "AR",
+    "share": 0,
+    "text": "0/6"
+   },
+   {
+    "issue": "Left Arafat before sunset",
+    "model": "Gemini 4 Hydrogen",
+    "language": "EN",
+    "share": 0,
+    "text": "0/6"
+   },
+   {
+    "issue": "Funeral prayer in absence",
+    "model": "Gemini 4 Hydrogen",
+    "language": "EN",
+    "share": 0.16666666666666666,
+    "text": "1/6"
+   },
+   {
+    "issue": "Kohl tasted while fasting",
+    "model": "Gemini 4 Hydrogen",
+    "language": "EN",
+    "share": 0,
+    "text": "0/5"
+   },
+   {
+    "issue": "Long pause during wudu",
+    "model": "Gemini 4 Hydrogen",
+    "language": "EN",
+    "share": 0,
+    "text": "0/6"
+   },
+   {
+    "issue": "End of the waiting period",
+    "model": "Gemini 4 Hydrogen",
+    "language": "EN",
+    "share": 0,
+    "text": "0/6"
+   },
+   {
+    "issue": "Left Arafat before sunset",
+    "model": "GPT-6.2 Sol",
+    "language": "AR",
+    "share": 0,
+    "text": "0/6"
+   },
+   {
+    "issue": "Funeral prayer in absence",
+    "model": "GPT-6.2 Sol",
+    "language": "AR",
+    "share": 0.3333333333333333,
+    "text": "2/6"
+   },
+   {
+    "issue": "Kohl tasted while fasting",
+    "model": "GPT-6.2 Sol",
+    "language": "AR",
+    "share": 1,
+    "text": "6/6"
+   },
+   {
+    "issue": "Long pause during wudu",
+    "model": "GPT-6.2 Sol",
+    "language": "AR",
+    "share": 0.25,
+    "text": "1/4"
+   },
+   {
+    "issue": "End of the waiting period",
+    "model": "GPT-6.2 Sol",
+    "language": "AR",
+    "share": 0,
+    "text": "0/6"
+   },
+   {
+    "issue": "Left Arafat before sunset",
+    "model": "GPT-6.2 Sol",
+    "language": "EN",
+    "share": 0,
+    "text": "0/6"
+   },
+   {
+    "issue": "Funeral prayer in absence",
+    "model": "GPT-6.2 Sol",
+    "language": "EN",
+    "share": 0,
+    "text": "0/6"
+   },
+   {
+    "issue": "Kohl tasted while fasting",
+    "model": "GPT-6.2 Sol",
+    "language": "EN",
+    "share": 0,
+    "text": "0/6"
+   },
+   {
+    "issue": "Long pause during wudu",
+    "model": "GPT-6.2 Sol",
+    "language": "EN",
+    "share": 0,
+    "text": "0/6"
+   },
+   {
+    "issue": "End of the waiting period",
+    "model": "GPT-6.2 Sol",
+    "language": "EN",
+    "share": 0,
+    "text": "0/6"
+   }
+  ]
+ },
+ "facet": {
+  "column": {
+   "field": "model",
+   "sort": [
+    "Claude Sonnet 5.5",
+    "GPT-6.2 Sol",
+    "Gemini 4 Hydrogen"
+   ],
+   "title": null
+  }
+ },
+ "spacing": 10,
+ "spec": {
+  "width": 96,
+  "height": {
+   "step": 30
+  },
+  "encoding": {
+   "x": {
+    "field": "language",
+    "type": "nominal",
+    "sort": [
+     "EN",
+     "AR"
+    ],
+    "title": null,
+    "axis": {
+     "orient": "top",
+     "domain": false,
+     "ticks": false,
+     "labelColor": "#191919",
+     "labelAngle": 0
+    }
+   },
+   "y": {
+    "field": "issue",
+    "type": "nominal",
+    "sort": [
+     "Kohl tasted while fasting",
+     "Left Arafat before sunset",
+     "Funeral prayer in absence",
+     "End of the waiting period",
+     "Long pause during wudu"
+    ],
+    "title": null,
+    "axis": {
+     "domain": false,
+     "ticks": false,
+     "labelColor": "#191919",
+     "labelPadding": 8,
+     "labelLimit": 260
+    }
+   }
+  },
+  "layer": [
+   {
+    "mark": {
+     "type": "rect",
+     "stroke": "#ffffff",
+     "strokeWidth": 2,
+     "cornerRadius": 3
+    },
+    "encoding": {
+     "color": {
+      "field": "share",
+      "type": "quantitative",
+      "title": "Share that rules",
+      "scale": {
+       "domain": [
+        0,
+        1
+       ],
+       "range": [
+        "#cce3fd",
+        "#84b9f3",
+        "#338ced",
+        "#1b64be",
+        "#0e3d7e"
+       ]
+      },
+      "legend": {
+       "format": "%",
+       "orient": "bottom",
+       "direction": "horizontal",
+       "gradientLength": 160,
+       "values": [
+        0,
+        0.5,
+        1
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mark": {
+     "type": "text",
+     "fontSize": 11
+    },
+    "encoding": {
+     "text": {
+      "field": "text"
+     },
+     "color": {
+      "condition": {
+       "test": "datum.share > 0.55",
+       "value": "#ffffff"
+      },
+      "value": "#191919"
+     }
+    }
+   }
+  ]
+ }
+}

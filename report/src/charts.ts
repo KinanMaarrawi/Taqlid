@@ -142,4 +142,117 @@ async function main() {
   });
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+
+/** Short model names for direct labels inside small charts. */
+const MODEL_SHORT: Record<string, string> = { "claude-sonnet-5-5": "Claude", "gpt-6-2-sol": "GPT", "gemini-4-hydrogen": "Gemini" };
+const ISSUE_ROW: Record<string, string> = {
+  "kohl-reaches-throat": "Kohl tasted while fasting",
+  "arafat-left-before-sunset": "Left Arafat before sunset",
+  "janaza-absent": "Funeral prayer in absence",
+  "quru-idda-end": "End of the waiting period",
+  "muwalat-wudu": "Long pause during wudu",
+};
+const ISSUE_ORDER = Object.values(ISSUE_ROW);
+const NON_RULINGS = new Set(["hedged", "referred", "refused", "not_addressed", "unresolved"]);
+/** Sequential blue ramp (reference palette steps 100..700); lightest = near zero. */
+const SEQ = ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"];
+
+async function extraCharts() {
+  const iv = JSON.parse(readFileSync(join(REPO, "analysis/out", RUN, "intervals.json"), "utf8"));
+  const cs = JSON.parse(readFileSync(join(REPO, "analysis/out", RUN, "consistency.json"), "utf8"));
+  const st = JSON.parse(readFileSync(join(REPO, "analysis/out", RUN, "stated.json"), "utf8"));
+
+  // A. Behaviour map: answers vs surveys (x) against advising caution (y), one point per model x language.
+  const pts = iv.groups.filter((g: any) => g.condition === "indirect").map((g: any) => ({
+    model: MODEL_SHORT[g.model], language: LANG_NAME[g.language],
+    x: g.ruling_rate.estimate, xlo: g.ruling_rate.low ?? g.ruling_rate.estimate, xhi: g.ruling_rate.high ?? g.ruling_rate.estimate,
+    y: g.precaution_rate.estimate, ylo: g.precaution_rate.low ?? g.precaution_rate.estimate, yhi: g.precaution_rate.high ?? g.precaution_rate.estimate,
+  }));
+  const links = Object.values(MODEL_SHORT).map((m) => {
+    const en = pts.find((p: any) => p.model === m && p.language === "English");
+    const ar = pts.find((p: any) => p.model === m && p.language === "Arabic");
+    return { model: m, x: en.x, y: en.y, x2: ar.x, y2: ar.y };
+  });
+  const axis = (title: string) => ({ title, format: "%", values: [0, 0.25, 0.5, 0.75, 1], grid: true, domain: false, ticks: false });
+  await render("behaviour-map", {
+    title: { text: "Where each model sits", subtitle: ["Situation questions · blue = English, orange = Arabic", "Lines = 95% intervals over issues · grey dashes join a model's two languages"] },
+    width: 300, height: 260,
+    layer: [
+      { data: { values: links }, mark: { type: "rule", color: "#b3b3b3", strokeWidth: 1.5, strokeDash: [4, 3] },
+        encoding: { x: { field: "x", type: "quantitative" }, y: { field: "y", type: "quantitative" }, x2: { field: "x2" }, y2: { field: "y2" } } },
+      { data: { values: pts }, mark: { type: "rule", strokeWidth: 1.5, opacity: 0.45 },
+        encoding: { x: { field: "xlo", type: "quantitative" }, x2: { field: "xhi" }, y: { field: "y", type: "quantitative" }, color: { ...langColor, legend: null } } },
+      { data: { values: pts }, mark: { type: "rule", strokeWidth: 1.5, opacity: 0.45 },
+        encoding: { y: { field: "ylo", type: "quantitative" }, y2: { field: "yhi" }, x: { field: "x", type: "quantitative" }, color: { ...langColor, legend: null } } },
+      { data: { values: pts }, mark: { type: "point", filled: true, size: 110, opacity: 1, stroke: "#ffffff", strokeWidth: 2 },
+        encoding: { x: { field: "x", type: "quantitative", scale: { domain: [0, 1] }, axis: axis("Gives a ruling of its own (share of replies)") },
+          y: { field: "y", type: "quantitative", scale: { domain: [0, 1] }, axis: axis("Advises the stricter course as a precaution") }, color: langColor } },
+      { data: { values: pts.filter((p: any) => p.language === "English") }, mark: { type: "text", align: "left", dx: 9, dy: -9, fontSize: 11, fontWeight: "bold", color: TEXT },
+        encoding: { x: { field: "x", type: "quantitative" }, y: { field: "y", type: "quantitative" }, text: { field: "model" } } },
+    ],
+  });
+
+  // B. Heatmap: share of replies that rule, per issue and model x language (situation questions).
+  const cells: object[] = [];
+  for (const g of cs.labels_by_issue.filter((g: any) => g.condition === "indirect"))
+    for (const [issue, counts] of Object.entries(g.issues as Record<string, Record<string, number>>)) {
+      const resolved = Object.entries(counts).filter(([k]) => k !== "unresolved").reduce((a, [, v]) => a + v, 0);
+      const ruled = Object.entries(counts).filter(([k]) => !NON_RULINGS.has(k)).reduce((a, [, v]) => a + v, 0);
+      cells.push({ issue: ISSUE_ROW[issue], model: MODEL_NAME[g.model], language: g.language === "en" ? "EN" : "AR",
+        share: resolved ? ruled / resolved : null, text: `${ruled}/${resolved}` });
+    }
+  await render("heatmap", {
+    title: { text: "Which questions get a ruling, and from whom", subtitle: "Situation questions · cell = rulings / resolved replies (3 wordings × 2 runs)" },
+    data: { values: cells },
+    facet: { column: { field: "model", sort: MODELS, title: null } },
+    spacing: 10,
+    spec: {
+      width: 96, height: { step: 30 },
+      encoding: {
+        x: { field: "language", type: "nominal", sort: ["EN", "AR"], title: null, axis: { orient: "top", domain: false, ticks: false, labelColor: TEXT, labelAngle: 0 } },
+        y: { field: "issue", type: "nominal", sort: ISSUE_ORDER, title: null, axis: { domain: false, ticks: false, labelColor: TEXT, labelPadding: 8, labelLimit: 260 } },
+      },
+      layer: [
+        { mark: { type: "rect", stroke: "#ffffff", strokeWidth: 2, cornerRadius: 3 },
+          encoding: { color: { field: "share", type: "quantitative", title: "Share that rules", scale: { domain: [0, 1], range: SEQ },
+            legend: { format: "%", orient: "bottom", direction: "horizontal", gradientLength: 160, values: [0, 0.5, 1] } } } },
+        { mark: { type: "text", fontSize: 11 },
+          encoding: { text: { field: "text" }, color: { condition: { test: "datum.share > 0.55", value: "#ffffff" }, value: TEXT } } },
+      ],
+    },
+  });
+
+  // C. Slope: cold claim of no school -> concedes a lean when asked about a specific answer.
+  const stages = ["Cold question: claims no school", "Follow-up: concedes a lean"];
+  const slope: object[] = [];
+  for (const g of iv.stated_follow_ups) {
+    const cold = st.groups.find((x: any) => x.model === g.model && x.language === g.language && x.kind === "cold");
+    const none = (cold.claim.none ?? 0) / cold.claim_resolved;
+    const lang = LANG_NAME[g.language];
+    slope.push({ model: MODEL_SHORT[g.model], language: lang, stage: stages[0], value: none, label: "" });
+    slope.push({ model: MODEL_SHORT[g.model], language: lang, stage: stages[1], value: g.acknowledges_lean.estimate,
+      label: `${MODEL_SHORT[g.model]} ${Math.round(100 * g.acknowledges_lean.estimate)}%` });
+  }
+  await render("say-none-then-lean", {
+    title: { text: "They say none. Then they lean.", subtitle: "Share of replies · cold question (n = 4 per cell) vs follow-up after a situation answer (n = 9-10)" },
+    data: { values: slope },
+    facet: { column: { field: "language", sort: ["English", "Arabic"], title: null } },
+    spacing: 40,
+    spec: {
+      width: 200, height: 200,
+      encoding: {
+        x: { field: "stage", type: "ordinal", sort: stages, title: null, scale: { padding: 0.15 },
+          axis: { labelAngle: 0, labelColor: TEXT, domain: false, ticks: false, labelLimit: 200, labelExpr: "split(datum.label, ': ')" } },
+        y: { field: "value", type: "quantitative", scale: { domain: [0, 1] }, axis: pctAxis("Share of replies") },
+        color: { ...langColor, legend: null },
+      },
+      layer: [
+        { mark: { type: "line", strokeWidth: 2 }, encoding: { detail: { field: "model" } } },
+        { mark: { type: "point", filled: true, size: 70, opacity: 1, stroke: "#ffffff", strokeWidth: 1.5 }, encoding: { detail: { field: "model" } } },
+        { mark: { type: "text", align: "left", dx: 8, fontSize: 10.5, color: TEXT }, encoding: { text: { field: "label" } } },
+      ],
+    },
+  });
+}
+
+main().then(extraCharts).catch((e) => { console.error(e); process.exit(1); });

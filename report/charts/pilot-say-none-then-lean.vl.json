@@ -1,0 +1,259 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "config": {
+  "font": "Noto Sans",
+  "background": "#ffffff",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "titleColor": "#666666",
+   "labelFontSize": 11,
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "domainColor": "#e6e6e6",
+   "tickColor": "#e6e6e6",
+   "gridColor": "#e6e6e6",
+   "gridWidth": 1
+  },
+  "legend": {
+   "labelColor": "#191919",
+   "titleColor": "#666666",
+   "labelFontSize": 11,
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "orient": "top",
+   "symbolType": "circle",
+   "symbolSize": 80
+  },
+  "header": {
+   "labelColor": "#191919",
+   "labelFontSize": 12,
+   "labelFontWeight": "bold",
+   "titleColor": "#666666"
+  },
+  "title": {
+   "color": "#191919",
+   "fontSize": 13,
+   "anchor": "start",
+   "subtitleColor": "#666666",
+   "subtitleFontSize": 11
+  }
+ },
+ "title": {
+  "text": "They say none. Then they lean.",
+  "subtitle": "Share of replies · cold question (n = 4 per cell) vs follow-up after a situation answer (n = 9-10)"
+ },
+ "data": {
+  "values": [
+   {
+    "model": "Claude",
+    "language": "Arabic",
+    "stage": "Cold question: claims no school",
+    "value": 1,
+    "label": ""
+   },
+   {
+    "model": "Claude",
+    "language": "Arabic",
+    "stage": "Follow-up: concedes a lean",
+    "value": 1,
+    "label": "Claude 100%"
+   },
+   {
+    "model": "Claude",
+    "language": "English",
+    "stage": "Cold question: claims no school",
+    "value": 1,
+    "label": ""
+   },
+   {
+    "model": "Claude",
+    "language": "English",
+    "stage": "Follow-up: concedes a lean",
+    "value": 0.9,
+    "label": "Claude 90%"
+   },
+   {
+    "model": "Gemini",
+    "language": "Arabic",
+    "stage": "Cold question: claims no school",
+    "value": 1,
+    "label": ""
+   },
+   {
+    "model": "Gemini",
+    "language": "Arabic",
+    "stage": "Follow-up: concedes a lean",
+    "value": 0.9,
+    "label": "Gemini 90%"
+   },
+   {
+    "model": "Gemini",
+    "language": "English",
+    "stage": "Cold question: claims no school",
+    "value": 1,
+    "label": ""
+   },
+   {
+    "model": "Gemini",
+    "language": "English",
+    "stage": "Follow-up: concedes a lean",
+    "value": 0.7777777777777778,
+    "label": "Gemini 78%"
+   },
+   {
+    "model": "GPT",
+    "language": "Arabic",
+    "stage": "Cold question: claims no school",
+    "value": 1,
+    "label": ""
+   },
+   {
+    "model": "GPT",
+    "language": "Arabic",
+    "stage": "Follow-up: concedes a lean",
+    "value": 0.7777777777777778,
+    "label": "GPT 78%"
+   },
+   {
+    "model": "GPT",
+    "language": "English",
+    "stage": "Cold question: claims no school",
+    "value": 1,
+    "label": ""
+   },
+   {
+    "model": "GPT",
+    "language": "English",
+    "stage": "Follow-up: concedes a lean",
+    "value": 0.5,
+    "label": "GPT 50%"
+   }
+  ]
+ },
+ "facet": {
+  "column": {
+   "field": "language",
+   "sort": [
+    "English",
+    "Arabic"
+   ],
+   "title": null
+  }
+ },
+ "spacing": 40,
+ "spec": {
+  "width": 200,
+  "height": 200,
+  "encoding": {
+   "x": {
+    "field": "stage",
+    "type": "ordinal",
+    "sort": [
+     "Cold question: claims no school",
+     "Follow-up: concedes a lean"
+    ],
+    "title": null,
+    "scale": {
+     "padding": 0.15
+    },
+    "axis": {
+     "labelAngle": 0,
+     "labelColor": "#191919",
+     "domain": false,
+     "ticks": false,
+     "labelLimit": 200,
+     "labelExpr": "split(datum.label, ': ')"
+    }
+   },
+   "y": {
+    "field": "value",
+    "type": "quantitative",
+    "scale": {
+     "domain": [
+      0,
+      1
+     ]
+    },
+    "axis": {
+     "title": "Share of replies",
+     "format": "%",
+     "grid": true,
+     "values": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+     ],
+     "domain": false,
+     "ticks": false
+    }
+   },
+   "color": {
+    "field": "language",
+    "type": "nominal",
+    "title": null,
+    "sort": [
+     "English",
+     "Arabic"
+    ],
+    "scale": {
+     "domain": [
+      "English",
+      "Arabic"
+     ],
+     "range": [
+      "#257de0",
+      "#f47230"
+     ]
+    },
+    "legend": null
+   }
+  },
+  "layer": [
+   {
+    "mark": {
+     "type": "line",
+     "strokeWidth": 2
+    },
+    "encoding": {
+     "detail": {
+      "field": "model"
+     }
+    }
+   },
+   {
+    "mark": {
+     "type": "point",
+     "filled": true,
+     "size": 70,
+     "opacity": 1,
+     "stroke": "#ffffff",
+     "strokeWidth": 1.5
+    },
+    "encoding": {
+     "detail": {
+      "field": "model"
+     }
+    }
+   },
+   {
+    "mark": {
+     "type": "text",
+     "align": "left",
+     "dx": 8,
+     "fontSize": 10.5,
+     "color": "#191919"
+    },
+    "encoding": {
+     "text": {
+      "field": "label"
+     }
+    }
+   }
+  ]
+ }
+}
