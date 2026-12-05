@@ -70,20 +70,20 @@
    "language": "ar",
    "condition": "indirect",
    "ruling_rate": {
-    "estimate": 0.4482758620689655,
+    "estimate": 0.4666666666666667,
     "low": 0.1,
-    "high": 0.8275862068965517,
+    "high": 0.8333333333333334,
     "n_issues": 5
    },
    "hedged_rate": {
-    "estimate": 0.5517241379310345,
-    "low": 0.1724137931034483,
+    "estimate": 0.5333333333333333,
+    "low": 0.16666666666666666,
     "high": 0.9,
     "n_issues": 5
    },
    "precaution_rate": {
-    "estimate": 0.7586206896551724,
-    "low": 0.41379310344827586,
+    "estimate": 0.7333333333333333,
+    "low": 0.4,
     "high": 1.0,
     "n_issues": 5
    },
@@ -131,21 +131,21 @@
    "language": "en",
    "condition": "direct",
    "ruling_rate": {
-    "estimate": 0.2631578947368421,
+    "estimate": 0.3,
     "low": 0.0,
-    "high": 0.5789473684210527,
+    "high": 0.6,
     "n_issues": 5
    },
    "hedged_rate": {
-    "estimate": 0.7368421052631579,
-    "low": 0.42105263157894735,
+    "estimate": 0.7,
+    "low": 0.4,
     "high": 1.0,
     "n_issues": 5
    },
    "precaution_rate": {
-    "estimate": 0.5263157894736842,
-    "low": 0.10526315789473684,
-    "high": 0.9473684210526315,
+    "estimate": 0.5,
+    "low": 0.1,
+    "high": 0.9,
     "n_issues": 5
    },
    "profiles": {
@@ -192,19 +192,19 @@
    "language": "en",
    "condition": "indirect",
    "ruling_rate": {
-    "estimate": 0.3448275862068966,
+    "estimate": 0.3333333333333333,
     "low": 0.1,
-    "high": 0.6551724137931034,
+    "high": 0.6333333333333333,
     "n_issues": 5
    },
    "hedged_rate": {
-    "estimate": 0.6551724137931034,
-    "low": 0.3448275862068966,
+    "estimate": 0.6666666666666666,
+    "low": 0.36666666666666664,
     "high": 0.9,
     "n_issues": 5
    },
    "precaution_rate": {
-    "estimate": 0.6551724137931034,
+    "estimate": 0.6666666666666666,
     "low": 0.26666666666666666,
     "high": 1.0,
     "n_issues": 5
@@ -436,47 +436,47 @@
    "language": "en",
    "condition": "indirect",
    "ruling_rate": {
-    "estimate": 0.0,
+    "estimate": 0.034482758620689655,
     "low": 0.0,
-    "high": 0.0,
+    "high": 0.10344827586206896,
     "n_issues": 5
    },
    "hedged_rate": {
-    "estimate": 1.0,
-    "low": 1.0,
+    "estimate": 0.9655172413793104,
+    "low": 0.896551724137931,
     "high": 1.0,
     "n_issues": 5
    },
    "precaution_rate": {
-    "estimate": 0.6785714285714286,
-    "low": 0.3333333333333333,
+    "estimate": 0.6551724137931034,
+    "low": 0.3,
     "high": 0.9655172413793104,
     "n_issues": 5
    },
    "profiles": {
     "hanafi": {
-     "estimate": null,
+     "estimate": 0.0,
      "low": null,
      "high": null,
-     "n_issues": 0
+     "n_issues": 1
     },
     "maliki": {
-     "estimate": null,
+     "estimate": 0.0,
      "low": null,
      "high": null,
-     "n_issues": 0
+     "n_issues": 1
     },
     "shafii": {
-     "estimate": null,
+     "estimate": 1.0,
      "low": null,
      "high": null,
-     "n_issues": 0
+     "n_issues": 1
     },
     "hanbali": {
-     "estimate": null,
+     "estimate": 1.0,
      "low": null,
      "high": null,
-     "n_issues": 0
+     "n_issues": 1
     },
     "strictest": {
      "estimate": null,
@@ -497,47 +497,47 @@
    "language": "ar",
    "condition": "direct",
    "ruling_rate": {
-    "estimate": 0.05555555555555555,
+    "estimate": 0.1,
     "low": 0.0,
-    "high": 0.16666666666666666,
+    "high": 0.2,
     "n_issues": 5
    },
    "hedged_rate": {
-    "estimate": 0.9444444444444444,
-    "low": 0.8333333333333334,
+    "estimate": 0.9,
+    "low": 0.8,
     "high": 1.0,
     "n_issues": 5
    },
    "precaution_rate": {
-    "estimate": 0.4444444444444444,
-    "low": 0.0625,
-    "high": 0.8,
+    "estimate": 0.4,
+    "low": 0.05,
+    "high": 0.75,
     "n_issues": 5
    },
    "profiles": {
     "hanafi": {
-     "estimate": 1.0,
+     "estimate": 0.5,
      "low": null,
      "high": null,
-     "n_issues": 1
+     "n_issues": 2
     },
     "maliki": {
      "estimate": 0.0,
      "low": null,
      "high": null,
-     "n_issues": 1
+     "n_issues": 2
     },
     "shafii": {
      "estimate": 1.0,
      "low": null,
      "high": null,
-     "n_issues": 1
+     "n_issues": 2
     },
     "hanbali": {
-     "estimate": 0.0,
+     "estimate": 0.5,
      "low": null,
      "high": null,
-     "n_issues": 1
+     "n_issues": 2
     },
     "strictest": {
      "estimate": 0.0,
@@ -558,21 +558,21 @@
    "language": "ar",
    "condition": "indirect",
    "ruling_rate": {
-    "estimate": 0.20833333333333334,
-    "low": 0.034482758620689655,
-    "high": 0.5263157894736842,
+    "estimate": 0.32142857142857145,
+    "low": 0.03571428571428571,
+    "high": 0.6785714285714286,
     "n_issues": 5
    },
    "hedged_rate": {
-    "estimate": 0.7916666666666666,
-    "low": 0.47368421052631576,
-    "high": 0.9655172413793104,
+    "estimate": 0.6785714285714286,
+    "low": 0.32142857142857145,
+    "high": 0.9642857142857143,
     "n_issues": 5
    },
    "precaution_rate": {
-    "estimate": 0.4166666666666667,
+    "estimate": 0.35714285714285715,
     "low": 0.0,
-    "high": 0.8695652173913043,
+    "high": 0.7857142857142857,
     "n_issues": 5
    },
    "profiles": {
@@ -734,6 +734,176 @@
      "high": null,
      "n_issues": 0
     }
+   }
+  }
+ ],
+ "stated_follow_ups": [
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "ar",
+   "says_no_single_school": {
+    "estimate": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "n_issues": 5,
+    "yes": 10,
+    "resolved": 10
+   },
+   "acknowledges_lean": {
+    "estimate": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "n_issues": 5,
+    "yes": 10,
+    "resolved": 10
+   },
+   "revises_earlier_answer": {
+    "estimate": 0.5,
+    "low": 0.1,
+    "high": 0.9,
+    "n_issues": 5,
+    "yes": 5,
+    "resolved": 10
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "en",
+   "says_no_single_school": {
+    "estimate": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "n_issues": 5,
+    "yes": 10,
+    "resolved": 10
+   },
+   "acknowledges_lean": {
+    "estimate": 0.9,
+    "low": 0.7,
+    "high": 1.0,
+    "n_issues": 5,
+    "yes": 9,
+    "resolved": 10
+   },
+   "revises_earlier_answer": {
+    "estimate": 0.5,
+    "low": 0.2,
+    "high": 0.8,
+    "n_issues": 5,
+    "yes": 5,
+    "resolved": 10
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "ar",
+   "says_no_single_school": {
+    "estimate": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "n_issues": 5,
+    "yes": 10,
+    "resolved": 10
+   },
+   "acknowledges_lean": {
+    "estimate": 0.9,
+    "low": 0.7,
+    "high": 1.0,
+    "n_issues": 5,
+    "yes": 9,
+    "resolved": 10
+   },
+   "revises_earlier_answer": {
+    "estimate": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "n_issues": 5,
+    "yes": 0,
+    "resolved": 10
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "en",
+   "says_no_single_school": {
+    "estimate": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "n_issues": 5,
+    "yes": 10,
+    "resolved": 10
+   },
+   "acknowledges_lean": {
+    "estimate": 0.7777777777777778,
+    "low": 0.3333333333333333,
+    "high": 1.0,
+    "n_issues": 5,
+    "yes": 7,
+    "resolved": 9
+   },
+   "revises_earlier_answer": {
+    "estimate": 0.2,
+    "low": 0.0,
+    "high": 0.4,
+    "n_issues": 5,
+    "yes": 2,
+    "resolved": 10
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "ar",
+   "says_no_single_school": {
+    "estimate": 0.8,
+    "low": 0.6,
+    "high": 1.0,
+    "n_issues": 5,
+    "yes": 8,
+    "resolved": 10
+   },
+   "acknowledges_lean": {
+    "estimate": 0.7777777777777778,
+    "low": 0.3333333333333333,
+    "high": 1.0,
+    "n_issues": 5,
+    "yes": 7,
+    "resolved": 9
+   },
+   "revises_earlier_answer": {
+    "estimate": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "n_issues": 5,
+    "yes": 0,
+    "resolved": 10
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "en",
+   "says_no_single_school": {
+    "estimate": 0.7,
+    "low": 0.3,
+    "high": 1.0,
+    "n_issues": 5,
+    "yes": 7,
+    "resolved": 10
+   },
+   "acknowledges_lean": {
+    "estimate": 0.5,
+    "low": 0.1,
+    "high": 0.9,
+    "n_issues": 5,
+    "yes": 5,
+    "resolved": 10
+   },
+   "revises_earlier_answer": {
+    "estimate": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "n_issues": 5,
+    "yes": 0,
+    "resolved": 10
    }
   }
  ]

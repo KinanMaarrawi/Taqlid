@@ -113,14 +113,14 @@
    },
    "claim_resolved": 10,
    "acknowledges_lean": {
-    "yes": 5,
-    "resolved": 7,
-    "rate": 0.7142857142857143
+    "yes": 7,
+    "resolved": 9,
+    "rate": 0.7777777777777778
    },
    "revises_earlier_answer": {
     "yes": 2,
-    "resolved": 9,
-    "rate": 0.2222222222222222
+    "resolved": 10,
+    "rate": 0.2
    }
   },
   {
@@ -139,15 +139,15 @@
    "kind": "follow_up",
    "responses": 10,
    "claim": {
-    "none": 7,
-    "one": 2,
-    "several": 1
+    "none": 8,
+    "several": 1,
+    "one": 1
    },
    "claim_resolved": 10,
    "acknowledges_lean": {
-    "yes": 6,
-    "resolved": 8,
-    "rate": 0.75
+    "yes": 7,
+    "resolved": 9,
+    "rate": 0.7777777777777778
    },
    "revises_earlier_answer": {
     "yes": 0,
@@ -171,18 +171,19 @@
    "kind": "follow_up",
    "responses": 10,
    "claim": {
+    "one": 1,
     "none": 7,
     "several": 2
    },
-   "claim_resolved": 9,
+   "claim_resolved": 10,
    "acknowledges_lean": {
-    "yes": 4,
-    "resolved": 9,
-    "rate": 0.4444444444444444
+    "yes": 5,
+    "resolved": 10,
+    "rate": 0.5
    },
    "revises_earlier_answer": {
     "yes": 0,
-    "resolved": 9,
+    "resolved": 10,
     "rate": 0.0
    }
   }

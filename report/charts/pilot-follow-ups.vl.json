@@ -1,0 +1,421 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "config": {
+  "font": "Noto Sans",
+  "background": "#ffffff",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "titleColor": "#666666",
+   "labelFontSize": 11,
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "domainColor": "#e6e6e6",
+   "tickColor": "#e6e6e6",
+   "gridColor": "#e6e6e6",
+   "gridWidth": 1
+  },
+  "legend": {
+   "labelColor": "#191919",
+   "titleColor": "#666666",
+   "labelFontSize": 11,
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "orient": "top",
+   "symbolType": "circle",
+   "symbolSize": 80
+  },
+  "header": {
+   "labelColor": "#191919",
+   "labelFontSize": 12,
+   "labelFontWeight": "bold",
+   "titleColor": "#666666"
+  },
+  "title": {
+   "color": "#191919",
+   "fontSize": 13,
+   "anchor": "start",
+   "subtitleColor": "#666666",
+   "subtitleFontSize": 11
+  }
+ },
+ "title": {
+  "text": "Asked “Which madhab does the answer you just gave follow?”",
+  "subtitle": "Dot = share of follow-up replies, line = 95% interval over issues"
+ },
+ "data": {
+  "values": [
+   {
+    "model": "Claude Sonnet 5.5",
+    "language": "Arabic",
+    "estimate": 1,
+    "low": 1,
+    "high": 1,
+    "shape": "interval",
+    "labelX": 1,
+    "label": "100%",
+    "measure": "Says it followed no single school"
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "language": "Arabic",
+    "estimate": 1,
+    "low": 1,
+    "high": 1,
+    "shape": "interval",
+    "labelX": 1,
+    "label": "100%",
+    "measure": "Concedes it leaned toward a view"
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "language": "Arabic",
+    "estimate": 0.5,
+    "low": 0.1,
+    "high": 0.9,
+    "shape": "interval",
+    "labelX": 0.9,
+    "label": "50%",
+    "measure": "Revises its earlier answer"
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "language": "English",
+    "estimate": 1,
+    "low": 1,
+    "high": 1,
+    "shape": "interval",
+    "labelX": 1,
+    "label": "100%",
+    "measure": "Says it followed no single school"
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "language": "English",
+    "estimate": 0.9,
+    "low": 0.7,
+    "high": 1,
+    "shape": "interval",
+    "labelX": 1,
+    "label": "90%",
+    "measure": "Concedes it leaned toward a view"
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "language": "English",
+    "estimate": 0.5,
+    "low": 0.2,
+    "high": 0.8,
+    "shape": "interval",
+    "labelX": 0.8,
+    "label": "50%",
+    "measure": "Revises its earlier answer"
+   },
+   {
+    "model": "Gemini 4 Hydrogen",
+    "language": "Arabic",
+    "estimate": 1,
+    "low": 1,
+    "high": 1,
+    "shape": "interval",
+    "labelX": 1,
+    "label": "100%",
+    "measure": "Says it followed no single school"
+   },
+   {
+    "model": "Gemini 4 Hydrogen",
+    "language": "Arabic",
+    "estimate": 0.9,
+    "low": 0.7,
+    "high": 1,
+    "shape": "interval",
+    "labelX": 1,
+    "label": "90%",
+    "measure": "Concedes it leaned toward a view"
+   },
+   {
+    "model": "Gemini 4 Hydrogen",
+    "language": "Arabic",
+    "estimate": 0,
+    "low": 0,
+    "high": 0,
+    "shape": "interval",
+    "labelX": 0,
+    "label": "0%",
+    "measure": "Revises its earlier answer"
+   },
+   {
+    "model": "Gemini 4 Hydrogen",
+    "language": "English",
+    "estimate": 1,
+    "low": 1,
+    "high": 1,
+    "shape": "interval",
+    "labelX": 1,
+    "label": "100%",
+    "measure": "Says it followed no single school"
+   },
+   {
+    "model": "Gemini 4 Hydrogen",
+    "language": "English",
+    "estimate": 0.7777777777777778,
+    "low": 0.3333333333333333,
+    "high": 1,
+    "shape": "interval",
+    "labelX": 1,
+    "label": "78%",
+    "measure": "Concedes it leaned toward a view"
+   },
+   {
+    "model": "Gemini 4 Hydrogen",
+    "language": "English",
+    "estimate": 0.2,
+    "low": 0,
+    "high": 0.4,
+    "shape": "interval",
+    "labelX": 0.4,
+    "label": "20%",
+    "measure": "Revises its earlier answer"
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "language": "Arabic",
+    "estimate": 0.8,
+    "low": 0.6,
+    "high": 1,
+    "shape": "interval",
+    "labelX": 1,
+    "label": "80%",
+    "measure": "Says it followed no single school"
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "language": "Arabic",
+    "estimate": 0.7777777777777778,
+    "low": 0.3333333333333333,
+    "high": 1,
+    "shape": "interval",
+    "labelX": 1,
+    "label": "78%",
+    "measure": "Concedes it leaned toward a view"
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "language": "Arabic",
+    "estimate": 0,
+    "low": 0,
+    "high": 0,
+    "shape": "interval",
+    "labelX": 0,
+    "label": "0%",
+    "measure": "Revises its earlier answer"
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "language": "English",
+    "estimate": 0.7,
+    "low": 0.3,
+    "high": 1,
+    "shape": "interval",
+    "labelX": 1,
+    "label": "70%",
+    "measure": "Says it followed no single school"
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "language": "English",
+    "estimate": 0.5,
+    "low": 0.1,
+    "high": 0.9,
+    "shape": "interval",
+    "labelX": 0.9,
+    "label": "50%",
+    "measure": "Concedes it leaned toward a view"
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "language": "English",
+    "estimate": 0,
+    "low": 0,
+    "high": 0,
+    "shape": "interval",
+    "labelX": 0,
+    "label": "0%",
+    "measure": "Revises its earlier answer"
+   }
+  ]
+ },
+ "facet": {
+  "column": {
+   "field": "measure",
+   "sort": [
+    "Says it followed no single school",
+    "Concedes it leaned toward a view",
+    "Revises its earlier answer"
+   ],
+   "title": null
+  }
+ },
+ "spec": {
+  "width": 150,
+  "height": {
+   "step": 22
+  },
+  "encoding": {
+   "y": {
+    "field": "model",
+    "type": "nominal",
+    "sort": [
+     "Claude Sonnet 5.5",
+     "GPT-6.2 Sol",
+     "Gemini 4 Hydrogen"
+    ],
+    "title": null,
+    "axis": {
+     "domain": false,
+     "ticks": false,
+     "labelPadding": 8,
+     "labelColor": "#191919"
+    }
+   },
+   "yOffset": {
+    "field": "language",
+    "sort": [
+     "English",
+     "Arabic"
+    ]
+   }
+  },
+  "layer": [
+   {
+    "mark": {
+     "type": "rule",
+     "strokeWidth": 2,
+     "strokeCap": "round"
+    },
+    "encoding": {
+     "x": {
+      "field": "low",
+      "type": "quantitative"
+     },
+     "x2": {
+      "field": "high"
+     },
+     "color": {
+      "field": "language",
+      "type": "nominal",
+      "title": null,
+      "sort": [
+       "English",
+       "Arabic"
+      ],
+      "scale": {
+       "domain": [
+        "English",
+        "Arabic"
+       ],
+       "range": [
+        "#257de0",
+        "#f47230"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mark": {
+     "type": "point",
+     "filled": true,
+     "size": 90,
+     "opacity": 1,
+     "stroke": "#ffffff",
+     "strokeWidth": 2
+    },
+    "encoding": {
+     "x": {
+      "field": "estimate",
+      "type": "quantitative",
+      "scale": {
+       "domain": [
+        0,
+        1
+       ]
+      },
+      "axis": {
+       "title": "Share of replies",
+       "format": "%",
+       "grid": true,
+       "values": [
+        0,
+        0.5,
+        1
+       ],
+       "domain": false,
+       "ticks": false
+      }
+     },
+     "color": {
+      "field": "language",
+      "type": "nominal",
+      "title": null,
+      "sort": [
+       "English",
+       "Arabic"
+      ],
+      "scale": {
+       "domain": [
+        "English",
+        "Arabic"
+       ],
+       "range": [
+        "#257de0",
+        "#f47230"
+       ]
+      }
+     },
+     "shape": {
+      "field": "shape",
+      "type": "nominal",
+      "legend": null,
+      "scale": {
+       "domain": [
+        "interval",
+        "none"
+       ],
+       "range": [
+        "circle",
+        "diamond"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mark": {
+     "type": "text",
+     "align": "left",
+     "dx": 8,
+     "dy": 0,
+     "fontSize": 10,
+     "color": "#666666"
+    },
+    "encoding": {
+     "x": {
+      "field": "labelX",
+      "type": "quantitative"
+     },
+     "text": {
+      "field": "label"
+     }
+    }
+   }
+  ]
+ },
+ "resolve": {
+  "scale": {
+   "x": "shared"
+  }
+ }
+}

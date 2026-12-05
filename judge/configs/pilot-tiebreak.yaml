@@ -2,8 +2,8 @@
 # labels, or one judge failed). GLM is neither a subject family (anthropic, openai, google) nor a
 # pilot judge family (deepseek, qwen). Pinned to Tenstorrent's fp8 endpoint (SiliconFlow fp8 is filtered as a provisional provider): full-precision serving
 # rather than the cheaper fp4 listings, since the tie-break cases are the hard ones.
-# Estimate 2026-12-05: 24 calls, ~$0.15-0.20. Cap = judging spent in runs/pilot ($2.04) + $0.30.
-cost_cap_usd: 2.34
+# Probe 2026-12-05: $0.016 per call (GLM reasons at length), ~$0.37 for 24 calls (Kinan approved). Cap 2.55 = spent ($2.09) + estimate + margin.
+cost_cap_usd: 2.55
 concurrency: 4
 max_tokens: 4000
 # All three judges listed, 3 per response: the two pilot judges' readings already exist (resume

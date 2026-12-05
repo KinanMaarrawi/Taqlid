@@ -3,3 +3,4 @@ packages:
   - runner
   - judge
   - tools
+  - report

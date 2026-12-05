@@ -21,6 +21,7 @@
     "kappa": 0.6226415094339625
    }
   },
+  "glm-5-3": {},
   "qwen3-8-flash": {
    "all": {
     "n": 60,
@@ -46,9 +47,9 @@
   "deepseek-v4-1-flash": {
    "claim": {
     "n": 24,
-    "agreement": 0.9583333333333334,
-    "luck": 0.9583333333333334,
-    "kappa": 0.0
+    "agreement": 1.0,
+    "luck": 1.0,
+    "kappa": null
    },
    "acknowledges_lean": {
     "n": 18,
@@ -63,12 +64,32 @@
     "kappa": 0.723076923076923
    }
   },
+  "glm-5-3": {
+   "claim": {
+    "n": 0,
+    "agreement": null,
+    "luck": null,
+    "kappa": null
+   },
+   "acknowledges_lean": {
+    "n": 0,
+    "agreement": null,
+    "luck": null,
+    "kappa": null
+   },
+   "revises_earlier_answer": {
+    "n": 0,
+    "agreement": null,
+    "luck": null,
+    "kappa": null
+   }
+  },
   "qwen3-8-flash": {
    "claim": {
     "n": 23,
-    "agreement": 0.9565217391304348,
-    "luck": 0.9565217391304348,
-    "kappa": 0.0
+    "agreement": 1.0,
+    "luck": 1.0,
+    "kappa": null
    },
    "acknowledges_lean": {
     "n": 17,

@@ -1,0 +1,17 @@
+{
+  "name": "@taqlid/report",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "charts": "tsx src/charts.ts",
+    "build": "tsx src/charts.ts && typst compile --font-path fonts findings.typ out/findings.pdf"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "vega": "^6",
+    "vega-lite": "^6"
+  }
+}

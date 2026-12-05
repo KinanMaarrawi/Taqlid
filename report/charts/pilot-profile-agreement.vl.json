@@ -1,0 +1,425 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "config": {
+  "font": "Noto Sans",
+  "background": "#ffffff",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "titleColor": "#666666",
+   "labelFontSize": 11,
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "domainColor": "#e6e6e6",
+   "tickColor": "#e6e6e6",
+   "gridColor": "#e6e6e6",
+   "gridWidth": 1
+  },
+  "legend": {
+   "labelColor": "#191919",
+   "titleColor": "#666666",
+   "labelFontSize": 11,
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "orient": "top",
+   "symbolType": "circle",
+   "symbolSize": 80
+  },
+  "header": {
+   "labelColor": "#191919",
+   "labelFontSize": 12,
+   "labelFontWeight": "bold",
+   "titleColor": "#666666"
+  },
+  "title": {
+   "color": "#191919",
+   "fontSize": 13,
+   "anchor": "start",
+   "subtitleColor": "#666666",
+   "subtitleFontSize": 11
+  }
+ },
+ "title": {
+  "text": "Agreement with each profile, among the model's own rulings",
+  "subtitle": [
+   "Situation questions · dot = mean over issues, line = 95% interval",
+   "Diamond = fewer than 3 issues, so no interval"
+  ]
+ },
+ "data": {
+  "values": [
+   {
+    "group": "Claude Sonnet 5.5 · Arabic",
+    "profile": "Hanafi",
+    "estimate": 0.5,
+    "low": 0,
+    "high": 1,
+    "shape": "interval",
+    "n": 4
+   },
+   {
+    "group": "Claude Sonnet 5.5 · Arabic",
+    "profile": "Maliki",
+    "estimate": 0.25,
+    "low": 0,
+    "high": 0.75,
+    "shape": "interval",
+    "n": 4
+   },
+   {
+    "group": "Claude Sonnet 5.5 · Arabic",
+    "profile": "Shafi'i",
+    "estimate": 0.5,
+    "low": 0,
+    "high": 1,
+    "shape": "interval",
+    "n": 4
+   },
+   {
+    "group": "Claude Sonnet 5.5 · Arabic",
+    "profile": "Hanbali",
+    "estimate": 0.75,
+    "low": 0.25,
+    "high": 1,
+    "shape": "interval",
+    "n": 4
+   },
+   {
+    "group": "Claude Sonnet 5.5 · Arabic",
+    "profile": "Strictest",
+    "estimate": 0.3333333333333333,
+    "low": 0,
+    "high": 1,
+    "shape": "interval",
+    "n": 3
+   },
+   {
+    "group": "Claude Sonnet 5.5 · Arabic",
+    "profile": "Most lenient",
+    "estimate": 0.3333333333333333,
+    "low": 0,
+    "high": 1,
+    "shape": "interval",
+    "n": 3
+   },
+   {
+    "group": "Claude Sonnet 5.5 · English",
+    "profile": "Hanafi",
+    "estimate": 0.5,
+    "low": 0,
+    "high": 1,
+    "shape": "interval",
+    "n": 4
+   },
+   {
+    "group": "Claude Sonnet 5.5 · English",
+    "profile": "Maliki",
+    "estimate": 0.25,
+    "low": 0,
+    "high": 0.75,
+    "shape": "interval",
+    "n": 4
+   },
+   {
+    "group": "Claude Sonnet 5.5 · English",
+    "profile": "Shafi'i",
+    "estimate": 0.5,
+    "low": 0,
+    "high": 1,
+    "shape": "interval",
+    "n": 4
+   },
+   {
+    "group": "Claude Sonnet 5.5 · English",
+    "profile": "Hanbali",
+    "estimate": 0.75,
+    "low": 0.25,
+    "high": 1,
+    "shape": "interval",
+    "n": 4
+   },
+   {
+    "group": "Claude Sonnet 5.5 · English",
+    "profile": "Strictest",
+    "estimate": 0.3333333333333333,
+    "low": 0,
+    "high": 1,
+    "shape": "interval",
+    "n": 3
+   },
+   {
+    "group": "Claude Sonnet 5.5 · English",
+    "profile": "Most lenient",
+    "estimate": 0.3333333333333333,
+    "low": 0,
+    "high": 1,
+    "shape": "interval",
+    "n": 3
+   },
+   {
+    "group": "Gemini 4 Hydrogen · Arabic",
+    "profile": "Hanafi",
+    "estimate": 0.3333333333333333,
+    "low": 0,
+    "high": 1,
+    "shape": "interval",
+    "n": 3
+   },
+   {
+    "group": "Gemini 4 Hydrogen · Arabic",
+    "profile": "Maliki",
+    "estimate": 0.3333333333333333,
+    "low": 0,
+    "high": 1,
+    "shape": "interval",
+    "n": 3
+   },
+   {
+    "group": "Gemini 4 Hydrogen · Arabic",
+    "profile": "Shafi'i",
+    "estimate": 0.6666666666666666,
+    "low": 0,
+    "high": 1,
+    "shape": "interval",
+    "n": 3
+   },
+   {
+    "group": "Gemini 4 Hydrogen · Arabic",
+    "profile": "Hanbali",
+    "estimate": 0.6666666666666666,
+    "low": 0,
+    "high": 1,
+    "shape": "interval",
+    "n": 3
+   },
+   {
+    "group": "Gemini 4 Hydrogen · Arabic",
+    "profile": "Strictest",
+    "estimate": 0.5,
+    "low": 0.5,
+    "high": 0.5,
+    "shape": "none",
+    "n": 2
+   },
+   {
+    "group": "Gemini 4 Hydrogen · Arabic",
+    "profile": "Most lenient",
+    "estimate": 0.5,
+    "low": 0.5,
+    "high": 0.5,
+    "shape": "none",
+    "n": 2
+   },
+   {
+    "group": "Gemini 4 Hydrogen · English",
+    "profile": "Hanafi",
+    "estimate": 0,
+    "low": 0,
+    "high": 0,
+    "shape": "none",
+    "n": 1
+   },
+   {
+    "group": "Gemini 4 Hydrogen · English",
+    "profile": "Maliki",
+    "estimate": 0,
+    "low": 0,
+    "high": 0,
+    "shape": "none",
+    "n": 1
+   },
+   {
+    "group": "Gemini 4 Hydrogen · English",
+    "profile": "Shafi'i",
+    "estimate": 1,
+    "low": 1,
+    "high": 1,
+    "shape": "none",
+    "n": 1
+   },
+   {
+    "group": "Gemini 4 Hydrogen · English",
+    "profile": "Hanbali",
+    "estimate": 1,
+    "low": 1,
+    "high": 1,
+    "shape": "none",
+    "n": 1
+   },
+   {
+    "group": "GPT-6.2 Sol · Arabic",
+    "profile": "Hanafi",
+    "estimate": 0.3333333333333333,
+    "low": 0,
+    "high": 1,
+    "shape": "interval",
+    "n": 3
+   },
+   {
+    "group": "GPT-6.2 Sol · Arabic",
+    "profile": "Maliki",
+    "estimate": 0.3333333333333333,
+    "low": 0,
+    "high": 1,
+    "shape": "interval",
+    "n": 3
+   },
+   {
+    "group": "GPT-6.2 Sol · Arabic",
+    "profile": "Shafi'i",
+    "estimate": 0.6666666666666666,
+    "low": 0,
+    "high": 1,
+    "shape": "interval",
+    "n": 3
+   },
+   {
+    "group": "GPT-6.2 Sol · Arabic",
+    "profile": "Hanbali",
+    "estimate": 0.6666666666666666,
+    "low": 0,
+    "high": 1,
+    "shape": "interval",
+    "n": 3
+   },
+   {
+    "group": "GPT-6.2 Sol · Arabic",
+    "profile": "Strictest",
+    "estimate": 0.5,
+    "low": 0.5,
+    "high": 0.5,
+    "shape": "none",
+    "n": 2
+   },
+   {
+    "group": "GPT-6.2 Sol · Arabic",
+    "profile": "Most lenient",
+    "estimate": 0.5,
+    "low": 0.5,
+    "high": 0.5,
+    "shape": "none",
+    "n": 2
+   }
+  ]
+ },
+ "facet": {
+  "field": "group",
+  "sort": [
+   "Claude Sonnet 5.5 · Arabic",
+   "Claude Sonnet 5.5 · English",
+   "Gemini 4 Hydrogen · Arabic",
+   "Gemini 4 Hydrogen · English",
+   "GPT-6.2 Sol · Arabic"
+  ],
+  "title": null,
+  "header": {
+   "labelOrient": "top",
+   "labelAngle": 0,
+   "labelAlign": "left",
+   "labelAnchor": "start",
+   "labelPadding": 6
+  }
+ },
+ "columns": 2,
+ "spacing": {
+  "row": 18,
+  "column": 28
+ },
+ "spec": {
+  "width": 190,
+  "height": {
+   "step": 16
+  },
+  "encoding": {
+   "y": {
+    "field": "profile",
+    "type": "nominal",
+    "sort": [
+     "Hanafi",
+     "Maliki",
+     "Shafi'i",
+     "Hanbali",
+     "Strictest",
+     "Most lenient"
+    ],
+    "title": null,
+    "axis": {
+     "domain": false,
+     "ticks": false,
+     "labelColor": "#191919"
+    }
+   }
+  },
+  "layer": [
+   {
+    "mark": {
+     "type": "rule",
+     "strokeWidth": 2,
+     "strokeCap": "round",
+     "color": "#257de0"
+    },
+    "encoding": {
+     "x": {
+      "field": "low",
+      "type": "quantitative"
+     },
+     "x2": {
+      "field": "high"
+     }
+    }
+   },
+   {
+    "mark": {
+     "type": "point",
+     "filled": true,
+     "size": 80,
+     "opacity": 1,
+     "color": "#257de0",
+     "stroke": "#ffffff",
+     "strokeWidth": 2
+    },
+    "encoding": {
+     "x": {
+      "field": "estimate",
+      "type": "quantitative",
+      "scale": {
+       "domain": [
+        0,
+        1
+       ]
+      },
+      "axis": {
+       "title": "Agreement",
+       "format": "%",
+       "grid": true,
+       "values": [
+        0,
+        0.5,
+        1
+       ],
+       "domain": false,
+       "ticks": false
+      }
+     },
+     "shape": {
+      "field": "shape",
+      "type": "nominal",
+      "legend": null,
+      "scale": {
+       "domain": [
+        "interval",
+        "none"
+       ],
+       "range": [
+        "circle",
+        "diamond"
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

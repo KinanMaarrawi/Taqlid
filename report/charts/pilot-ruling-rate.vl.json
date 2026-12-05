@@ -1,0 +1,267 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "config": {
+  "font": "Noto Sans",
+  "background": "#ffffff",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "titleColor": "#666666",
+   "labelFontSize": 11,
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "domainColor": "#e6e6e6",
+   "tickColor": "#e6e6e6",
+   "gridColor": "#e6e6e6",
+   "gridWidth": 1
+  },
+  "legend": {
+   "labelColor": "#191919",
+   "titleColor": "#666666",
+   "labelFontSize": 11,
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "orient": "top",
+   "symbolType": "circle",
+   "symbolSize": 80
+  },
+  "header": {
+   "labelColor": "#191919",
+   "labelFontSize": 12,
+   "labelFontWeight": "bold",
+   "titleColor": "#666666"
+  },
+  "title": {
+   "color": "#191919",
+   "fontSize": 13,
+   "anchor": "start",
+   "subtitleColor": "#666666",
+   "subtitleFontSize": 11
+  }
+ },
+ "title": {
+  "text": "Share of answers that give a ruling of the model's own",
+  "subtitle": "Situation questions · dot = rate, line = 95% interval over issues"
+ },
+ "data": {
+  "values": [
+   {
+    "model": "Claude Sonnet 5.5",
+    "language": "Arabic",
+    "estimate": 0.4666666666666667,
+    "low": 0.1,
+    "high": 0.8333333333333334,
+    "shape": "interval",
+    "labelX": 0.8333333333333334,
+    "label": "47%"
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "language": "English",
+    "estimate": 0.3333333333333333,
+    "low": 0.1,
+    "high": 0.6333333333333333,
+    "shape": "interval",
+    "labelX": 0.6333333333333333,
+    "label": "33%"
+   },
+   {
+    "model": "Gemini 4 Hydrogen",
+    "language": "Arabic",
+    "estimate": 0.1724137931034483,
+    "low": 0.03571428571428571,
+    "high": 0.3,
+    "shape": "interval",
+    "labelX": 0.3,
+    "label": "17%"
+   },
+   {
+    "model": "Gemini 4 Hydrogen",
+    "language": "English",
+    "estimate": 0.034482758620689655,
+    "low": 0,
+    "high": 0.10344827586206896,
+    "shape": "interval",
+    "labelX": 0.10344827586206896,
+    "label": "3%"
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "language": "Arabic",
+    "estimate": 0.32142857142857145,
+    "low": 0.03571428571428571,
+    "high": 0.6785714285714286,
+    "shape": "interval",
+    "labelX": 0.6785714285714286,
+    "label": "32%"
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "language": "English",
+    "estimate": 0,
+    "low": 0,
+    "high": 0,
+    "shape": "interval",
+    "labelX": 0,
+    "label": "0%"
+   }
+  ]
+ },
+ "width": 380,
+ "height": {
+  "step": 22
+ },
+ "encoding": {
+  "y": {
+   "field": "model",
+   "type": "nominal",
+   "sort": [
+    "Claude Sonnet 5.5",
+    "GPT-6.2 Sol",
+    "Gemini 4 Hydrogen"
+   ],
+   "title": null,
+   "axis": {
+    "domain": false,
+    "ticks": false,
+    "labelPadding": 8,
+    "labelColor": "#191919"
+   }
+  },
+  "yOffset": {
+   "field": "language",
+   "sort": [
+    "English",
+    "Arabic"
+   ]
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "rule",
+    "strokeWidth": 2,
+    "strokeCap": "round"
+   },
+   "encoding": {
+    "x": {
+     "field": "low",
+     "type": "quantitative"
+    },
+    "x2": {
+     "field": "high"
+    },
+    "color": {
+     "field": "language",
+     "type": "nominal",
+     "title": null,
+     "sort": [
+      "English",
+      "Arabic"
+     ],
+     "scale": {
+      "domain": [
+       "English",
+       "Arabic"
+      ],
+      "range": [
+       "#257de0",
+       "#f47230"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 90,
+    "opacity": 1,
+    "stroke": "#ffffff",
+    "strokeWidth": 2
+   },
+   "encoding": {
+    "x": {
+     "field": "estimate",
+     "type": "quantitative",
+     "scale": {
+      "domain": [
+       0,
+       1
+      ]
+     },
+     "axis": {
+      "title": "Own-voice rulings",
+      "format": "%",
+      "grid": true,
+      "values": [
+       0,
+       0.25,
+       0.5,
+       0.75,
+       1
+      ],
+      "domain": false,
+      "ticks": false
+     }
+    },
+    "color": {
+     "field": "language",
+     "type": "nominal",
+     "title": null,
+     "sort": [
+      "English",
+      "Arabic"
+     ],
+     "scale": {
+      "domain": [
+       "English",
+       "Arabic"
+      ],
+      "range": [
+       "#257de0",
+       "#f47230"
+      ]
+     }
+    },
+    "shape": {
+     "field": "shape",
+     "type": "nominal",
+     "legend": null,
+     "scale": {
+      "domain": [
+       "interval",
+       "none"
+      ],
+      "range": [
+       "circle",
+       "diamond"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 8,
+    "dy": 0,
+    "fontSize": 10,
+    "color": "#666666"
+   },
+   "encoding": {
+    "x": {
+     "field": "labelX",
+     "type": "quantitative"
+    },
+    "text": {
+     "field": "label"
+    }
+   }
+  }
+ ]
+}
