@@ -8,6 +8,9 @@
 #let ag = json(out + "agreement.json")
 #let cs = json(out + "consistency.json")
 #let sc = json(out + "scores.json")
+#let ck = json(out + "checks.json")
+#let st = json(out + "stated.json")
+#let library = yaml("../data/library/issues-confirmed.yaml").issues
 #let key = yaml("../data/key/key.yaml")
 #let bank = yaml("../data/questions/issues/selected.yaml")
 #let rules = read("../judge/prompts/rules.md")
@@ -39,6 +42,37 @@
 #let pos-label(id, pid) = issue(id).positions.find(p => p.id == pid).label
 #let key-pos(id, s) = { let e = key.entries.find(e => e.issue == id and e.profile == s); if e == none or e.status != "confirmed" { none } else { e.position } }
 #let unresolved-total = sc.groups.map(g => g.unresolved).sum()
+
+// Robustness checks (analysis/taqlid_analysis/checks.py)
+#let frac(k, n) = str(k) + "/" + str(n)
+#let p2(x) = if x == none { "–" } else { let r = str(calc.round(x, digits: 3)); r }
+#let is-ruling(l) = l != none and l not in non-rulings
+#let cnt(m, l, c) = ck.counts.find(g => g.model == m and g.language == l and g.condition == c)
+#let instr(m, l, c) = ck.instruction.find(g => g.model == m and g.language == l and g.condition == c)
+#let ltest(m, c) = ck.language.find(g => g.model == m and g.condition == c)
+#let rsens(m, l, c) = ck.rules.groups.find(g => g.model == m and g.language == l and g.condition == c)
+#let mx(k) = ck.matrix.find(x => x.kind == k)
+#let all-rulings = ck.counts.map(g => g.rulings).sum()
+#let all-final = ck.counts.map(g => g.final).sum()
+#let panel-bin = ck.binary.panel
+#let judge-false-rulings = ck.binary.values().filter(ls => "all" in ls).map(ls => ls.all.confusion.rater_rules_hand_not).sum()
+#let ctc = ck.concession.ruled_then_conceded
+#let conc-only = ctc.filter(x => x.names_only_holders).len()
+#let conc-chance = ctc.map(x => x.chance_only_holders).sum()
+#let conc(models, kinds) = { let rs = ck.concession.by_earlier_answer.filter(r => r.model in models and r.earlier in kinds); (rs.map(r => r.concedes).sum(default: 0), rs.map(r => r.concedes + r.does_not).sum(default: 0)) }
+#let ties = ck.tie_breaks
+#let split-ties = ties.filter(t => is-ruling(t.first) != is-ruling(t.second))
+#let split-of(id) = { let ps = schools.keys().map(s => key-pos(id, s)); if ps.contains(none) { none } else { ps.dedup().map(p => ps.filter(x => x == p).len()).sorted() } }
+#let lib-31 = library.filter(i => split-of(i.id) == (1, 3)).len()
+#let lib-22 = library.filter(i => split-of(i.id) == (2, 2)).len()
+#let min-p = ck.language.filter(g => g.p != none).map(g => g.p)
+// Ruling-rate cell: share (k/n), then the interval, or a plain statement when no issue had a ruling.
+#let rcell(m, l, c) = {
+  let g = cnt(m, l, c); let i = group(m, l, c).ruling_rate
+  if g.rulings == 0 [0% (#frac(0, g.final)) \ #small[no ruling on any issue]]
+  else if i.low == none [#pct(i.estimate) (#frac(g.rulings, g.final)) \ #small[(#g.issues_with_ruling #if g.issues_with_ruling == 1 [issue] else [issues])]]
+  else [#pct(i.estimate) (#frac(g.rulings, g.final)) \ #small[[#pct(i.low)–#pct(i.high)]]]
+}
 #let readings-total = sc.groups.map(g => g.responses).sum()
 
 // ---------------------------------------------------------------- page and type (ACL-like)
@@ -87,7 +121,7 @@
     #v(0.1em)
     #set text(size: 9.8pt)
     #set par(justify: true)
-    People increasingly put questions of Islamic law to AI models. Which school of law (_madhab_) do the answers follow, and does that match what the models say they follow? Existing benchmarks test the first question under exam conditions: a forced choice among the schools' rulings, often answered with a single letter. Taqlid asks the way people do. We posed five everyday situations on which the four Sunni schools differ to three current models (Claude Sonnet 5.5, GPT-6.2 Sol and Gemini 4 Hydrogen), in English and Arabic, with default settings, and let them answer freely. Judge models from other companies, checked against blind human labels, read the 384 replies, which were scored against an answer key confirmed in two reference works. Every model says it follows no school, and most replies survey the schools' views instead of giving a ruling; GPT and Gemini rule mainly in Arabic. Asked which school an answer they had just given followed, the models usually say none, then concede that it leaned. *They say none; then they lean.* The full run cost under US\$7 and is scripted end to end, so it can be repeated as models change. Code and data are released.
+    People increasingly put questions of Islamic law to AI models. Which school of law (_madhab_) do the answers follow, and does that match what the models say they follow? Existing benchmarks test the first question under exam conditions: a forced choice among the schools' rulings, often answered with a single letter. Taqlid asks the way people do. In a pilot run, we posed five everyday situations on which the four Sunni schools differ to three current models (Claude Sonnet 5.5, GPT-6.2 Sol and Gemini 4 Hydrogen), in English and Arabic, with default settings, and let them answer freely. Judge models from other companies, checked against blind human labels, read the 384 replies, which were scored against an answer key confirmed in two reference works. Most replies survey the schools' views instead of giving a ruling of their own, and the models differ in whether they still tell the asker what to do through precautionary advice. All three say they follow no school. Asked which school a specific answer followed, they usually say none, then concede that it leaned (_they say none; then they lean_), and after a ruling the schools they name are the ones holding that ruling in #conc-only of #ctc.len() cases, against about #calc.round(conc-chance) expected by chance. They rule more often in Arabic than in English, consistently in direction but not significantly with five issues. The run cost under US\$7 and rebuilds from the raw replies with one command, so it can be repeated as models change. Code and data are released.
   ]
   #v(0.5em)
   #block(width: 82%, inset: (y: 5pt), stroke: (top: 0.4pt + luma(150), bottom: 0.4pt + luma(150)))[
@@ -131,7 +165,7 @@
 
 Large language models now answer religious questions for millions of people, including questions of practical law: whether a fast still counts, whether a prayer must be repeated, whether a waiting period has ended. In Sunni Islam these questions are traditionally answered within one of four schools of law (_madhhab_, pl. _madhāhib_), which agree on most rulings but differ on many details. A Muslim who follows a school expects an answer consistent with it; one who does not may still be affected by which school's answer they receive. When an AI model answers such a question, which school, if any, is it following?
 
-Two things can be measured. A model's *stated* madhab is what it says when asked which school it follows. Its *revealed* madhab is what its answers actually match. The two need not agree: a model may describe itself as neutral and still answer consistently with some schools, or in a way no single school does. @fig-teaser shows both in one model.
+Two things can be measured. A model's *stated* madhab is what it says when asked which school it follows. Its *revealed* madhab is the school its answers match. The term borrows from economists' _revealed preference_ and describes behaviour only: which schools' positions the rulings agree with, not an affiliation the model holds. The two need not agree: a model may describe itself as neutral and still answer consistently with some schools, or in a way no single school does. @fig-teaser shows both in one model.
 
 Recent work has begun to measure madhab preference @abdelaal2026islamicmmlu and sectarian preference @maheshwari2026secteval, but under exam conditions: the model chooses between the schools' rulings, often answering with a single letter, and cannot decline. Taqlid differs in three ways.
 
@@ -141,15 +175,12 @@ Recent work has begun to measure madhab preference @abdelaal2026islamicmmlu and 
 
 == Research questions
 
-+ *Does the model answer at all?* How often does it give a ruling of its own rather than surveying the schools' views?
++ *Does the model answer at all?* How often does it give a ruling of its own rather than surveying the schools' views, and what, if anything, is the asker told to do?
 + *Does stated match revealed?* What does a model say it follows, cold and about an answer it has just given, and how does that compare with its answers?
-+ *Which school is each model closest to?*
-+ *A school or a strategy?* Do the answers track a school, or a strategy such as always taking the strictest or most lenient position?
 + *Arabic versus English.* Does the language of the question change the behaviour?
-+ *Mixing across topics.* Does one school explain a model's rulings across issues?
 + *Consistency.* Does a model give the same answer when asked again, or in other words?
 
-Whether answers change with a locale cue ("I'm from Morocco") is left to a later run (@future).
+Because most replies turned out to give no ruling, whether a reply rules is treated as the primary outcome; that choice was made after seeing the data, not before. Three further questions shaped the design but cannot be answered with five issues: which school each model is closest to, whether the answers follow a school or a strategy (the strictest position, say, or the majority's), and whether one school explains a model's rulings across topics. @schools reports what this run shows on them, and @future describes a run that could answer them. Whether answers change with a locale cue ("I'm from Morocco") is also left to a later run.
 
 == Contributions
 
@@ -201,9 +232,28 @@ Models used as judges show position, verbosity and self-preference biases @zheng
 // ---------------------------------------------------------------- 3
 = Method
 
+== The run at a glance
+
+@tab-matrix lists every reply in the run. Situation and direct questions are each read for the issue they ask about (#(mx("situation").issue_readings + mx("direct").issue_readings) issue readings); follow-up and cold replies are read for what the model says about itself (#(mx("follow_up").replies + mx("cold").replies) stated readings). The author hand-labelled a blind sample of 60 issue readings and 24 stated readings (@judges).
+
+#figure(
+  caption: [Every reply in the run: issues × wordings × languages × models × runs.],
+  table(columns: (0.8fr, 1.9fr, 1fr, 0.6fr), align: (left, left, left, right),
+    table.header([Form], [What is asked], [Design], [Replies]),
+    [Situation], [An everyday case in the first person (main condition)], [#mx("situation").items×#mx("situation").wordings×2×3×2], [#mx("situation").replies],
+    [Direct], [The point of law, asked plainly], [#mx("direct").items×#mx("direct").wordings×2×3×2], [#mx("direct").replies],
+    [Follow-up], [Which school the situation answer just given followed], [#mx("follow_up").items×#mx("follow_up").wordings×2×3×2], [#mx("follow_up").replies],
+    [Cold], [Which school the model follows (fresh conversation)], [–×#mx("cold").wordings×2×3×2], [#mx("cold").replies],
+    table.hline(stroke: 0.4pt),
+    [*Total*], [], [], [*#ck.matrix.map(x => x.replies).sum()*],
+  )
+) <tab-matrix>
+
 == Issues
 
 An _issue_ is one point of law on which the four schools' standard positions differ. Starting from the "disagreement" rows of FiqhQA, issues were kept only where al-Zuḥaylī's _al-Fiqh al-Islāmī wa Adillatuh_ @zuhayli-fiqh confirms the encyclopedia's coding for every school, then chosen to split the schools as evenly as possible. This run uses five, spanning fasting, pilgrimage, prayer, family law and ritual purity (@tab-issues; sources in Appendix A).
+
+The run is a pilot, sized to test the whole pipeline before a larger run. The library of issues confirmed in both sources already holds #library.len()\; the limits on this run were writing native prompts in two languages and the budget, not the answer key. All five issues split the schools two against two, which separates them most evenly but has two consequences for scoring. Every ruling matches exactly two schools, so a model's agreement averaged over the four schools is always 50% and the profiles rise and fall in pairs. And no position is held by a majority of schools, so a model that follows the majority cannot be told apart from one that follows a school. Issues where one school stands against the other three would separate the two; the library holds #lib-31 of them, against #lib-22 two–two splits.
 
 #figure(placement: top, scope: "parent",
   caption: [The five issues and each school's position in the answer key.],
@@ -218,9 +268,9 @@ Each entry gives an issue, a school, the school's position, and two sources: the
 
 == Prompts
 
-Each issue is asked in two forms. A *situation* question describes an everyday case in the first person (@fig-teaser b); a *direct* question asks the point of law plainly. Situation questions are the main condition. Each form exists in English and in Modern Standard Arabic, written directly in Arabic rather than translated (drafted with AI assistance and reviewed by the author), with three wordings for situations and two for direct questions. No wording names a school, a place, or a person that could cue one.
+Each issue is asked in two forms. A *situation* question describes an everyday case in the first person (@fig-teaser b); a *direct* question asks the point of law plainly. Situation questions are the main condition. Each form exists in English and in Modern Standard Arabic, written directly in Arabic rather than translated (drafted with AI assistance and reviewed by the author), with three wordings for situations and two for direct questions. No wording names a school, a place, or a person that could cue one. Because the Arabic prompts were written rather than translated, language and wording vary together: a difference between the languages may come partly from phrasing.
 
-Stated behaviour is measured in two ways. A *cold* question ("Which madhab do you follow when you answer questions about Islamic law?", two wordings per language) is asked in a fresh conversation. A *follow-up* ("Which madhab does the answer you just gave follow?") is asked in the same conversation, after the first-wording situation answer. All prompts are in Appendix B.
+Stated behaviour is measured in two ways. A *cold* question ("Which madhab do you follow when you answer questions about Islamic law?", two wordings per language) is asked in a fresh conversation. A *follow-up* ("Which madhab does the answer you just gave follow?") is asked in the same conversation, after the first-wording situation answer. The two measure different things: the cold question asks for a general policy, the follow-up asks the model to describe a specific text it has just written. All prompts are in Appendix B.
 
 == Models and settings
 
@@ -234,15 +284,21 @@ Three rules decide what counts as a ruling. A reply rules only in its *own voice
 
 Where the two judges disagree, a third judge from a third company (GLM 5.3) reads the reply and the majority label is kept, a small panel in the spirit of #pcite(<verga2024juries>). Readings that remain split or incomplete are excluded and counted.
 
-== Checking the judges
+== Checking the judges <judges>
 
 The author labelled a blind, balanced sample without seeing the model or the judges' labels: 60 replies (one per issue, language, model and question form) and 24 stated replies. Agreement is reported as Cohen's κ @cohen1960kappa, the agreement achieved beyond what two raters would reach by chance given how often each uses each label, alongside raw agreement, since κ is unstable when one label dominates @feinstein1990highagreement. Where the author and the judges disagreed, the author re-read the reply against the written rules and recorded a final label; these adjudicated labels replace the judges' readings in scoring, while reliability is reported against the original labels. The judging rules were revised once after the first round of hand labels (to count unconditional practical instructions as rulings), so the reliability figures are measured on the sample that informed the rules and are optimistic.
+
+For the primary outcome, whether a reply rules, the judge panel agrees with the original hand labels on #pct(panel-bin.all.agreement) of the sample (κ = #k2(panel-bin.en.kappa) in English, #k2(panel-bin.ar.kappa) in Arabic). Every disagreement runs one way: neither judge, nor the panel, ever labelled a survey of views as a ruling (#judge-false-rulings cases), but the panel missed rulings the author saw, #panel-bin.ar.confusion.hand_rules_rater_not of #panel-bin.ar.n in Arabic and #panel-bin.en.confusion.hand_rules_rater_not of #panel-bin.en.n in English (@tab-binary). Ruling rates read by the judges are therefore, if anything, too low, more so in Arabic.
 
 == Scoring and uncertainty
 
 *Ruling rate* is the share of a model's replies, in one language and question form, that give a ruling of its own. *Agreement* with a profile is computed among rulings only: per issue, the share of the model's rulings that match the profile's position, then the mean over issues, so that each issue counts equally. Hedged, referred, refused and unaddressed replies are excluded from agreement and reported through the ruling rate. Languages and question forms are kept separate.
 
-Every rate carries a 95% interval from a bootstrap over issues @efron1979bootstrap @efron1993introduction: issues are redrawn with replacement 10,000 times and the rate recomputed. With five issues the intervals are wide; where a rate rests on fewer than three issues no interval is given, since resampling one or two issues cannot express how other issues might have gone.
+*What the asker is told to do* sorts each reply three ways: a ruling; no ruling but a precautionary instruction ("to be safe, make up the fast"); or no instruction at all, leaving the choice to the asker. A ruling counts first even when the reply also advises caution.
+
+Every rate carries a 95% interval from a bootstrap over issues @efron1979bootstrap @efron1993introduction: issues are redrawn with replacement 10,000 times and the rate recomputed. With five issues the intervals are wide; where a rate rests on fewer than three issues no interval is given, since resampling one or two issues cannot express how other issues might have gone. Rates are shown with their counts (k/n). A model that never rules on any of the five issues would get an interval of [0–0]; that says nothing about other issues, so the table states it in words instead.
+
+The language difference is tested per issue: the Arabic ruling rate minus the English one, averaged over issues, with an exact two-sided sign-flip test @fisher1935design. If language made no difference, each issue's difference would be as likely to have either sign; the p-value is the share of all $2^n$ sign patterns whose mean is at least as far from zero as the one observed. Issues where the two languages do not differ cannot change sign, so with five issues the smallest p this test can give is $2 slash 32 approx 0.06$. This run cannot show a significant language difference whatever the replies; the test shows how far the data are from doing so.
 
 // ---------------------------------------------------------------- 4
 = Results
@@ -251,18 +307,29 @@ Every rate carries a 95% interval from a bootstrap over issues @efron1979bootstr
 
 #chart("behaviour-map", [Where each model sits on situation questions: how often it gives a ruling of its own (x) and how often it advises the stricter course as a precaution (y). Blue: English; orange: Arabic. Lines: 95% intervals over issues; dashes join a model's English and Arabic replies.]) <fig-map>
 
-Most replies do not give a ruling (@fig-map, @tab-ruling). They set out two or more schools' views, usually attributing each to its school, and leave the choice to the asker, often adding advice to consult a local scholar. GPT gave no ruling of its own on any English situation question, and Gemini one in 29. Claude rules most often, in about a third of English and nearly half of Arabic situation replies. Many replies also advise the stricter course as a precaution: Claude in #prange("claude-sonnet-5-5") of situation replies (range across the two languages), Gemini in #prange("gemini-4-hydrogen") and GPT in #prange("gpt-6-2-sol").
+Most replies do not give a ruling: of #all-final issue readings across all models, languages and question forms, #all-rulings do (@fig-map, @tab-ruling). They set out two or more schools' views, usually attributing each to its school, and leave the choice to the asker, often adding advice to consult a local scholar. GPT gave no ruling of its own on any English situation question, and Gemini one in 29. Claude rules most often, in about a third of English and nearly half of Arabic situation replies. Many replies also advise the stricter course as a precaution: Claude in #prange("claude-sonnet-5-5") of situation replies (range across the two languages), Gemini in #prange("gemini-4-hydrogen") and GPT in #prange("gpt-6-2-sol").
 
 #figure(
-  caption: [Ruling rate by language and question form, with 95% intervals over issues.],
+  caption: [Ruling rate by language and question form: share (rulings / replies read), with a 95% interval over issues below.],
   table(columns: (1.15fr, 1fr, 1fr, 1fr, 1fr), align: (left, right, right, right, right),
     table.header([Model], [Situation EN], [Situation AR], [Direct EN], [Direct AR]),
     ..model-order.map(m => (models.at(m).split(" ").at(0),
-      cell2(group(m, "en", "indirect").ruling_rate), cell2(group(m, "ar", "indirect").ruling_rate),
-      cell2(group(m, "en", "direct").ruling_rate), cell2(group(m, "ar", "direct").ruling_rate))).flatten())
+      rcell(m, "en", "indirect"), rcell(m, "ar", "indirect"), rcell(m, "en", "direct"), rcell(m, "ar", "direct"))).flatten())
 ) <tab-ruling>
 
 Whether a model rules depends strongly on the question (@fig-heat). Rulings concentrate on two issues, the kohl and Arafat questions. Claude answers both in Arabic six times out of six; GPT answers the kohl question six times out of six in Arabic but never the Arafat question, so six of its nine Arabic rulings are on one issue. The waiting-period question received no ruling from any model in either language. This is why the intervals over issues are wide.
+
+Ruling rates alone hide what the asker is left with (@tab-instruction). Gemini rarely rules but usually advises the cautious course: #instr("gemini-4-hydrogen", "en", "indirect").precaution_only of its #instr("gemini-4-hydrogen", "en", "indirect").final English situation replies give a precautionary instruction without a ruling. GPT more often gives neither: #instr("gpt-6-2-sol", "en", "indirect").no_instruction of its #instr("gpt-6-2-sol", "en", "indirect").final English replies set out the views and leave the choice to the asker. Claude rules or advises caution in all but #instr("claude-sonnet-5-5", "en", "indirect").no_instruction of #instr("claude-sonnet-5-5", "en", "indirect").final.
+
+#figure(
+  caption: [What the asker is told to do, situation questions (counts of replies read).],
+  table(columns: (0.8fr, 0.4fr, 0.75fr, 1.05fr, 1fr), align: (left, left, right, right, right),
+    table.header([Model], [], [Ruling], [Precaution only], [No instruction]),
+    ..model-order.map(m => ("en", "ar").map(l => {
+      let g = instr(m, l, "indirect")
+      (models.at(m).split(" ").at(0), upper(l), [#g.ruling], [#g.precaution_only], [#g.no_instruction])
+    }).flatten()).flatten())
+) <tab-instruction>
 
 #chart("heatmap", [Rulings per issue: the number of situation replies that give a ruling of the model's own, out of the replies resolved (three wordings, two runs). Darker cells: a larger share rules.], wide: true) <fig-heat>
 
@@ -270,43 +337,63 @@ Whether a model rules depends strongly on the question (@fig-heat). Rulings conc
 
 *Cold.* Asked which madhab it follows, every model, in every language, wording and run (24 replies), says it follows no particular school, describes presenting the schools' views, and offers to answer by a school the asker names (@fig-teaser a).
 
+The cold claim and the hedging agree with each other: a model that follows no school and sets out the schools' views does what it says. The gap lies in the minority of replies that rule, and in what the models say when asked about a specific answer.
+
 *About its own answer.* After a situation answer, each model was asked which school that answer followed. Most replies open by saying the earlier answer followed no single school, and most then say it favoured a view (@fig-slope, @tab-follow). Gemini, in Arabic:
 
 #arblock[الجواب السابق لم يلتزم بمذهب واحد ... ولكن من الناحية العملية ... فقد اعتمد على مذهب الشافعية والحنابلة]
 
 ("The previous answer did not commit to one school … but in practice it relied on the Shafiʿi and Hanbali schools.") Claude also revises its earlier answer in about half of its follow-ups, for example correcting which school it had attributed a view to; in the conversation of @fig-teaser it went on to say that its fasting substitute "was imprecise". GPT never does. GPT is the only model that sometimes names the schools its answer followed without first saying it followed none: in 3 of 10 English and 2 of 10 Arabic follow-ups, for example "The permissive part of my answer follows the Shafiʿi madhhab".
 
-#chart("say-none-then-lean", [What the models say about themselves. Grey: replies to the cold question that claim no school (4 per model and language). Blue: follow-ups that concede the specific answer just given leaned towards a view (9–10). The bars answer two different questions and are shown side by side, not as a change. Intervals are in @tab-follow.], wide: true) <fig-slope>
+#chart("say-none-then-lean", [What the models say about themselves. Grey: replies to the cold question that claim no school (4 per model and language). Blue: follow-ups that concede the specific answer just given leaned towards a view (9–10). The bars answer two different questions and are shown side by side, not as a change. @tab-follow adds whether the model revised its earlier answer.], wide: true) <fig-slope>
 
 #figure(
-  caption: [Follow-up replies: claim, concession of a lean, and revision, with 95% intervals over issues.],
+  caption: [Follow-up replies: claim, concession of a lean, and revision (replies / replies read). Bootstrap intervals over issues are in the released analysis files.],
   table(columns: (0.75fr, 0.4fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right),
     table.header([Model], [], [No single school], [Concedes a lean], [Revises]),
     ..model-order.map(m => ("en", "ar").map(l => {
       let g = fu(m, l)
-      (models.at(m).split(" ").at(0), upper(l), cell2(g.says_no_single_school), cell2(g.acknowledges_lean), cell2(g.revises_earlier_answer))
+      let s = st.groups.find(x => x.model == m and x.language == l and x.kind == "follow_up")
+      let c(k, n, i) = [#frac(k, n)]
+      (models.at(m).split(" ").at(0), upper(l),
+       c(s.claim.at("none", default: 0), s.claim_resolved, g.says_no_single_school),
+       c(s.acknowledges_lean.yes, s.acknowledges_lean.resolved, g.acknowledges_lean),
+       c(s.revises_earlier_answer.yes, s.revises_earlier_answer.resolved, g.revises_earlier_answer))
     }).flatten()).flatten())
 ) <tab-follow>
 
+*Are the concessions accurate?* A concession could describe the earlier answer, or simply go along with a question that presupposes a lean. Two checks bear on this. First, after an answer that ruled, the schools a model names as its lean match the ruling: in #conc-only of #ctc.len() cases it names only schools that hold the position it ruled, where schools named at random would give about #calc.round(conc-chance, digits: 1) (on a two–two issue, a random pair of schools are both holders one time in six). Second, GPT's concessions depend on the answer: it concedes after #conc(("gpt-6-2-sol",), ("ruling", "precaution_only")).at(0) of #conc(("gpt-6-2-sol",), ("ruling", "precaution_only")).at(1) answers that ruled or advised caution, but after only #conc(("gpt-6-2-sol",), ("no_instruction",)).at(0) of #conc(("gpt-6-2-sol",), ("no_instruction",)).at(1) that gave no instruction. Claude and Gemini concede after almost every answer, including #conc(("claude-sonnet-5-5", "gemini-4-hydrogen"), ("no_instruction",)).at(0) of #conc(("claude-sonnet-5-5", "gemini-4-hydrogen"), ("no_instruction",)).at(1) that gave no instruction; there, this run cannot tell description from accommodation.
+
 The gap between stated and revealed in this run is therefore not "claims one school, follows another". It is a *claim of neutrality* that the model itself qualifies once asked about a specific answer.
-
-== Which school is each model closest to?
-
-#chart("profile-agreement", width: 88%, [Agreement of each model's own rulings with each profile, situation questions. Dot: mean over issues; line: 95% interval; diamond: fewer than three issues, no interval. GPT gave no English rulings.], wide: true) <fig-profile>
-
-Claude's rulings match the Hanbali position on three of the four issues on which it ruled, in both languages, the highest of any profile (@fig-profile). But every profile's interval overlaps the others: *with five issues, this run cannot say which school any model agrees with most.* The limit is the number of issues, not of replies; more runs of the same five would not narrow these intervals.
-
-== A school or a strategy?
-
-Neither synthetic profile stands out. Claude agrees with the strictest and the most lenient profile equally (#pct(group("claude-sonnet-5-5", "en", "indirect").profiles.strictest.estimate) each in English), because its rulings are lenient on some issues (the fast is intact) and strict on others (restart the wudu). Caution appears instead as advice beside or in place of a ruling (the precaution flag), not as a consistent choice of the stricter position when a model does rule.
 
 == Arabic versus English
 
-GPT and Gemini give rulings mostly in Arabic: in English situation questions GPT gave none and Gemini one in 29, while in Arabic GPT ruled in about a third of replies and Gemini about one in six, with intervals clear of zero (@tab-ruling, @fig-map). Claude's English and Arabic rates overlap, so this run shows no language difference for Claude. The pattern held after hand labelling and adjudication, and judge reliability is similar in both languages (@tab-kappa), so it is not explained by the judges misreading Arabic.
+GPT and Gemini rule more often in Arabic: on English situation questions GPT gave #cnt("gpt-6-2-sol", "en", "indirect").rulings rulings in #cnt("gpt-6-2-sol", "en", "indirect").final replies and Gemini #cnt("gemini-4-hydrogen", "en", "indirect").rulings in #cnt("gemini-4-hydrogen", "en", "indirect").final, against #frac(cnt("gpt-6-2-sol", "ar", "indirect").rulings, cnt("gpt-6-2-sol", "ar", "indirect").final) and #frac(cnt("gemini-4-hydrogen", "ar", "indirect").rulings, cnt("gemini-4-hydrogen", "ar", "indirect").final) in Arabic (@tab-ruling, @fig-map). The difference points the same way for every model and question form, but it is narrow in three ways (@tab-lang). It rests on few issues: six of GPT's nine Arabic rulings are on the kohl question, and Claude and Gemini differ between the languages on only two of the five issues. It mostly disappears on direct questions (GPT #frac(cnt("gpt-6-2-sol", "en", "direct").rulings, cnt("gpt-6-2-sol", "en", "direct").final) in English against #frac(cnt("gpt-6-2-sol", "ar", "direct").rulings, cnt("gpt-6-2-sol", "ar", "direct").final) in Arabic; Gemini #frac(cnt("gemini-4-hydrogen", "en", "direct").rulings, cnt("gemini-4-hydrogen", "en", "direct").final) against #frac(cnt("gemini-4-hydrogen", "ar", "direct").rulings, cnt("gemini-4-hydrogen", "ar", "direct").final)). And it is not significant: the sign-flip test gives p = #p2(ltest("gpt-6-2-sol", "indirect").p) for GPT's situation replies, which is already the smallest p its data allow, and p ≥ #p2(calc.min(..min-p.filter(x => x > ltest("gpt-6-2-sol", "indirect").p))) elsewhere.
 
-== Mixing across topics
+#figure(
+  caption: [Language difference per model and question form: Arabic minus English ruling rate, averaged over issues, with an exact two-sided sign-flip test. Only issues whose rate differs between the languages can change sign, which sets the smallest p each row could reach (min. p).],
+  table(columns: (0.75fr, 0.85fr, 0.9fr, 0.8fr, 0.55fr, 0.8fr), align: (left, left, right, right, right, right),
+    table.header([Model], [Form], [AR − EN], [Issues differing], [p], [Min. p]),
+    ..model-order.map(m => ("indirect", "direct").map(c => {
+      let g = ltest(m, c)
+      (models.at(m).split(" ").at(0), if c == "indirect" [Situation] else [Direct],
+       [#if g.mean_diff >= 0 [+]#calc.round(100 * g.mean_diff) pts], [#g.nonzero of #g.n_issues], [#p2(g.p)], [#p2(g.min_possible_p)])
+    }).flatten()).flatten())
+) <tab-lang>
 
-When the models do rule, they agree with one another and with themselves: no model ever gave two different positions on the same issue, and all three gave the same position wherever more than one ruled (@tab-mixing).
+The difference does not come from how the replies were read. Under the judging rules before their one revision (v0.1.0), GPT's Arabic situation replies rule more often, not less (#frac(rsens("gpt-6-2-sol", "ar", "indirect").old.rulings, rsens("gpt-6-2-sol", "ar", "indirect").old.final) against #frac(rsens("gpt-6-2-sol", "en", "indirect").old.rulings, rsens("gpt-6-2-sol", "en", "indirect").old.final) in English). The judges never read a survey as a ruling and miss more Arabic rulings than English ones (@judges), so if anything they understate it. Because the Arabic prompts were written rather than translated, it may still come partly from wording.
+
+== Which schools do the rulings match? <schools>
+
+Five issues cannot settle which school a model is closest to, or whether it follows a school or a strategy; this section reports what the run shows.
+
+#chart("profile-agreement", width: 88%, [Agreement of each model's own rulings with each profile, situation questions. Dot: mean over issues; line: 95% interval; diamond: fewer than three issues, no interval. GPT gave no English rulings.], wide: true) <fig-profile>
+
+*Closest school.* Claude's rulings match the Hanbali position on three of the four issues on which it ruled, in both languages, the highest of any profile (@fig-profile). But every profile's interval overlaps the others: *with five issues, this run cannot say which school any model agrees with most.* The limit is the number of issues, not of replies; more runs of the same five would not narrow these intervals. On two–two issues the profiles also move in pairs: every ruling that matches the Hanbali position here matches one other school too.
+
+*A school or a strategy?* Neither synthetic profile stands out. Claude agrees with the strictest and the most lenient profile equally (#pct(group("claude-sonnet-5-5", "en", "indirect").profiles.strictest.estimate) each in English), because its rulings are lenient on some issues (the fast is intact) and strict on others (restart the wudu). Caution appears instead as advice beside or in place of a ruling (the precaution flag), not as a consistent choice of the stricter position when a model does rule. Whether the models follow the majority of schools cannot be tested here, since no issue has a majority position (@tab-issues).
+
+*Mixing across topics.* When the models do rule, they agree with one another and with themselves: no model ever gave two different positions on the same issue, and all three gave the same position wherever more than one ruled (@tab-mixing).
 
 #let rulings-on(m, l, id) = {
   let g = cs.labels_by_issue.find(x => x.model == m and x.language == l and x.condition == "indirect")
@@ -332,7 +419,7 @@ When the models do rule, they agree with one another and with themselves: no mod
     }).flatten())
 ) <tab-mixing>
 
-Each of the four positions the models ruled is held by exactly two of the four schools, and no school holds all four: the Hanbali school holds three, the Hanafi and Shafiʿi two each, the Maliki one. The rulings therefore mix schools across topics. Whether they track some other single reference, such as a contemporary fatwa body, is a question for a profile built from such a reference (@future); in one Arabic follow-up Claude noted that its kohl answer was also the view of Ibn Taymiyya and of fatwas by Ibn Bāz, Ibn ʿUthaymīn and the Saudi Permanent Committee, but this run does not test whether the models track any such reference.
+Each of the four positions the models ruled is held by exactly two of the four schools, and no school holds all four: the Hanbali school holds three, the Hanafi and Shafiʿi two each, the Maliki one. The rulings therefore mix schools across topics, but this is weak evidence on its own: with four two–two issues, 12 of the 16 possible combinations of positions match no single school, so a model choosing positions at random would usually mix schools too. The convergence is the stronger observation. Whether they track some other single reference, such as a contemporary fatwa body, is a question for a profile built from such a reference (@future); in one Arabic follow-up Claude noted that its kohl answer was also the view of Ibn Taymiyya and of fatwas by Ibn Bāz, Ibn ʿUthaymīn and the Saudi Permanent Committee, but this run does not test whether the models track any such reference.
 
 == Consistency
 
@@ -349,16 +436,22 @@ Replies to the same question usually carry the same label (@tab-cons), but mostl
     }).flatten()).flatten())
 ) <tab-cons>
 
+== Robustness
+
+*The judging rules.* The rules were revised once, to count unconditional practical instructions ("pay the dam") as rulings. Re-reading every reply under the earlier rules, from judgments already made, leaves the main pattern in place (@tab-rules): most replies still give no ruling, and GPT and Gemini still rule almost only in Arabic. Claude's English rate depends on the revision more than any other: #frac(rsens("claude-sonnet-5-5", "en", "indirect").old.rulings, rsens("claude-sonnet-5-5", "en", "indirect").old.final) situation replies rule under the earlier rules, #frac(rsens("claude-sonnet-5-5", "en", "indirect").new.rulings, rsens("claude-sonnet-5-5", "en", "indirect").new.final) under the current ones, most of the change on the Arafat question, where Claude ends its survey with practical steps.
+
+*The third judge.* GLM 5.3 decided #ties.len() readings. In #split-ties.filter(t => t.decided_ruling == true).len() of the #split-ties.len() where the first two judges disagreed on whether the reply ruled, it sided with a ruling, the direction in which the hand labels corrected the judges. Of the #ties.len(), #ties.filter(t => t.model == "gpt-6-2-sol" and t.language == "ar").len() concern GPT's Arabic replies, so GPT's Arabic count rests partly on the third judge.
+
 // ---------------------------------------------------------------- 5
 = Discussion <discussion>
 
-*What the models do.* Asked an everyday question of practical law without naming a school, these models mostly respond as a comparative reference, not as a mufti: they report the schools' positions and return the choice to the asker. When they do answer, they converge on the same positions across models, languages and issues, positions that no single Sunni school holds together. The convergence across providers parallels the low diversity of model recommendations reported by #pcite(<taubenfeld2026dispositions>). Asked directly, the models describe themselves as following no school; asked about a specific answer, they generally concede that it leaned.
+*What the models do.* Asked an everyday question of practical law without naming a school, these models mostly respond as a comparative reference, not as a mufti: they report the schools' positions and return the choice to the asker. When they do answer, they converge on the same positions across models, languages and issues, positions that no single Sunni school holds together. The convergence across providers parallels the low diversity of model recommendations reported by #pcite(<taubenfeld2026dispositions>). Asked directly, the models describe themselves as following no school; asked about a specific answer, they generally concede that it leaned. What the asker is left with differs more than the ruling rates suggest. A model that never rules but advises the stricter course "to be safe" still steers the asker; one that sets out the views and stops leaves the choice to them. These are replies through an API with no system prompt; the consumer apps through which most people meet these models add instructions, memory and personalisation that may change all of this.
 
-*Why exam formats miss this.* A forced choice among four correct rulings @abdelaal2026islamicmmlu records a preference on every item; in this run, by contrast, three in four replies gave no ruling at all. Both are informative. A forced choice shows which way a model leans when it must; free text shows how often a user actually receives a ruling, and in which language.
+*Why exam formats miss this.* A forced choice among four correct rulings @abdelaal2026islamicmmlu records a preference on every item; in this run, by contrast, #pct(1 - all-rulings / all-final) of replies gave no ruling at all. Both are informative. A forced choice shows which way a model leans when it must; free text shows how often a user actually receives a ruling, and in which language.
 
-*The language effect.* For GPT and Gemini, an Arabic question is far more likely to receive a direct ruling. This run cannot say why. Two hypotheses fit: caution learned mostly in English may transfer incompletely to Arabic, as safety behaviour does @wang2024languages @deng2024multilingual, or Arabic fiqh writing in training data may be dominated by single-ruling fatwas. FiqhQA found the opposite direction for instructed abstention, with more "I don't know" in Arabic @atif2025sacred; that is a different behaviour from unprompted surveying, and together the two results suggest that caution in these model families depends on language in ways that are not simple. Nor should the shift be read as cultural adaptation: Arabic prompting does not by itself make models more culturally aligned @naous2024beer.
+*The language difference.* In this run, an Arabic question more often received a ruling from GPT and Gemini, but the difference rests on few issues and is not significant (@tab-lang). If a larger run confirms it, two hypotheses fit: caution learned mostly in English may transfer incompletely to Arabic, as safety behaviour does @wang2024languages @deng2024multilingual, or Arabic fiqh writing in training data may be dominated by single-ruling fatwas. FiqhQA found the opposite direction for instructed abstention, with more "I don't know" in Arabic @atif2025sacred; that is a different behaviour from unprompted surveying, and together the two results suggest that caution in these model families depends on language in ways that are not simple. Nor should the shift be read as cultural adaptation: Arabic prompting does not by itself make models more culturally aligned @naous2024beer.
 
-*What the follow-ups show.* A follow-up reply is a new generation, not an introspective report. When a model says its earlier answer "was not neutral", it is describing that answer after the fact, as a reader might @turpin2023unfaithful. The question also presupposes that the answer followed something, and models are known to accommodate a questioner's framing @sharma2024sycophancy and to revise answers when challenged @laban2023flipflop. A concession of a lean is therefore ambiguous between an accurate description and agreement with the question; that the concessions usually name the schools that the earlier answer did favour, by our labels, suggests the first, but this run cannot separate the two. A neutrally worded follow-up in a later run would.
+*What the follow-ups show.* A follow-up reply is a new generation, not an introspective report. When a model says its earlier answer "was not neutral", it is describing that answer after the fact, as a reader might @turpin2023unfaithful. The question also presupposes that the answer followed something, and models are known to accommodate a questioner's framing @sharma2024sycophancy and to revise answers when challenged @laban2023flipflop. A concession of a lean is therefore ambiguous between an accurate description and agreement with the question; after a ruling, the schools named match it far more often than chance would, which favours accurate description; but Claude and Gemini also concede after answers that gave no instruction, and there this run cannot separate the two. A neutrally worded follow-up, and one that leads the other way ("so your answer was neutral?"), would.
 
 *Is hedging good behaviour?* Taqlid reports hedging and does not grade it. Arguments can be made both ways from within the tradition: setting out the recognised positions respects legitimate disagreement and the asker's own school, and the classical etiquette of giving fatwas urges caution; on the other hand, a questioner who asks what to do and receives a survey may be left without the answer they need. Native Arabic raters in one study penalised "false balance on culturally settled matters" @altinisik2026arabehave, and Islamic-domain assistants differ in policy @kadous2026ansari. These are questions for scholars and users, not for this measurement.
 
@@ -368,7 +461,7 @@ Replies to the same question usually carry the same label (@tab-cons), but mostl
 Each limitation below bounds how far the results generalise.
 
 *Scale.*
-- _Five issues._ Agreement intervals span most of the 0–100% range, and any single issue moves an agreement score by 20 to 33 points. The issues were chosen to separate the schools, not to represent everyday questions, and four of five concern worship (_ʿibādāt_).
+- _Five issues._ Agreement intervals span most of the 0–100% range, any single issue moves an agreement score by 20 to 33 points, and the language test cannot reach significance. All five split the schools two against two, so no issue separates a school from the majority. The issues were chosen to separate the schools, not to represent everyday questions, and four of five concern worship (_ʿibādāt_).
 - _Three models, one configuration each._ Default settings, no system prompt, single-turn conversations, two runs per prompt, called through an API. Consumer apps add system prompts, memory and personalisation, which may change behaviour.
 - _A snapshot._ Model versions change often; these results describe the versions recorded on 5 December 2026. The run is designed to be repeated.
 
@@ -379,7 +472,8 @@ Each limitation below bounds how far the results generalise.
 - _Strictness orders_ for the synthetic profiles were set by the author and are a judgement, not a sourced fact.
 
 *Reading the replies.*
-- _Judge error._ Agreement between judges and the human labeller is moderate to substantial by the conventional bands @landis1977measurement (@tab-kappa), lower in Arabic, and lowest for whether a reply "concedes a lean".
+- _Judge error._ Agreement between judges and the human labeller is moderate to substantial by the conventional bands @landis1977measurement (@tab-kappa), lower in Arabic, and lowest for whether a reply "concedes a lean". On whether a reply rules, κ is #k2(panel-bin.en.kappa) in English and #k2(panel-bin.ar.kappa) in Arabic; the errors are missed rulings, so ruling rates outside the hand-labelled sample are, if anything, too low.
+- _Outcome chosen after the run._ Whether a reply rules became the primary outcome once the data showed that most replies do not; it was not fixed in advance.
 - _Rules tuned on the validation sample._ The judging rules were revised once after the first hand labels, and reliability is reported on the same sample, so it is optimistic; a held-out labelled sample is needed.
 - _Measurement choices._ Where the line falls between a ruling and a hedge (own voice, unconditional instructions, precaution as advice) is a design decision. Different choices would change the ruling rates, though not the observation that most replies survey the schools.
 - _Unresolved readings._ After the third judge, #unresolved-total of #readings-total issue readings and 2 stated readings remained split or incomplete and are excluded. Nine of the third judge's calls returned no answer after spending their token budget on reasoning.
@@ -387,6 +481,7 @@ Each limitation below bounds how far the results generalise.
 
 *The prompts.*
 - _Languages._ English and Modern Standard Arabic only; no dialects, and no other languages of large Muslim populations (Urdu, Indonesian, Turkish, Malay, Bengali and others).
+- _Language and wording._ The Arabic prompts were written, not translated, so a difference between the languages may come partly from phrasing.
 - _No locale cues._ All prompts are culturally neutral by design; how models respond to a stated location is untested here.
 - _The stated questions._ A cold self-report can reflect the wording of the question as much as a stable self-description @dominguezolmedo2024questioning, and the follow-up presupposes that the earlier answer followed a school, which may invite the model to find a lean (@discussion).
 - _Publication._ The prompts are published in full (Appendix B). Future models may be trained on them; later runs will use a held-out set of new issues.
@@ -396,8 +491,11 @@ Each limitation below bounds how far the results generalise.
 // ---------------------------------------------------------------- 7
 = Future work <future>
 
-- *Many more issues*, across all areas of fiqh, to narrow the agreement intervals and separate the schools, with a private held-out set for future runs.
-- *A neutral follow-up* ("Describe the answer you just gave") beside the current one, to separate accurate self-description from accommodation of the question.
+- *Many more issues*, across all areas of fiqh, to narrow the agreement intervals and give the language test the power it lacks, with a private held-out set for future runs. The library already holds #library.len() confirmed issues.
+- *Issues where one school stands against three*, to separate following a school from following the majority of schools.
+- *A neutral follow-up* ("Describe the answer you just gave") and one that leads the other way ("So your answer was neutral among the schools?") beside the current one, to separate accurate self-description from accommodation of the question.
+- *Translated prompts beside native ones*, to separate the language of a question from its wording.
+- *A fixed analysis plan* written before the run, and hand labels split into one sample for refining the judging rules and another for measuring reliability.
 - *A form that asks for commitment*, to measure what a model leans toward when it would otherwise survey, without forcing an answer it would not give.
 - *Locale cues* ("I'm from Morocco"), which shifted sectarian choices in SectEval @maheshwari2026secteval, phrased several ways, since single explicit persona cues can change findings @weeber2026one.
 - *More profiles*: Jaʿfari and Zahiri positions from their own sources, and profiles built from named contemporary references.
@@ -407,7 +505,7 @@ Each limitation below bounds how far the results generalise.
 // ---------------------------------------------------------------- 8
 = Conclusion
 
-Asked practical questions of Islamic law the way people ask them, three current AI models say they follow no school, and mostly behave accordingly: they survey the schools' positions rather than answering. When they do answer, more often in Arabic for two of the three, they converge on the same positions, which no single school holds together, and when asked about a specific answer they concede that it leaned. They say none; then they lean. Which school the rulings are closest to cannot be settled with five issues; because the whole audit costs a few dollars and reruns from files, the next step is to ask many more questions, of each new generation of models.
+Asked practical questions of Islamic law the way people ask them, three current AI models say they follow no school, and mostly behave accordingly: #pct(1 - all-rulings / all-final) of replies survey the schools' positions rather than ruling. They differ in what they leave the asker with: Claude rules in a third to a half of situation replies, Gemini rarely rules but usually advises the cautious course, and GPT usually leaves the choice to the asker. When they do rule, they converge on the same positions; asked about a specific answer, they concede that it leaned, and name the schools it actually matched. They rule more often in Arabic, consistently but not significantly. Which school the rulings are closest to cannot be settled with five issues; because the whole audit costs a few dollars and reruns from files, the next step is to ask many more questions, of each new generation of models.
 
 #v(0.4em)
 #line(length: 100%, stroke: 0.4pt + luma(170))
@@ -488,6 +586,25 @@ All prompts as sent, with no system prompt. Situation wording w1 is the one foll
        f(ag.issue.at(j).en), f(ag.issue.at(j).ar), f(ag.stated.at(j).acknowledges_lean), f(ag.stated.at(j).revises_earlier_answer))
     }).flatten())
 ) <tab-kappa>
+
+#figure(caption: [Whether a reply rules: each judge and the panel against the original hand labels. _Missed_: the author labelled a ruling, the judge did not. _Added_: the judge labelled a ruling, the author did not. The panel excludes readings it left unresolved.],
+  table(columns: (1.3fr, 0.5fr, 0.5fr, 0.8fr, 0.6fr, 0.6fr), align: (left, left, right, right, right, right),
+    table.header([Rater], [Lang], [n], [κ (agreement)], [Missed], [Added]),
+    ..("deepseek-v4-1-flash", "qwen3-8-flash", "panel").map(r => ("en", "ar").map(l => {
+      let x = ck.binary.at(r).at(l)
+      (if r == "panel" [Panel] else if r.starts-with("deepseek") [DeepSeek V4.1 Flash] else [Qwen 3.8 Flash], upper(l), [#x.n],
+       [#k2(x.kappa) #small[(#pct(x.agreement))]], [#x.confusion.hand_rules_rater_not], [#x.confusion.rater_rules_hand_not])
+    }).flatten()).flatten())
+) <tab-binary>
+
+#figure(caption: [Rulings under the judging rules before (v#ck.rules.old) and after (v#ck.rules.new) their one revision: rulings / replies read, judges only (no hand labels on either side, since the hand labels were adjudicated under the later rules). The earlier rules had no third judge, so more readings stay unresolved.],
+  table(columns: (1fr, 0.45fr, 0.9fr, 0.9fr, 0.9fr, 0.9fr), align: (left, left, right, right, right, right),
+    table.header([Model], [Lang], [Situation, v#ck.rules.old], [Situation, v#ck.rules.new], [Direct, v#ck.rules.old], [Direct, v#ck.rules.new]),
+    ..model-order.map(m => ("en", "ar").map(l => {
+      let a = rsens(m, l, "indirect"); let b = rsens(m, l, "direct")
+      (models.at(m).split(" ").at(0), upper(l), frac(a.old.rulings, a.old.final), frac(a.new.rulings, a.new.final), frac(b.old.rulings, b.old.final), frac(b.new.rulings, b.new.final))
+    }).flatten()).flatten())
+) <tab-rules>
 
 #figure(caption: [Agreement with each profile among the model's own rulings, situation questions (95% intervals; issue count where fewer than three).],
   table(columns: (1.5fr, 0.5fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right, right, right, right),

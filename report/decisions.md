@@ -185,3 +185,23 @@ the draft (Claude, ChatGPT, Gemini), triaged rather than adopted wholesale.
 **Figure 4:** slope lines replaced by paired bars with k/n labels. The cold claim and the follow-up
 concession answer different questions, and a line between them implied a change. With lines, GPT,
 the model that concedes least, had the steepest drop.
+
+## 2026-12-05 · Preprint rewrite after the reviews (Phase B)
+
+**Chosen:**
+- *Research questions trimmed* to the four this run can answer (answers at all, stated vs revealed,
+  language, consistency). Closest school, school vs strategy, and mixing are reported in one section
+  ("Which schools do the rulings match?") as what this run shows, not as answered questions.
+- *Primary outcome declared honestly:* whether a reply rules, a choice made after seeing the data;
+  the paper says so in the introduction and the limitations.
+- *Stated vs revealed kept as the angle,* but grounded in the new checks (concessions against a
+  random-naming baseline, and concessions by earlier answer) instead of the tagline. The tagline
+  appears once, in the abstract. Turned down: demoting stated vs revealed to "preliminary" (it is the
+  paper's distinctive angle, and the chance-baseline check now supports it).
+- *Language difference* described as consistent in direction but not significant, with the
+  per-issue sign-flip table; the claim that judge reliability is "similar in both languages" was
+  removed (binary kappa is 0.59 English, 0.44 Arabic).
+- *Why five issues:* a pilot by design, with 36 confirmed issues already in the library. Turned down:
+  "building the key is the bottleneck" (not true once the library existed).
+- *Counts beside rates:* the ruling table shows share (k/n) and states "no ruling on any issue"
+  instead of a [0–0] interval; the follow-up table shows counts only.
