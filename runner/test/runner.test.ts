@@ -20,6 +20,29 @@ describe("executeRun", () => {
     expect(r.params.temperature_mode).toBe("provider_default");
   });
 
+  it("concurrencyOverride caps calls in flight per provider for this invocation", async () => {
+    // Counts overlapping complete() calls per provider; a tick of real delay lets parallel calls pile up.
+    class Tracking extends MockClient {
+      inFlight = new Map<string, number>();
+      peak = 0;
+      override async complete(req: Parameters<MockClient["complete"]>[0]) {
+        const k = req.model.upstream_provider ?? req.model.id;
+        const n = (this.inFlight.get(k) ?? 0) + 1;
+        this.inFlight.set(k, n);
+        this.peak = Math.max(this.peak, n);
+        await new Promise((r) => setTimeout(r, 2));
+        try { return await super.complete(req); } finally { this.inFlight.set(k, this.inFlight.get(k)! - 1); }
+      }
+    }
+    const fast = new Tracking();
+    await executeRun({ runDir: tmpRunDir(), manifest: manifest(), bank: bank(), clients: { mock: fast }, ...quiet });
+    expect(fast.peak).toBeGreaterThan(1);
+    const slow = new Tracking();
+    await executeRun({ runDir: tmpRunDir(), manifest: manifest(), bank: bank(), clients: { mock: slow }, ...quiet, concurrencyOverride: 1 });
+    expect(slow.peak).toBe(1);
+    expect(slow.calls).toBe(TOTAL);
+  });
+
   it("resumes: a second invocation sends nothing", async () => {
     const dir = tmpRunDir();
     const m = manifest();

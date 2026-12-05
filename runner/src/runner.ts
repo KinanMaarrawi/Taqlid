@@ -25,6 +25,12 @@ export interface RunOptions {
   sleep?: (ms: number) => Promise<void>;
   /** Random source for backoff jitter (tests pass a constant). */
   random?: () => number;
+  /**
+   * Overrides every provider's concurrency for this invocation only (e.g. 1 for a slow retry pass
+   * after rate limits). Operational, not a measurement setting: it changes how fast calls are sent,
+   * never what is sent, so the manifest stays as written.
+   */
+  concurrencyOverride?: number;
 }
 
 export interface RunSummary {
@@ -137,7 +143,7 @@ export async function executeRun(opts: RunOptions): Promise<RunSummary> {
     const limit = Math.min(
       ...manifest.models.filter((x) => providerKey(x) === key).map((x) => x.concurrency ?? manifest.concurrency),
     );
-    if (!semaphores.has(key)) semaphores.set(key, new Semaphore(limit));
+    if (!semaphores.has(key)) semaphores.set(key, new Semaphore(opts.concurrencyOverride ?? limit));
   }
 
   // Set when a bug crashes one call, so the other workers stop sending.

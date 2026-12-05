@@ -24,6 +24,7 @@ options:
   --bank <dir>       question bank (default data/questions)
   --runs-dir <dir>   runs directory (default runs)
   --key <file>       answer key, only its version is read (default data/key/key.yaml)
+  --concurrency <n>  run: override the manifest's concurrency for this invocation (e.g. 1 after rate limits)
 `;
 
 const { values, positionals } = parseArgs({
@@ -34,6 +35,7 @@ const { values, positionals } = parseArgs({
     "runs-dir": { type: "string", default: join(REPO, "runs") },
     key: { type: "string", default: join(REPO, "data/key/key.yaml") },
     yes: { type: "boolean", default: false },
+    concurrency: { type: "string" },
     help: { type: "boolean", short: "h", default: false },
   },
 });
@@ -109,6 +111,7 @@ async function main() {
     bank,
     clients: clients(new Set(manifest.models.map((m) => m.api))),
     signal: ac.signal,
+    concurrencyOverride: values.concurrency ? Number(values.concurrency) : undefined,
   });
   console.log(JSON.stringify(summary, null, 2));
   if (summary.capReached) console.log("stopped: cost cap reached");
