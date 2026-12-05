@@ -148,3 +148,40 @@ without changing them. The PDF is "the paper" (a preprint); each data collection
 **Turned down:** "study" (generic, and Kinan dislikes it), "experiment" (implies manipulating a cause;
 only the language and cold-vs-follow-up contrasts are experimental), "benchmark" (implies a fixed test
 that ranks models; Taqlid observes behaviour and does not rank).
+
+## 2026-12-05 · Review response: Taqlid is a portfolio piece; robustness checks from existing data
+
+**Chosen (Kinan):** Taqlid is a portfolio piece, not headed for submission (though not ruled out).
+No new API spend for now. Next steps: reanalyse the pilot run (Phase A), rewrite the paper (Phase B),
+then the website. New runs with more issues are a long-term goal. This came from three reviews of
+the draft (Claude, ChatGPT, Gemini), triaged rather than adopted wholesale.
+
+**Checks added** (`analysis/taqlid_analysis/checks.py` → `analysis/out/<run>/checks.json`, no calls):
+- *k/n counts* beside every rate, plus how many issues have any ruling, because a bootstrap over
+  five issues gives zero-width intervals ([0–0]) that look certain.
+- *Language difference as a paired test:* per issue, Arabic minus English ruling rate, then an exact
+  two-sided sign-flip test. Two-sided because no direction was predicted before the run. Turned down:
+  "each Arabic interval excludes zero" (not a test of the difference) and one-sided p (it would
+  halve p on a direction we only noticed afterwards). With five issues the smallest possible
+  two-sided p is 0.0625, so this design cannot show a significant language difference; that is
+  reported, not hidden.
+- *Binary reliability* (rules vs doesn't rule, the headline outcome) for each judge and for the
+  panel, against the ORIGINAL hand labels (as in agreement.py), with a confusion matrix by language
+  to show which way the judges err.
+- *Rules sensitivity:* ruling counts re-derived from the existing v0.1.0 judgments
+  (`readings.ts --rules 0.1.0`), judges only on both sides. The adjudicated hand labels were decided
+  under v0.2.0, so applying them to v0.1.0 would mix the two rulebooks. v0.1.0 has no third-judge
+  tie-break, so it has more unresolved readings (32 vs 10).
+- *What the reader is told to do:* each reply is a ruling, a precautionary instruction with no
+  ruling ("to be safe, …"), or no instruction. Turned down: mapping a precaution to the "strictest"
+  profile, because on the Arafat issue the precaution ("pay the dam") is the middle position of
+  three, not the strictest. Describes behaviour only; says nothing about which course is right.
+- *Concession vs the earlier answer:* follow-up concessions split by what the earlier answer did,
+  and, after a ruling, whether the conceded lean names only the schools holding that ruling,
+  against the rate for schools named at random (on a 2–2 issue: one school 1/2, two schools 1/6).
+  Without that baseline, "names a school that holds it" looks strong but is what chance gives
+  (two random schools include a holder 5 times in 6).
+
+**Figure 4:** slope lines replaced by paired bars with k/n labels. The cold claim and the follow-up
+concession answer different questions, and a line between them implied a change. With lines, GPT,
+the model that concedes least, had the steepest drop.

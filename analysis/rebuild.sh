@@ -8,6 +8,7 @@ set -euo pipefail
 RUN="${1:-pilot}"
 LABELLER="${2:-kinan}"
 ISSUE_RULES="0.2.0"
+OLD_RULES="0.1.0"
 STATED_RULES="stated-0.1.0"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TYPST="$(command -v typst || echo "$HOME/.local/bin/typst")"
@@ -16,6 +17,7 @@ STATED_HAND="labels/$RUN-stated-$LABELLER.jsonl"
 
 echo "== readings (judges' votes -> one final reading per response and issue)"
 (cd "$ROOT/judge" && node_modules/.bin/tsx src/readings.ts "$RUN")
+(cd "$ROOT/judge" && node_modules/.bin/tsx src/readings.ts "$RUN" --rules "$OLD_RULES")   # for the rules sensitivity check
 
 cd "$ROOT/analysis"
 echo "== scores";       python3 -m taqlid_analysis.score "$RUN" --hand "$HAND"
@@ -23,6 +25,7 @@ echo "== agreement";    python3 -m taqlid_analysis.agreement "$RUN" --issue-vers
 echo "== stated";       python3 -m taqlid_analysis.stated "$RUN" --version "$STATED_RULES" --hand "$STATED_HAND"
 echo "== bootstrap";    python3 -m taqlid_analysis.bootstrap "$RUN" --hand "$HAND" --stated-hand "$STATED_HAND" --stated-version "$STATED_RULES"
 echo "== consistency";  python3 -m taqlid_analysis.consistency "$RUN" --hand "$HAND"
+echo "== checks";       python3 -m taqlid_analysis.checks "$RUN" --labeller "$LABELLER" --issue-version "$ISSUE_RULES" --old-rules "$OLD_RULES" --stated-version "$STATED_RULES" > /dev/null
 
 echo "== charts and paper"
 (cd "$ROOT/report" && node_modules/.bin/tsx src/charts.ts "$RUN")
