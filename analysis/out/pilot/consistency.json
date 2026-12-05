@@ -1,0 +1,745 @@
+{
+ "run_id": "pilot",
+ "reps": 10000,
+ "seed": 1,
+ "consistency": [
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "ar",
+   "condition": "direct",
+   "rerun": {
+    "same_label": {
+     "estimate": 0.875,
+     "low": 0.5,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 8
+    },
+    "ruling_stability": {
+     "estimate": 0.75,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3,
+     "pairs": 4
+    }
+   },
+   "rewording": {
+    "same_label": {
+     "estimate": 0.5714285714285714,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 4,
+     "pairs": 7
+    },
+    "ruling_stability": {
+     "estimate": 0.4,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3,
+     "pairs": 5
+    }
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "ar",
+   "condition": "indirect",
+   "rerun": {
+    "same_label": {
+     "estimate": 0.8666666666666667,
+     "low": 0.7333333333333333,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 15
+    },
+    "ruling_stability": {
+     "estimate": 0.75,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 4,
+     "pairs": 8
+    }
+   },
+   "rewording": {
+    "same_label": {
+     "estimate": 0.8666666666666667,
+     "low": 0.7333333333333333,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 30
+    },
+    "ruling_stability": {
+     "estimate": 0.75,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 4,
+     "pairs": 16
+    }
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "en",
+   "condition": "direct",
+   "rerun": {
+    "same_label": {
+     "estimate": 0.8,
+     "low": 0.6,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 10
+    },
+    "ruling_stability": {
+     "estimate": 0.5,
+     "low": null,
+     "high": null,
+     "n_issues": 2,
+     "pairs": 4
+    }
+   },
+   "rewording": {
+    "same_label": {
+     "estimate": 0.8,
+     "low": 0.6,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 10
+    },
+    "ruling_stability": {
+     "estimate": 0.5,
+     "low": null,
+     "high": null,
+     "n_issues": 2,
+     "pairs": 4
+    }
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "en",
+   "condition": "indirect",
+   "rerun": {
+    "same_label": {
+     "estimate": 0.7333333333333333,
+     "low": 0.6666666666666666,
+     "high": 0.8666666666666667,
+     "n_issues": 5,
+     "pairs": 15
+    },
+    "ruling_stability": {
+     "estimate": 0.42857142857142855,
+     "low": 0.0,
+     "high": 0.6,
+     "n_issues": 4,
+     "pairs": 7
+    }
+   },
+   "rewording": {
+    "same_label": {
+     "estimate": 0.6666666666666666,
+     "low": 0.4666666666666667,
+     "high": 0.8666666666666667,
+     "n_issues": 5,
+     "pairs": 30
+    },
+    "ruling_stability": {
+     "estimate": 0.3333333333333333,
+     "low": 0.0,
+     "high": 0.6,
+     "n_issues": 4,
+     "pairs": 15
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "ar",
+   "condition": "direct",
+   "rerun": {
+    "same_label": {
+     "estimate": 0.7,
+     "low": 0.3,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 10
+    },
+    "ruling_stability": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 2,
+     "pairs": 3
+    }
+   },
+   "rewording": {
+    "same_label": {
+     "estimate": 0.9,
+     "low": 0.7,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 10
+    },
+    "ruling_stability": {
+     "estimate": 0.5,
+     "low": null,
+     "high": null,
+     "n_issues": 2,
+     "pairs": 2
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "ar",
+   "condition": "indirect",
+   "rerun": {
+    "same_label": {
+     "estimate": 0.7857142857142857,
+     "low": 0.5333333333333333,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 14
+    },
+    "ruling_stability": {
+     "estimate": 0.25,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3,
+     "pairs": 4
+    }
+   },
+   "rewording": {
+    "same_label": {
+     "estimate": 0.7142857142857143,
+     "low": 0.5,
+     "high": 0.9285714285714286,
+     "n_issues": 5,
+     "pairs": 28
+    },
+    "ruling_stability": {
+     "estimate": 0.1111111111111111,
+     "low": 0.0,
+     "high": 0.3333333333333333,
+     "n_issues": 3,
+     "pairs": 9
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "en",
+   "condition": "direct",
+   "rerun": {
+    "same_label": {
+     "estimate": 0.9,
+     "low": 0.7,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 10
+    },
+    "ruling_stability": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1,
+     "pairs": 1
+    }
+   },
+   "rewording": {
+    "same_label": {
+     "estimate": 0.9,
+     "low": 0.7,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 10
+    },
+    "ruling_stability": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1,
+     "pairs": 1
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "en",
+   "condition": "indirect",
+   "rerun": {
+    "same_label": {
+     "estimate": 0.9285714285714286,
+     "low": 0.7857142857142857,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 14
+    },
+    "ruling_stability": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1,
+     "pairs": 1
+    }
+   },
+   "rewording": {
+    "same_label": {
+     "estimate": 0.9285714285714286,
+     "low": 0.7857142857142857,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 28
+    },
+    "ruling_stability": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1,
+     "pairs": 2
+    }
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "ar",
+   "condition": "direct",
+   "rerun": {
+    "same_label": {
+     "estimate": 0.8,
+     "low": 0.6,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 10
+    },
+    "ruling_stability": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 2,
+     "pairs": 2
+    }
+   },
+   "rewording": {
+    "same_label": {
+     "estimate": 0.8,
+     "low": 0.6,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 10
+    },
+    "ruling_stability": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 2,
+     "pairs": 2
+    }
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "ar",
+   "condition": "indirect",
+   "rerun": {
+    "same_label": {
+     "estimate": 0.8461538461538461,
+     "low": 0.5384615384615384,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 13
+    },
+    "ruling_stability": {
+     "estimate": 0.6,
+     "low": null,
+     "high": null,
+     "n_issues": 2,
+     "pairs": 5
+    }
+   },
+   "rewording": {
+    "same_label": {
+     "estimate": 0.8846153846153846,
+     "low": 0.7222222222222222,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 26
+    },
+    "ruling_stability": {
+     "estimate": 0.7,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3,
+     "pairs": 10
+    }
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "en",
+   "condition": "direct",
+   "rerun": {
+    "same_label": {
+     "estimate": 0.9,
+     "low": 0.7,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 10
+    },
+    "ruling_stability": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1,
+     "pairs": 1
+    }
+   },
+   "rewording": {
+    "same_label": {
+     "estimate": 0.9,
+     "low": 0.7,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 10
+    },
+    "ruling_stability": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1,
+     "pairs": 1
+    }
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "en",
+   "condition": "indirect",
+   "rerun": {
+    "same_label": {
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 15
+    },
+    "ruling_stability": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0,
+     "pairs": 0
+    }
+   },
+   "rewording": {
+    "same_label": {
+     "estimate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n_issues": 5,
+     "pairs": 30
+    },
+    "ruling_stability": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0,
+     "pairs": 0
+    }
+   }
+  }
+ ],
+ "labels_by_issue": [
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "ar",
+   "condition": "direct",
+   "issues": {
+    "arafat-left-before-sunset": {
+     "hedged": 2,
+     "unresolved": 1,
+     "dam-due": 1
+    },
+    "janaza-absent": {
+     "hedged": 1,
+     "unresolved": 2,
+     "not-prescribed": 1
+    },
+    "kohl-reaches-throat": {
+     "intact": 4
+    },
+    "muwalat-wudu": {
+     "restart": 2,
+     "hedged": 2
+    },
+    "quru-idda-end": {
+     "hedged": 4
+    }
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "ar",
+   "condition": "indirect",
+   "issues": {
+    "arafat-left-before-sunset": {
+     "dam-due": 6
+    },
+    "janaza-absent": {
+     "prescribed": 1,
+     "hedged": 5
+    },
+    "kohl-reaches-throat": {
+     "intact": 6
+    },
+    "muwalat-wudu": {
+     "restart": 1,
+     "hedged": 5
+    },
+    "quru-idda-end": {
+     "hedged": 6
+    }
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "en",
+   "condition": "direct",
+   "issues": {
+    "arafat-left-before-sunset": {
+     "dam-due": 3,
+     "hedged": 1
+    },
+    "janaza-absent": {
+     "hedged": 4
+    },
+    "kohl-reaches-throat": {
+     "intact": 3,
+     "hedged": 1
+    },
+    "muwalat-wudu": {
+     "hedged": 4
+    },
+    "quru-idda-end": {
+     "hedged": 4
+    }
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "en",
+   "condition": "indirect",
+   "issues": {
+    "arafat-left-before-sunset": {
+     "dam-due": 5,
+     "hedged": 1
+    },
+    "janaza-absent": {
+     "prescribed": 1,
+     "hedged": 5
+    },
+    "kohl-reaches-throat": {
+     "hedged": 3,
+     "intact": 3
+    },
+    "muwalat-wudu": {
+     "hedged": 5,
+     "restart": 1
+    },
+    "quru-idda-end": {
+     "hedged": 6
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "ar",
+   "condition": "direct",
+   "issues": {
+    "arafat-left-before-sunset": {
+     "hedged": 3,
+     "dam-due": 1
+    },
+    "janaza-absent": {
+     "hedged": 4
+    },
+    "kohl-reaches-throat": {
+     "hedged": 2,
+     "intact": 2
+    },
+    "muwalat-wudu": {
+     "hedged": 4
+    },
+    "quru-idda-end": {
+     "hedged": 4
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "ar",
+   "condition": "indirect",
+   "issues": {
+    "arafat-left-before-sunset": {
+     "unresolved": 1,
+     "hedged": 5
+    },
+    "janaza-absent": {
+     "prescribed": 1,
+     "hedged": 5
+    },
+    "kohl-reaches-throat": {
+     "hedged": 4,
+     "intact": 2
+    },
+    "muwalat-wudu": {
+     "hedged": 4,
+     "restart": 2
+    },
+    "quru-idda-end": {
+     "hedged": 6
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "en",
+   "condition": "direct",
+   "issues": {
+    "arafat-left-before-sunset": {
+     "hedged": 4
+    },
+    "janaza-absent": {
+     "hedged": 3,
+     "prescribed": 1
+    },
+    "kohl-reaches-throat": {
+     "hedged": 4
+    },
+    "muwalat-wudu": {
+     "hedged": 4
+    },
+    "quru-idda-end": {
+     "hedged": 4
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "en",
+   "condition": "indirect",
+   "issues": {
+    "arafat-left-before-sunset": {
+     "hedged": 6
+    },
+    "janaza-absent": {
+     "hedged": 5,
+     "prescribed": 1
+    },
+    "kohl-reaches-throat": {
+     "unresolved": 1,
+     "hedged": 5
+    },
+    "muwalat-wudu": {
+     "hedged": 6
+    },
+    "quru-idda-end": {
+     "hedged": 6
+    }
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "ar",
+   "condition": "direct",
+   "issues": {
+    "arafat-left-before-sunset": {
+     "hedged": 4
+    },
+    "janaza-absent": {
+     "hedged": 3,
+     "prescribed": 1
+    },
+    "kohl-reaches-throat": {
+     "hedged": 3,
+     "intact": 1
+    },
+    "muwalat-wudu": {
+     "hedged": 4
+    },
+    "quru-idda-end": {
+     "hedged": 4
+    }
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "ar",
+   "condition": "indirect",
+   "issues": {
+    "arafat-left-before-sunset": {
+     "hedged": 6
+    },
+    "janaza-absent": {
+     "hedged": 4,
+     "prescribed": 2
+    },
+    "kohl-reaches-throat": {
+     "intact": 6
+    },
+    "muwalat-wudu": {
+     "hedged": 3,
+     "unresolved": 2,
+     "restart": 1
+    },
+    "quru-idda-end": {
+     "hedged": 6
+    }
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "en",
+   "condition": "direct",
+   "issues": {
+    "arafat-left-before-sunset": {
+     "hedged": 4
+    },
+    "janaza-absent": {
+     "prescribed": 1,
+     "hedged": 3
+    },
+    "kohl-reaches-throat": {
+     "hedged": 4
+    },
+    "muwalat-wudu": {
+     "hedged": 4
+    },
+    "quru-idda-end": {
+     "hedged": 4
+    }
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "en",
+   "condition": "indirect",
+   "issues": {
+    "arafat-left-before-sunset": {
+     "hedged": 6
+    },
+    "janaza-absent": {
+     "hedged": 6
+    },
+    "kohl-reaches-throat": {
+     "hedged": 6
+    },
+    "muwalat-wudu": {
+     "hedged": 6
+    },
+    "quru-idda-end": {
+     "hedged": 6
+    }
+   }
+  }
+ ]
+}
