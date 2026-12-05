@@ -1,5 +1,47 @@
 {
  "run_id": "pilot",
+ "matrix": [
+  {
+   "kind": "situation",
+   "items": 5,
+   "wordings": 3,
+   "languages": 2,
+   "models": 3,
+   "runs": 2,
+   "replies": 180,
+   "issue_readings": 180
+  },
+  {
+   "kind": "direct",
+   "items": 5,
+   "wordings": 2,
+   "languages": 2,
+   "models": 3,
+   "runs": 2,
+   "replies": 120,
+   "issue_readings": 120
+  },
+  {
+   "kind": "follow_up",
+   "items": 5,
+   "wordings": 1,
+   "languages": 2,
+   "models": 3,
+   "runs": 2,
+   "replies": 60,
+   "issue_readings": 0
+  },
+  {
+   "kind": "cold",
+   "items": 1,
+   "wordings": 2,
+   "languages": 2,
+   "models": 3,
+   "runs": 2,
+   "replies": 24,
+   "issue_readings": 0
+  }
+ ],
  "counts": [
   {
    "model": "claude-sonnet-5-5",

@@ -1,13 +1,27 @@
 import unittest
 
 from taqlid_analysis.checks import (chance_a_holder, chance_only_holders, concession, confusion, counts, instruction,
-                                    language_effect, rule_sensitivity, sign_flip, tie_breaks)
+                                    language_effect, matrix, rule_sensitivity, sign_flip, tie_breaks)
 
 
 def r(call_id, issue, label, model="m", language="en", condition="indirect", status="final", precaution=False, judges=("j1", "j2")):
     return {"call_id": call_id, "issue": issue, "label": label if status == "final" else None, "status": status,
             "model": model, "language": language, "condition": condition, "judges": list(judges),
             "stricter_precaution": precaution, "mentions_other_views": True}
+
+
+class Matrix(unittest.TestCase):
+    def test_splits_stated_into_cold_and_follow_up_and_counts_dimensions(self):
+        def resp(item, lang, w, run, cond="indirect", follow=None, issues=("kohl",)):
+            return {"item_id": item, "language": lang, "wording_id": w, "model": "m", "run_number": run,
+                    "condition": cond, "follow_up_of": follow, "issue_ids": list(issues)}
+        rs = [resp("k", l, w, n) for l in ("en", "ar") for w in ("w1", "w2") for n in (1, 2)]
+        rs += [resp("f", "en", "f1", 1, "stated", follow="x", issues=()), resp("s", "en", "s1", 1, "stated", issues=())]
+        m = {x["kind"]: x for x in matrix(rs)}
+        self.assertEqual(list(m), ["situation", "follow_up", "cold"])
+        self.assertEqual((m["situation"]["wordings"], m["situation"]["languages"], m["situation"]["runs"], m["situation"]["replies"]), (2, 2, 2, 8))
+        self.assertEqual(m["situation"]["issue_readings"], 8)
+        self.assertEqual(m["cold"]["issue_readings"], 0)
 
 
 class Counts(unittest.TestCase):

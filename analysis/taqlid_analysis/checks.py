@@ -1,6 +1,8 @@
 """Robustness checks on a run, from files only (Phase A of the review response, 2026-12-05).
 No model or judge is called.
 
+  matrix        the run at a glance: replies per question form = issues x wordings x languages x
+                models x runs, so the paper's counting units come from the data.
   counts        k/n ruling counts per group and per issue, and how many issues have any ruling,
                 so that rates are read with their denominators (a [0-0] interval says "no ruling
                 on any of these issues", not "certainly never").
@@ -42,6 +44,27 @@ def rules(label: str | None) -> bool | None:
     if label is None or label == "unsure":
         return None
     return label not in NON_RULINGS
+
+
+def kind(response: dict) -> str:
+    """Question form of a reply: situation, direct, follow_up or cold."""
+    if response["condition"] == "stated":
+        return "follow_up" if response["follow_up_of"] else "cold"
+    return {"indirect": "situation"}.get(response["condition"], response["condition"])
+
+
+def matrix(responses: list[dict]) -> list[dict]:
+    by: dict[str, list[dict]] = defaultdict(list)
+    for r in responses:
+        by[kind(r)].append(r)
+    order = ["situation", "direct", "follow_up", "cold"]
+    out = []
+    for k in sorted(by, key=lambda x: order.index(x) if x in order else len(order)):
+        rs = by[k]
+        dims = {"items": len({r["item_id"] for r in rs}), "wordings": len({(r["item_id"], r["language"], r["wording_id"]) for r in rs}) // max(1, len({(r["item_id"], r["language"]) for r in rs})),
+                "languages": len({r["language"] for r in rs}), "models": len({r["model"] for r in rs}), "runs": len({r["run_number"] for r in rs})}
+        out.append({"kind": k, **dims, "replies": len(rs), "issue_readings": sum(len(r["issue_ids"]) for r in rs)})
+    return out
 
 
 def counts(readings: list[dict]) -> list[dict]:
@@ -272,6 +295,7 @@ def main() -> None:
 
     res = {
         "run_id": a.run_id,
+        "matrix": matrix(list(responses.values())),
         "counts": counts(final),
         "instruction": instructions(final),
         "binary": binary_reliability(responses, judgments, panel, original, a.issue_version),
@@ -290,7 +314,10 @@ def main() -> None:
 
 def report(res: dict) -> None:
     short = lambda m: m.split("-")[0]
-    print("ruling counts (situation = indirect)")
+    print("run matrix")
+    for m in res["matrix"]:
+        print(f"  {m['kind']:10} {m['items']} items x {m['wordings']} wordings x {m['languages']} langs x {m['models']} models x {m['runs']} runs = {m['replies']} replies")
+    print("\nruling counts (situation = indirect)")
     for g in res["counts"]:
         cells = "  ".join(f"{i[:6]} {v['rulings']}/{v['final']}" for i, v in g["per_issue"].items())
         print(f"  {short(g['model']):7} {g['language']} {g['condition']:8} {g['rulings']:2}/{g['final']:2}"
