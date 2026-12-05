@@ -23,6 +23,10 @@ describe("finalReadings", () => {
     const out = finalReadings(rs.slice(0, 1), [j("a", "j1", "hedged", "0.1.0+old"), j("a", "j2", "hedged", "0.1.0+old"), j("a", "j1", "intact"), j("a", "j2", "intact")], inst);
     expect(out[0]).toMatchObject({ status: "final", label: "intact", judge_prompt_version: V });
   });
+  it("with `rules`, uses only judgments under that declared version and records their actual hash", () => {
+    const out = finalReadings(rs.slice(0, 1), [j("a", "j1", "hedged", "0.0.1+old"), j("a", "j2", "hedged", "0.0.1+old"), j("a", "j1", "intact"), j("a", "j2", "intact")], inst, "0.0.1");
+    expect(out[0]).toMatchObject({ status: "final", label: "hedged", judge_prompt_version: "0.0.1+old" });
+  });
   it("carries the response's model, language and condition for the analysis", () => {
     const out = finalReadings(rs.slice(0, 1), [j("a", "j1", "intact", V, { sp: true }), j("a", "j2", "intact", V, { sp: true })], inst);
     expect(out[0]).toMatchObject({ model: "model-a", language: "ar", condition: "indirect", stricter_precaution: true });
