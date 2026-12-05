@@ -122,3 +122,20 @@ Issue-judge kappa against the ORIGINAL hand labels under rules v0.2.0, all label
 (not collapsed to ruling/hedged): DeepSeek 0.56 (Arabic 0.50, English 0.62), Qwen 0.59
 (Arabic 0.56, English 0.62). The 0.53 quoted in the kappa walkthrough was Qwen on the collapsed
 two-way split; the full-label figure is the one to report.
+
+## 2026-12-05 · Preprint: title, locale cues, prompts
+
+**Chosen (Kinan):**
+- Title: "Taqlid: Do Large Language Models Follow a Madhab? Stated and Revealed Behaviour on
+  Practical Fiqh Questions". Turned down: "Measuring the Default Madhab of LLMs" (assumes a default
+  the pilot mostly did not find).
+- Locale cues (RQ5): future work. The bank has no locale-cued items; writing native Arabic locale
+  variants is not to be rushed.
+- Prompts: the pilot's five issues are published in full (reproducibility). Future runs keep a
+  private held-out set of new issues, so later results cannot be explained by models trained on
+  published prompts.
+
+**Structure:** arXiv-style preprint following Kinan's earlier outline, adapted to the findings:
+"does the model answer at all?" added as a research question (the main finding); closest school
+shown with intervals, not a heatmap (a heatmap shows point estimates as confident colours); mixing
+across topics shown per issue; consistency across reruns and rewordings computed from existing data.
