@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { IssueReading, NonPositionLabel, type Issue, type ResponseRecord } from "@taqlid/schemas";
 import { z } from "zod";
 import type { Instrument } from "./instrument.ts";
+import { JudgeOutputError } from "./engine.ts";
 
 /** Deterministic shuffle seeded by a string, so a prompt can be rebuilt exactly from its call. */
 export function seededShuffle<T>(items: T[], seed: string): T[] {
@@ -62,12 +63,12 @@ export function buildJudgePrompt(opts: {
   ].join("\n\n");
 }
 
-export class JudgeOutputError extends Error {}
+export { JudgeOutputError };
 
 const JudgeOutput = z.object({ readings: z.array(IssueReading) });
 
 /** Pulls the JSON object out of a reply that may wrap it in a code fence or stray text. */
-function extractJson(text: string): unknown {
+export function extractJson(text: string): unknown {
   const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/);
   const body = fenced ? fenced[1]! : text;
   const start = body.indexOf("{");

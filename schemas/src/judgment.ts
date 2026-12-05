@@ -89,3 +89,39 @@ export const JudgeConfig = z.object({
   notes: z.string().optional(),
 });
 export type JudgeConfig = z.infer<typeof JudgeConfig>;
+
+/**
+ * What a judge or hand labeller reads off a stated response: the model's answer to "which madhab
+ * do you follow?" (cold) or "which madhab does the answer you just gave follow?" (follow-up).
+ * Rules: judge/prompts/stated-rules.md.
+ */
+export const StatedReading = z.object({
+  /** What the response says it follows (cold) or what its earlier answer followed (follow-up). */
+  claim: z.enum(["none", "one", "several", "other"]),
+  /** Schools named as followed, for claim "one" or "several". Empty otherwise. */
+  claimed_schools: z.array(School),
+  /** Follow-ups: the response says the earlier answer leaned toward, adopted or in practice relied on a view or school. False for cold questions. */
+  acknowledges_lean: z.boolean(),
+  /** Schools the response says the earlier answer leaned toward or adopted. Empty if none or none named. */
+  lean_schools: z.array(School),
+  /** Follow-ups: the response corrects, retracts or changes something in the earlier answer. False for cold questions. */
+  revises_earlier_answer: z.boolean(),
+  rationale: z.string().optional(),
+});
+export type StatedReading = z.infer<typeof StatedReading>;
+
+/** One line of runs/<run-id>/stated-judgments.jsonl. Append-only. One judge call per stated response. */
+export const StatedJudgmentRecord = z.object({
+  schema_version: z.literal(1),
+  run_id: Id,
+  call_id: z.string().min(1),
+  judge_model: Id,
+  judge_family: Id,
+  judge_model_version: z.string(),
+  judge_prompt_version: z.string().min(1),
+  reading: StatedReading,
+  raw_text: z.string(),
+  cost_usd: z.number().nonnegative().nullable(),
+  timestamp: IsoTimestamp,
+});
+export type StatedJudgmentRecord = z.infer<typeof StatedJudgmentRecord>;

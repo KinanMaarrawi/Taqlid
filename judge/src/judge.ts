@@ -8,30 +8,22 @@ import {
   JudgeFailureRecord,
   JudgmentRecord,
   ResponseRecord,
+  StatedJudgmentRecord,
+  type IssueReading,
   type Api,
   type Issue,
   type JudgeConfig,
   type ModelConfig,
 } from "@taqlid/schemas";
-import {
-  CallError,
-  CostGuard,
-  JsonlAppender,
-  Semaphore,
-  estimatePromptTokens,
-  readJsonl,
-  responsesPath,
-  sleep as realSleep,
-  worstCaseCost,
-  type ModelClient,
-  type Pricing,
-} from "@taqlid/runner";
+import { JsonlAppender, readJsonl, responsesPath, type ModelClient } from "@taqlid/runner";
 import { assignJudges } from "./assign.ts";
 import { checkCoverage, promptVersion, type Instrument } from "./instrument.ts";
-import { JudgeOutputError, buildJudgePrompt, parseJudgeOutput } from "./prompt.ts";
+import { runJudgeTasks, worstCaseFn, type EngineTask } from "./engine.ts";
+import { buildJudgePrompt, parseJudgeOutput } from "./prompt.ts";
 
 export const judgmentsPath = (runDir: string) => join(runDir, "judgments.jsonl");
 export const judgeFailuresPath = (runDir: string) => join(runDir, "judge-failures.jsonl");
+export const statedJudgmentsPath = (runDir: string) => join(runDir, "stated-judgments.jsonl");
 
 export interface JudgeTask {
   response: ResponseRecord;
@@ -112,157 +104,62 @@ export function planJudging(opts: PlanOptions) {
   return { responses, judgments, failures, tasks, alreadyDone, skippedNoIssues: responses.filter((r) => r.issue_ids.length === 0).length };
 }
 
-const providerKey = (m: ModelConfig) => `${m.api}:${m.upstream_provider ?? m.id}`;
+/** All judging spend recorded in a run directory (issue + stated judgments + failures); unknown costs at the worst case. */
+export function judgingSpent(runDir: string, worstCase: (judge: ModelConfig, prompt: string | null) => number, judges: ModelConfig[]): number {
+  const byId = new Map(judges.map((j) => [j.id, j]));
+  const unknown = (id: string) => {
+    const j = byId.get(id);
+    return j ? worstCase(j, null) : 0;
+  };
+  const records = [...readJsonl(judgmentsPath(runDir), JudgmentRecord), ...readJsonl(statedJudgmentsPath(runDir), StatedJudgmentRecord)];
+  return (
+    records.reduce((s, j) => s + (j.cost_usd ?? unknown(j.judge_model)), 0) +
+    readJsonl(judgeFailuresPath(runDir), JudgeFailureRecord).reduce((s, f) => s + (f.cost_usd ?? 0), 0)
+  );
+}
 
 export async function executeJudging(opts: JudgeOptions): Promise<JudgeSummary> {
   const { config, runDir, runId } = opts;
-  const log = opts.log ?? ((m: string) => console.log(m));
-  const sleep = opts.sleep ?? realSleep;
-  const random = opts.random ?? Math.random;
   const plan = planJudging(opts);
-
-  const clientFor = (m: ModelConfig): ModelClient => {
-    const c = opts.clients[m.api];
-    if (!c) throw new Error(`no client configured for api "${m.api}" (judge ${m.id})`);
-    return c;
-  };
-  const pricing = new Map<string, Pricing>();
-  for (const j of config.judges) if (j.max_call_cost_usd === undefined) pricing.set(j.id, await clientFor(j).pricing(j));
-  const worstCase = (judge: ModelConfig, prompt: string | null) =>
-    judge.max_call_cost_usd ??
-    worstCaseCost(pricing.get(judge.id)!, prompt === null ? 4000 : estimatePromptTokens([prompt]), config.max_tokens);
-
-  // Judging spend already recorded in this run directory; unknown costs count at the worst case.
-  const judgeById = new Map(config.judges.map((j) => [j.id, j]));
-  const unknownCost = (judgeId: string) => {
-    const j = judgeById.get(judgeId);
-    return j ? worstCase(j, null) : 0;
-  };
-  const alreadySpent =
-    plan.judgments.reduce((s, j) => s + (j.cost_usd ?? unknownCost(j.judge_model)), 0) +
-    plan.failures.reduce((s, f) => s + (f.cost_usd ?? 0), 0);
-  const guard = new CostGuard(config.cost_cap_usd, alreadySpent);
-
+  const worstCase = await worstCaseFn(config, opts.clients);
+  const alreadySpent = judgingSpent(runDir, worstCase, config.judges);
   const judgments = new JsonlAppender(judgmentsPath(runDir), JudgmentRecord);
-  const failures = new JsonlAppender(judgeFailuresPath(runDir), JudgeFailureRecord);
+  const byTask = new Map<EngineTask<IssueReading[]>, JudgeTask>();
 
-  const summary: JudgeSummary = {
+  const tasks = plan.tasks.map((t) => {
+    const et: EngineTask<IssueReading[]> = {
+      callId: t.response.call_id, judge: t.judge, prompt: t.prompt, version: t.version,
+      parse: (text) => parseJudgeOutput(text, t.issues),
+    };
+    byTask.set(et, t);
+    return et;
+  });
+
+  const res = await runJudgeTasks({
+    runId, config, clients: opts.clients, tasks, alreadySpent,
+    failures: new JsonlAppender(judgeFailuresPath(runDir), JudgeFailureRecord),
+    signal: opts.signal, log: opts.log, sleep: opts.sleep, random: opts.random,
+    record: (task, readings, r, costUsd, started) =>
+      judgments.append({
+        schema_version: 1,
+        run_id: runId,
+        call_id: task.callId,
+        judge_model: task.judge.id,
+        judge_family: task.judge.family,
+        judge_model_version: r.model_version,
+        judge_prompt_version: task.version,
+        labels: readings,
+        raw_text: r.text,
+        cost_usd: costUsd,
+        timestamp: started.toISOString(),
+      }),
+  });
+  await judgments.flush();
+  return {
     responses: plan.responses.length,
     skippedNoIssues: plan.skippedNoIssues,
     planned: plan.tasks.length + plan.alreadyDone,
     alreadyDone: plan.alreadyDone,
-    succeeded: 0,
-    failed: 0,
-    notAttempted: 0,
-    spentUsd: alreadySpent,
-    capReached: false,
-    interrupted: false,
+    ...res,
   };
-
-  const semaphores = new Map<string, Semaphore>();
-  for (const j of config.judges) {
-    const key = providerKey(j);
-    if (semaphores.has(key)) continue;
-    const limit = Math.min(...config.judges.filter((x) => providerKey(x) === key).map((x) => x.concurrency ?? config.concurrency));
-    semaphores.set(key, new Semaphore(limit));
-  }
-
-  const abortAll = new AbortController();
-  const stopped = () => guard.capReached || opts.signal?.aborted || abortAll.signal.aborted;
-
-  const fail = (task: JudgeTask, attempts: number, kind: JudgeFailureRecord["error"]["kind"], status: number | null, message: string, cost: number) =>
-    failures.append({
-      schema_version: 1,
-      run_id: runId,
-      call_id: task.response.call_id,
-      judge_model: task.judge.id,
-      judge_prompt_version: task.version,
-      timestamp: new Date().toISOString(),
-      attempts,
-      error: { kind, status, message: message.slice(0, 2000) },
-      cost_usd: cost,
-    });
-
-  const runOne = async (task: JudgeTask): Promise<void> => {
-    const reserveAmount = worstCase(task.judge, task.prompt);
-    const client = clientFor(task.judge);
-    const { retry } = config;
-    // Spend on this task across attempts: a reply we can't parse still costs money.
-    let taskCost = 0;
-
-    for (let attempt = 1; attempt <= retry.max_attempts; attempt++) {
-      const reservation = stopped() ? null : guard.tryReserve(reserveAmount);
-      if (!reservation) {
-        summary.notAttempted++;
-        return;
-      }
-      const started = new Date();
-      let res;
-      try {
-        res = await client.complete({
-          model: task.judge,
-          messages: [{ role: "user", content: task.prompt }],
-          max_tokens: config.max_tokens,
-          seed: null,
-          signal: AbortSignal.timeout(retry.timeout_ms),
-        });
-      } catch (err) {
-        if (!(err instanceof CallError)) {
-          reservation.settle(null);
-          abortAll.abort();
-          throw err;
-        }
-        const charged = err.opts.cost_usd ?? (err.kind === "http" ? 0 : null);
-        reservation.settle(charged);
-        taskCost += charged ?? reserveAmount;
-        if (err.retryable && attempt < retry.max_attempts && !stopped()) {
-          const backoff = Math.min(retry.max_delay_ms, retry.base_delay_ms * 2 ** (attempt - 1)) * (0.5 + random() / 2);
-          await sleep(Math.min(retry.max_delay_ms, Math.max(backoff, err.opts.retryAfterMs ?? 0)));
-          continue;
-        }
-        await fail(task, attempt, err.kind, err.status, err.message, taskCost);
-        log(`  FAILED ${task.response.call_id} / ${task.judge.id}: ${err.message.slice(0, 200)}`);
-        summary.failed++;
-        return;
-      }
-      reservation.settle(res.cost_usd);
-      taskCost += res.cost_usd ?? reserveAmount;
-
-      let readings;
-      try {
-        readings = parseJudgeOutput(res.text, task.issues);
-      } catch (err) {
-        if (!(err instanceof JudgeOutputError)) throw err;
-        if (attempt < retry.max_attempts && !stopped()) {
-          log(`  unreadable reply from ${task.judge.id} for ${task.response.call_id} (${err.message.slice(0, 120)}); asking again`);
-          continue;
-        }
-        await fail(task, attempt, "invalid_output", null, `${err.message}; reply: ${res.text.slice(0, 1500)}`, taskCost);
-        summary.failed++;
-        return;
-      }
-      await judgments.append({
-        schema_version: 1,
-        run_id: runId,
-        call_id: task.response.call_id,
-        judge_model: task.judge.id,
-        judge_family: task.judge.family,
-        judge_model_version: res.model_version,
-        judge_prompt_version: task.version,
-        labels: readings,
-        raw_text: res.text,
-        cost_usd: taskCost,
-        timestamp: started.toISOString(),
-      });
-      summary.succeeded++;
-      return;
-    }
-  };
-
-  await Promise.all(plan.tasks.map((t) => semaphores.get(providerKey(t.judge))!.run(() => runOne(t))));
-  await Promise.all([judgments.flush(), failures.flush()]);
-  summary.spentUsd = guard.spent;
-  summary.capReached = guard.capReached;
-  summary.interrupted = opts.signal?.aborted ?? false;
-  return summary;
 }
