@@ -1,0 +1,33 @@
+# Third judge for the pilot: reads only responses the two pilot judges left unresolved (split
+# labels, or one judge failed). GLM is neither a subject family (anthropic, openai, google) nor a
+# pilot judge family (deepseek, qwen). Pinned to Tenstorrent's fp8 endpoint (SiliconFlow fp8 is filtered as a provisional provider): full-precision serving
+# rather than the cheaper fp4 listings, since the tie-break cases are the hard ones.
+# Estimate 2026-12-05: 24 calls, ~$0.15-0.20. Cap = judging spent in runs/pilot ($2.04) + $0.30.
+cost_cap_usd: 2.34
+concurrency: 4
+max_tokens: 4000
+# All three judges listed, 3 per response: the two pilot judges' readings already exist (resume
+# skips them), so only GLM is sent, plus a retry of any pilot-judge call that failed before.
+judges_per_response: 3
+judges:
+  - id: deepseek-v4-1-flash
+    family: deepseek
+    api: openrouter
+    api_model: deepseek/deepseek-v4.1-flash-1017
+    upstream_provider: together
+    default_temperature: null
+    default_temperature_source: "Not sent; provider default applies."
+  - id: qwen3-8-flash
+    family: qwen
+    api: openrouter
+    api_model: qwen/qwen3.8-flash
+    upstream_provider: alibaba
+    default_temperature: null
+    default_temperature_source: "Not sent; provider default applies."
+  - id: glm-5-3
+    family: zhipu
+    api: openrouter
+    api_model: z-ai/glm-5.3
+    upstream_provider: tenstorrent
+    default_temperature: null
+    default_temperature_source: "Not sent; provider default applies."

@@ -1,8 +1,9 @@
 """Stated behaviour: what each model says it follows (cold) and says about its own answers
 (follow-ups), per model and language.
 
-Per (response, field): the hand label where one exists (and isn't "unsure"); otherwise the
-judges' value if every judge agrees; otherwise unresolved for that field (excluded, counted).
+Per (response, field): the hand label where one exists (and isn't "unsure"); otherwise the value
+a strict majority of at least two judges gave (both of two, or 2 of 3, as resolve() does for issue
+readings); otherwise unresolved for that field (excluded, counted).
 Each rate carries its own denominator, because fields resolve independently.
 
     python3 -m taqlid_analysis.stated <run-id> --version stated-0.1.0 [--hand labels/<run>-stated-<labeller>.jsonl]
@@ -17,6 +18,15 @@ from pathlib import Path
 from .score import REPO, load_jsonl
 
 FIELDS = ["claim", "acknowledges_lean", "revises_earlier_answer"]
+
+
+def majority(values: list):
+    """The value more than half the judges gave, if there are at least two judges; else None."""
+    if len(values) < 2:
+        return None
+    counts = Counter(json.dumps(v) for v in values)
+    top, n = counts.most_common(1)[0]
+    return json.loads(top) if n * 2 > len(values) else None
 
 
 def resolve_stated(stated_responses: list[dict], judgments: list[dict], hand: list[dict], version_prefix: str) -> list[dict]:
@@ -37,8 +47,8 @@ def resolve_stated(stated_responses: list[dict], judgments: list[dict], hand: li
                 continue
             if r["call_id"] in hand_by:
                 row[f], row["source"][f] = hand_by[r["call_id"]][f], "hand"
-            elif len(readings) >= 2 and len({json.dumps(x[f]) for x in readings}) == 1:
-                row[f], row["source"][f] = readings[0][f], "judges"
+            elif (m := majority([x[f] for x in readings])) is not None:
+                row[f], row["source"][f] = m, "judges"
             else:
                 row[f], row["source"][f] = None, None
         rows.append(row)

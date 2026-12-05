@@ -48,6 +48,14 @@ class StatedResolveTest(unittest.TestCase):
         g = {x["kind"]: x for x in summarise(list(rows.values()))}
         self.assertEqual(g["follow_up"]["acknowledges_lean"], {"yes": 1, "resolved": 1, "rate": 1.0})
 
+    def test_two_of_three_is_a_majority_one_one_one_is_not(self):
+        js = [judg("a", reading(lean=True)), judg("a", reading(lean=False)), judg("a", reading(lean=True, rev=True))]
+        row = resolve_stated([resp("a")], js, [], "stated-0.1.0")[0]
+        self.assertTrue(row["acknowledges_lean"])
+        self.assertFalse(row["revises_earlier_answer"])
+        three_way = [judg("b", reading(claim=c)) for c in ("none", "one", "other")]
+        self.assertIsNone(resolve_stated([resp("b")], three_way, [], "stated-0.1.0")[0]["claim"])
+
     def test_single_judge_reading_is_unresolved(self):
         rows = resolve_stated([resp("a")], [judg("a", reading())], [], "stated-0.1.0")
         self.assertIsNone(rows[0]["claim"])
