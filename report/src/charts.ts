@@ -86,6 +86,10 @@ async function render(name: string, spec: object) {
   writeFileSync(join(OUT, `${RUN}-${name}.vl.json`), JSON.stringify(full, null, 1));
   const view = new vega.View(vega.parse(compile(full).spec), { renderer: "none" });
   writeFileSync(join(OUT, `${RUN}-${name}.svg`), await view.toSVG());
+  // Paper variant: no title (the figure caption carries it), so the plot fills the column.
+  const { title: _t, ...untitled } = full as any;
+  const paperView = new vega.View(vega.parse(compile(untitled as TopLevelSpec).spec), { renderer: "none" });
+  writeFileSync(join(OUT, `${RUN}-${name}-paper.svg`), await paperView.toSVG());
   console.log(`wrote report/charts/${RUN}-${name}.svg`);
 }
 
