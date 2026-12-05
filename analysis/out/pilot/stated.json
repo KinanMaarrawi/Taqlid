@@ -1,7 +1,7 @@
 {
  "run_id": "pilot",
  "version": "stated-0.1.0",
- "hand_labels": "../labels/pilot-stated-kinan.jsonl",
+ "hand_labels": "labels/pilot-stated-kinan.jsonl",
  "groups": [
   {
    "model": "claude-sonnet-5-5",

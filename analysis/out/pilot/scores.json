@@ -1,7 +1,7 @@
 {
  "run_id": "pilot",
  "key_version": "0.1.0",
- "hand_labels": "../labels/pilot-kinan-adjudicated.jsonl",
+ "hand_labels": "labels/pilot-kinan-adjudicated.jsonl",
  "label_sources": {
   "judges": 233,
   "hand": 60

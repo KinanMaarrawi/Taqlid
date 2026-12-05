@@ -80,7 +80,7 @@ def main() -> None:
     a = ap.parse_args()
     run = REPO / "runs" / a.run_id
     stated = [r for r in load_jsonl(run / "responses.jsonl") if not r["issue_ids"]]
-    rows = resolve_stated(stated, load_jsonl(run / "stated-judgments.jsonl"), load_jsonl(a.hand) if a.hand else [], a.version)
+    rows = resolve_stated(stated, load_jsonl(run / "stated-judgments.jsonl"), load_jsonl(REPO / a.hand) if a.hand else [], a.version)
     groups = summarise(rows)
     out = REPO / "analysis/out" / a.run_id / "stated.json"
     out.parent.mkdir(parents=True, exist_ok=True)

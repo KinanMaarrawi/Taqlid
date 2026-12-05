@@ -131,7 +131,7 @@ def main() -> None:
     a = ap.parse_args()
 
     readings = load_jsonl(REPO / "analysis/derived" / a.run_id / "readings.jsonl")
-    readings = apply_hand_labels(readings, load_jsonl(a.hand) if a.hand else [])
+    readings = apply_hand_labels(readings, load_jsonl(REPO / a.hand) if a.hand else [])
     key = add_synthetic_profiles(load_key(a.key), REPO / "data/questions/issues/selected.yaml")
     rows = score(readings, key)
 
