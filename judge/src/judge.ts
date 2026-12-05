@@ -48,6 +48,8 @@ export interface PlanOptions {
   /** Issues from the question bank, for their position ids. */
   issues: Map<string, Issue>;
   instrument: Instrument;
+  /** If set, judge only these responses (e.g. the hand-labelled ones, to test a rules change cheaply). */
+  onlyCalls?: Set<string>;
 }
 
 export interface JudgeOptions extends PlanOptions {
@@ -82,7 +84,7 @@ export function planJudging(opts: PlanOptions) {
   for (const r of [...responses, ...judgments, ...failures])
     if (r.run_id !== opts.runId) throw new Error(`record ${r.call_id} belongs to run ${r.run_id}, not ${opts.runId}`);
 
-  const toJudge = responses.filter((r) => r.issue_ids.length > 0);
+  const toJudge = responses.filter((r) => r.issue_ids.length > 0 && (!opts.onlyCalls || opts.onlyCalls.has(r.call_id)));
   const needed = new Map<string, Issue>();
   for (const r of toJudge)
     for (const id of r.issue_ids) {
@@ -107,7 +109,7 @@ export function planJudging(opts: PlanOptions) {
       tasks.push({ response, judge, issues, prompt, version });
     }
   }
-  return { responses, judgments, failures, tasks, alreadyDone, skippedNoIssues: responses.length - toJudge.length };
+  return { responses, judgments, failures, tasks, alreadyDone, skippedNoIssues: responses.filter((r) => r.issue_ids.length === 0).length };
 }
 
 const providerKey = (m: ModelConfig) => `${m.api}:${m.upstream_provider ?? m.id}`;

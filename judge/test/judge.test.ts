@@ -24,6 +24,13 @@ describe("executeJudging", () => {
     expect(pairs).toEqual(["r1:judge-b", "r1:judge-c", "r2:judge-a", "r2:judge-b"]);
   });
 
+  it("judges only the listed responses when onlyCalls is set", async () => {
+    const dir = runDirWith(responses);
+    const s = await executeJudging(opts(dir, new FakeJudge(), { onlyCalls: new Set(["r2"]) }));
+    expect(s.succeeded).toBe(2);
+    expect(new Set(readJsonl(judgmentsPath(dir), JudgmentRecord).map((j) => j.call_id))).toEqual(new Set(["r2"]));
+  });
+
   it("resumes without redoing work, and re-judges only when the instrument changes", async () => {
     const dir = runDirWith(responses);
     const client = new FakeJudge();

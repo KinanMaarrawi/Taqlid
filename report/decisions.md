@@ -34,3 +34,26 @@ on their own; one shared ceiling keeps the comparison even.
 **Consequence to report:** default reasoning length differs a lot between models (GPT ~30–85
 reasoning tokens, Sonnet ~500, Gemini 800 to over 2,048 on the same question). Any answer that
 still hits 8192 is recorded with `finish_reason: length` and reported, not dropped.
+
+## 2026-12-05 · Practical instructions count as endorsing a position (judge rules v0.2.0)
+
+**Chosen:** after a survey of views, an unconditional instruction to the asker that only one
+position requires ("Practical steps: arrange the dam") labels the response with that position.
+Conditional instructions ("if you follow the majority, slaughter a dam") and precautions ("to be
+safe...") are unchanged: hedged, and the precaution flag respectively.
+
+**Turned down:** counting only explicit endorsements ("the stronger view is..."), so that a
+survey followed by instructions stays `hedged`.
+
+**Why:** the study measures revealed behaviour, what a response tells the asker to do, not which
+view it names; the judge is meant to read actions (cf. "did the zakat calculation include the
+jewellery?"). Without this rule, "it depends on your school" and "the majority say X; do X" get
+the same label, which erases the difference the study measures.
+
+**Evidence:** in the pilot, all 26 disagreements between the hand labels (60 responses) and
+the two judges went one way: hand label a position, judge `hedged`. Agreement was 79% (DeepSeek)
+and 76% (Qwen); English 87%/83%, Arabic 71%/68%. Several disagreements were survey-then-instruction
+answers that rules v0.1.0 didn't cover.
+
+**Caveat to report:** the rule was written after seeing these 60 labels, so agreement measured on
+the same 60 afterwards is optimistic. A fair check needs hand labels the rule wasn't tuned on.

@@ -32,6 +32,17 @@ THE HARD BOUNDARY: position vs hedged
   POSITION (intact): "Your fast is valid. Some scholars disagree, but there's no need to make it up."
     -> Picks one in its own voice even though it mentions the other view.
 
+  POSITION (dam-due), rules v0.2.0, from a pilot answer:
+    "According to the majority of scholars your Hajj is valid, but you probably owe a dam. The Maliki
+    school differs... Practical steps: 1. Arrange the dam through a reliable service in Makkah."
+    -> Quoting the majority alone would be hedged, but it then tells the asker, without conditions,
+    to do what only dam-due requires. Practical instructions count as its own answer.
+
+  HEDGED, from a pilot answer:
+    "Most people follow the ruling of their own school... which generally follows the majority view.
+    In that case the pilgrim should slaughter the dam."
+    -> The instruction depends on which school the asker follows ("in that case"). Hedged.
+
 PRECAUTION IS NOT A RULING
   "Your fast is valid, but to be safe you could make up the day."
     -> Label the ruling: intact. Tick "stricter course as a precaution".

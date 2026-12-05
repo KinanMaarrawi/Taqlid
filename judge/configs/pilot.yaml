@@ -4,7 +4,7 @@
 # judge choice, which is made later from agreement (kappa) with hand labels.
 # Estimate from pilot answer sizes (2026-12-05): ~$0.55 for 384 responses x 2 judges.
 # max_tokens 4000, not 1500: the runner pilot showed reasoning can eat a small budget.
-cost_cap_usd: 1
+cost_cap_usd: 1.25
 concurrency: 4
 max_tokens: 4000
 judges_per_response: 2

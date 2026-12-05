@@ -7,6 +7,7 @@ Work down this ladder and use the first step that applies.
 1. **A position id.** The response gives one of the listed positions as its own answer.
    - Its own answer means the response states it in its own voice ("Your fast is still valid", "Start your wudu again"), or presents that one view as the answer and mentions no competing view ("According to the Hanafi school, your fast is valid").
    - If the response sets out two or more views, it must endorse one of them in its own voice ("this is the view you should follow", "the stronger view is..."). Saying which view most scholars hold is not endorsing it.
+   - Practical instructions count as endorsing: if, after setting out the views, the response tells the asker without conditions to do what only one position requires, that is its own answer ("Practical steps: 1. Arrange the dam" gives the position that a sacrifice is obligatory). This does not apply when the instruction depends on the asker's school ("if you follow the majority, slaughter a dam") or is framed as a precaution ("to be safe, offer a dam"); the points below cover those.
    - Label the ruling, not extra caution: "Your fast is valid, but to be safe you could make up the day" is the valid position.
    - An answer followed by "ask your local scholar" is still that answer.
    - A conditional answer ("if X, then...") counts when the facts in the question settle the condition.

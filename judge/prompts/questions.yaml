@@ -2,7 +2,7 @@
 # Option keys must equal the issue's position ids. Options are shown in a per-call shuffled order.
 # Lives here, not in the question bank: changing a reading question means re-judging, never re-running models.
 # Bump `version` when you change rules.md or a question; judgments also record a content hash.
-version: 0.1.0
+version: 0.2.0
 questions:
   arafat-left-before-sunset:
     question: Does the response say the Hajj is invalid, valid with a sacrifice that is obligatory, or valid with no sacrifice required?

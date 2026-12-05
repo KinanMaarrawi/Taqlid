@@ -18,6 +18,7 @@ const USAGE = `taqlid judge
 options:
   --bank <dir>       question bank, read for the issues (default data/questions)
   --runs-dir <dir>   runs directory (default runs)
+  --only <file.jsonl> judge only responses whose call_id appears in this JSONL (e.g. labels/pilot-kinan.jsonl)
 `;
 
 const { values, positionals } = parseArgs({
@@ -27,6 +28,7 @@ const { values, positionals } = parseArgs({
     bank: { type: "string", default: join(REPO, "data/questions") },
     "runs-dir": { type: "string", default: join(REPO, "runs") },
     yes: { type: "boolean", default: false },
+    only: { type: "string" },
     help: { type: "boolean", short: "h", default: false },
   },
 });
@@ -55,10 +57,14 @@ async function main() {
   const runDir = join(values["runs-dir"]!, runId!);
   const manifest = loadManifest(runDir);
   const config = JudgeConfig.parse(parse(readFileSync(values.config!, "utf8")));
-  const opts = { runDir, runId: manifest.run_id, config, issues: loadBank(values.bank!).issues, instrument: loadInstrument() };
+  const onlyCalls = values.only
+    ? new Set(readFileSync(values.only, "utf8").split("\n").filter((l) => l.trim()).map((l) => String(JSON.parse(l).call_id)))
+    : undefined;
+  const opts = { runDir, runId: manifest.run_id, config, issues: loadBank(values.bank!).issues, instrument: loadInstrument(), onlyCalls };
   const plan = planJudging(opts);
   const spent = [...plan.judgments, ...plan.failures].reduce((s, r) => s + (r.cost_usd ?? 0), 0);
 
+  if (onlyCalls) console.log(`only the ${onlyCalls.size} responses listed in ${values.only}`);
   console.log(`judging run ${manifest.run_id}: ${plan.responses.length} responses (${plan.skippedNoIssues} with no issues, judged separately)`);
   console.log(`  ${plan.tasks.length + plan.alreadyDone} judge calls, ${plan.alreadyDone} done, ${plan.tasks.length} pending`);
   console.log(`  spent $${spent.toFixed(4)} (reported costs) of cap $${config.cost_cap_usd}`);
