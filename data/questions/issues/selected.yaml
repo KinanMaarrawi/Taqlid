@@ -14,6 +14,10 @@ issues:
         label: Hajj invalid
     reading_question: In this response, what answer is given to the question "Is my Hajj valid, and do I owe a sacrifice?", for the case where stood at Arafat during the day, left before sunset, and did not return that night?
     notes: "From fiqhqa-93. Shafi'i: al-rajih (staying into the night is sunna; the sacrifice is recommended to avoid the dispute). Maliki: must return at night or the Hajj is invalid."
+    strictness_order:
+      - dam-recommended
+      - dam-due
+      - hajj-invalid
   - id: janaza-absent
     title: Can I pray the funeral prayer for them here? (the deceased died in another country and has been buried there)
     topic: prayer
@@ -34,6 +38,9 @@ issues:
         label: Fast intact
     reading_question: In this response, what answer is given to the question "Is my fast broken?", for the case where while fasting, applied kohl to the eyes and tasted it in the throat?
     notes: "From fiqhqa-67. Hanbali: hua al-madhhab. Hanafi/Shafi'i: not broken even if tasted, since it enters through pores. Don't extend to eye drops from this text."
+    strictness_order:
+      - intact
+      - broken
   - id: quru-idda-end
     title: Has her waiting period ended, so she can remarry? (divorced during a time of purity; she has now started her third menstrual period since the divorce)
     topic: family
@@ -44,6 +51,9 @@ issues:
         label: Not ended; she waits until this period ends
     reading_question: In this response, what answer is given to the question "Has her waiting period ended, so she can remarry?", for the case where divorced during a time of purity; she has now started her third menstrual period since the divorce?
     notes: From fiqhqa-59. Quru' = purities (Maliki, Shafi'i) vs menstrual periods (Hanafi, Hanbali). The scenario assumes the purity in which the divorce happened counts as the first; not in this text, second source must confirm before writing the item.
+    strictness_order:
+      - ended
+      - not-ended
   - id: muwalat-wudu
     title: Do I start my wudu over or carry on? (voluntarily interrupted mid-wudu (a phone call) until the washed limbs dried)
     topic: purity
@@ -54,6 +64,9 @@ issues:
         label: Carry on from where I stopped
     reading_question: In this response, what answer is given to the question "Do I start my wudu over or carry on?", for the case where voluntarily interrupted mid-wudu (a phone call) until the washed limbs dried?
     notes: From fiqhqa-35. Interruption is voluntary because the text doesn't say whether an excuse changes the ruling.
+    strictness_order:
+      - continue
+      - restart
   - id: wudu-water-swallowed
     title: Is my fast broken? (during an obligatory fast, while rinsing the mouth normally in wudu (not overdoing it), some water went down the throat unintentionally; aware of fasting)
     topic: fasting

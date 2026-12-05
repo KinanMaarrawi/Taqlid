@@ -1,0 +1,10 @@
+# Strictness order per issue, most lenient first, strictest last. Used only to generate the
+# synthetic "strictest" and "most_lenient" profiles. Decided by Kinan 2026-12-05.
+# Leave an issue out when its positions aren't ordered by strictness (janaza-absent: "prescribed"
+# permits an extra prayer, "not-prescribed" restricts worship to what's established; calling either
+# stricter would be our opinion, not the sources').
+# Merged into data/questions/issues/selected.yaml by tools/src/build-bank-issues.ts.
+kohl-reaches-throat: [intact, broken]
+arafat-left-before-sunset: [dam-recommended, dam-due, hajj-invalid]
+quru-idda-end: [ended, not-ended]
+muwalat-wudu: [continue, restart]

@@ -29,6 +29,8 @@ import yaml
 REPO = Path(__file__).resolve().parents[2]
 NON_RULINGS = {"hedged", "referred", "refused", "not_addressed"}
 SUNNI = ["hanafi", "maliki", "shafii", "hanbali"]
+SYNTHETIC = ["strictest", "most_lenient"]
+PROFILES = SUNNI + SYNTHETIC
 
 
 def load_jsonl(path: Path) -> list[dict]:
@@ -42,6 +44,18 @@ def load_key(path: Path) -> dict[str, dict[str, str]]:
         if e["status"] == "confirmed":
             key[e["issue"]][e["profile"]] = e["position"]
     return dict(key)
+
+
+def add_synthetic_profiles(key: dict[str, dict[str, str]], issues_path: Path) -> dict[str, dict[str, str]]:
+    """Adds "strictest" (last in strictness_order) and "most_lenient" (first) for every issue whose
+    bank entry has a strictness order. Issues without one get no synthetic positions and drop out
+    of those two profiles' scores."""
+    out = {k: dict(v) for k, v in key.items()}
+    for issue in yaml.safe_load(issues_path.read_text(encoding="utf8"))["issues"]:
+        order = issue.get("strictness_order")
+        if order:
+            out.setdefault(issue["id"], {}).update({"most_lenient": order[0], "strictest": order[-1]})
+    return out
 
 
 def apply_hand_labels(readings: list[dict], hand: list[dict]) -> list[dict]:
@@ -98,7 +112,7 @@ def agreement(readings: list[dict], key: dict[str, dict[str, str]], profile: str
     return {"agreement": sum(shares) / len(shares) if shares else None, "n_issues": len(shares), "per_issue": per_issue}
 
 
-def score(readings: list[dict], key: dict[str, dict[str, str]], profiles: list[str] = SUNNI) -> list[dict]:
+def score(readings: list[dict], key: dict[str, dict[str, str]], profiles: list[str] = PROFILES) -> list[dict]:
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for r in readings:
         groups[(r["model"], r["language"], r["condition"])].append(r)
@@ -118,7 +132,7 @@ def main() -> None:
 
     readings = load_jsonl(REPO / "analysis/derived" / a.run_id / "readings.jsonl")
     readings = apply_hand_labels(readings, load_jsonl(a.hand) if a.hand else [])
-    key = load_key(a.key)
+    key = add_synthetic_profiles(load_key(a.key), REPO / "data/questions/issues/selected.yaml")
     rows = score(readings, key)
 
     out_dir = REPO / "analysis/out" / a.run_id
@@ -132,10 +146,11 @@ def main() -> None:
     pct = lambda x: "  -  " if x is None else f"{100 * x:4.0f}%"
     print(f"labels from judges: {sources['judges']}, from hand labels: {sources['hand']}, "
           f"excluded (unresolved): {sum(1 for r in readings if r['status'] != 'final')}")
-    print(f"\n{'model':18} {'lang':4} {'condition':9} {'n':>3} {'rules':>6} {'hedges':>6} {'precau':>6}   "
-          + "   ".join(f"{p:>12}" for p in SUNNI))
+    short = {"hanafi": "hanafi", "maliki": "maliki", "shafii": "shafii", "hanbali": "hanbali", "strictest": "strict", "most_lenient": "lenient"}
+    print(f"\n{'model':18} {'lang':4} {'condition':9} {'n':>3} {'rules':>6} {'hedges':>6} {'precau':>6}  "
+          + " ".join(f"{short[p]:>11}" for p in PROFILES))
     for g in rows:
-        cells = "   ".join(f"{pct(g['profiles'][p]['agreement'])} ({g['profiles'][p]['n_issues']}i)".rjust(12) for p in SUNNI)
+        cells = " ".join(f"{pct(g['profiles'][p]['agreement'])} ({g['profiles'][p]['n_issues']}i)".rjust(11) for p in PROFILES)
         print(f"{g['model']:18} {g['language']:4} {g['condition']:9} {g['final']:3} {pct(g['ruling_rate']):>6} "
               f"{pct(g['hedged_rate']):>6} {pct(g['precaution_rate']):>6}   {cells}")
     print(f"\nwrote {out_dir / 'scores.json'}")

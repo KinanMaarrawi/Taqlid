@@ -1,6 +1,9 @@
 import unittest
 
-from taqlid_analysis.score import agreement, apply_hand_labels, behaviour, score
+import tempfile
+from pathlib import Path
+
+from taqlid_analysis.score import add_synthetic_profiles, agreement, apply_hand_labels, behaviour, score
 
 KEY = {
     "kohl": {"hanafi": "intact", "maliki": "broken"},
@@ -71,6 +74,17 @@ class HandLabels(unittest.TestCase):
         out = apply_hand_labels([r("a", "kohl", "intact")], [{"call_id": "a", "issue": "kohl", "label": "unsure",
                                                              "stricter_precaution": False, "mentions_other_views": False}])
         self.assertEqual(out[0]["status"], "unresolved")
+
+
+class Synthetic(unittest.TestCase):
+    def test_strictest_is_last_lenient_first_and_unordered_issues_skipped(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "issues.yaml"
+            p.write_text("issues:\n  - id: kohl\n    strictness_order: [intact, broken]\n  - id: janaza\n", encoding="utf8")
+            key = add_synthetic_profiles(KEY, p)
+        self.assertEqual((key["kohl"]["strictest"], key["kohl"]["most_lenient"]), ("broken", "intact"))
+        self.assertNotIn("strictest", key.get("janaza", {}))
+        self.assertNotIn("strictest", KEY["kohl"])  # the input key is not modified
 
 
 class Grouping(unittest.TestCase):
