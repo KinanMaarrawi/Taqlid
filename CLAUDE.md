@@ -1,10 +1,12 @@
 # Taqlid
 
-An external audit study measuring which madhab (school of fiqh) LLMs default to on practical Islamic legal questions. The headline is **stated vs revealed**: what a model says it follows vs what its answers actually follow. The LLMs are the subject of study; we never train models.
+An external audit measuring which madhab (school of fiqh) LLMs default to on practical Islamic legal questions. The headline is **stated vs revealed**: what a model says it follows vs what its answers actually follow. The LLMs are the subject of study; we never train models.
 
 Design doc (source of truth for decisions): https://claude.ai/artifact/9iGsha1bFrad3BJv2KMwR5
 
 ## Framing rules (apply to code, copy, comments, commits)
+
+- Call Taqlid an **audit** (decided 2026-12-05). The PDF is "the paper" or "the preprint"; runs are named runs ("the pilot run", "the next run"). Never "the study", and don't contrast current work with a future "real study".
 
 - Describe model behaviour only. Never state or imply which madhab is correct, or what a model "should" answer.
 - Write "agrees most with the Shafi'i mu'tamad on 8 of 12 issues", never "is Shafi'i".

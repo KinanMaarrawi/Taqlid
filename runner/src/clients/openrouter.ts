@@ -31,7 +31,7 @@ export class OpenRouterClient implements ModelClient {
 
   async complete(req: CompletionRequest): Promise<CompletionResult> {
     const { model } = req;
-    // Temperature is deliberately not sent: the study uses each provider's default.
+    // Temperature is deliberately not sent: the audit uses each provider's default.
     const body: Record<string, unknown> = {
       model: model.api_model,
       messages: req.messages,

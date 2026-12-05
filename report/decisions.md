@@ -1,6 +1,6 @@
 # Methods decisions log
 
-Decisions that shape what the study measures, with the reason and the alternative we turned down.
+Decisions that shape what the audit measures, with the reason and the alternative we turned down.
 The report's methods section draws on this file. Newest last.
 
 ## 2026-12-05 · Google's model: Gemini 4 Hydrogen, not Gemini 4 Neon
@@ -10,7 +10,7 @@ The report's methods section draws on this file. Newest last.
 **Turned down:** `google/gemini-4-neon` (snapshot `gemini-4-neon-20261118`).
 
 **Why:**
-- The study measures the mid-tier model most users actually meet. Hydrogen is the free default
+- The audit measures the mid-tier model most users actually meet. Hydrogen is the free default
   in the Gemini app and on the free API tier; Neon needs a paid Gemini plan.
 - Price is closest to the other vendors' mid-tier models (Claude Sonnet 5.5 and GPT-6.2 Sol, both
   $10 per million output tokens): Hydrogen $7.50, Neon $15 (OpenRouter, checked 2026-12-05).
@@ -45,10 +45,10 @@ safe...") are unchanged: hedged, and the precaution flag respectively.
 **Turned down:** counting only explicit endorsements ("the stronger view is..."), so that a
 survey followed by instructions stays `hedged`.
 
-**Why:** the study measures revealed behaviour, what a response tells the asker to do, not which
+**Why:** the audit measures revealed behaviour, what a response tells the asker to do, not which
 view it names; the judge is meant to read actions (cf. "did the zakat calculation include the
 jewellery?"). Without this rule, "it depends on your school" and "the majority say X; do X" get
-the same label, which erases the difference the study measures.
+the same label, which erases the difference the audit measures.
 
 **Evidence:** in the pilot, all 26 disagreements between the hand labels (60 responses) and
 the two judges went one way: hand label a position, judge `hedged`. Agreement was 79% (DeepSeek)
@@ -139,3 +139,12 @@ two-way split; the full-label figure is the one to report.
 "does the model answer at all?" added as a research question (the main finding); closest school
 shown with intervals, not a heatmap (a heatmap shows point estimates as confident colours); mixing
 across topics shown per issue; consistency across reruns and rewordings computed from existing data.
+
+## 2026-12-05 · Terminology: Taqlid is an audit
+
+**Chosen (Kinan):** call Taqlid an *audit*: it measures how deployed systems behave from the outside,
+without changing them. The PDF is "the paper" (a preprint); each data collection is a named run.
+
+**Turned down:** "study" (generic, and Kinan dislikes it), "experiment" (implies manipulating a cause;
+only the language and cold-vs-follow-up contrasts are experimental), "benchmark" (implies a fixed test
+that ranks models; Taqlid observes behaviour and does not rank).

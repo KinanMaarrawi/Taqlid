@@ -1,4 +1,4 @@
-# Pilot judges: two cheap models from families not under study (anthropic, openai, google),
+# Pilot judges: two cheap models from families not audited (anthropic, openai, google),
 # Qwen on its first-party provider. DeepSeek's own API trains on paid requests, so the account's
 # no-training setting blocks it; DeepSeek is served by Together (full precision, passes the setting). Placeholders for the real
 # judge choice, which is made later from agreement (kappa) with hand labels.

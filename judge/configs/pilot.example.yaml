@@ -1,6 +1,6 @@
 # Template for judging the pilot. A response is judged by the first `judges_per_response`
 # judges whose family differs from the judged model's, so list at least one judge more than
-# judges_per_response when the pool shares families with the models under study.
+# judges_per_response when the pool shares families with the audited models.
 # The judge model is chosen from agreement (kappa) with hand labels; these are placeholders.
 cost_cap_usd: 2
 concurrency: 4
