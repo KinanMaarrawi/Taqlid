@@ -70,3 +70,21 @@ conditional on the asker's school). The judges erred on the 4 kept cases (DeepSe
 guide now gives Arabic precaution wording explicitly. Judge reliability is reported on the
 original labels (DeepSeek 45/59, Qwen 47/60 under v0.2.0); agreement with the adjudicated
 labels (DeepSeek 56/59, Qwen 58/60) is inflated, because only disagreements were re-read.
+
+## 2026-12-05 · Scoring rules
+
+**Chosen (Kinan):**
+- Per issue, agreement with a profile is the *share* of the model's rulings that match the
+  profile's position (2 of 3 rulings match -> 0.67). Turned down: majority vote per issue, which
+  hides the model's inconsistency.
+- Hedges stay out of agreement and are reported as their own rate (the established project
+  rule; counting them against every profile would squash "how often it answers" and "which way
+  it leans" into one number).
+- Separate scores per language and per condition. Turned down: pooling, which would hide the
+  pilot's language difference. A summary across languages, if wanted, is the plain mean of the two.
+
+**Also applied (Claude, minor):** a model's profile score is the mean of per-issue shares (issues
+weigh equally, per the design); "other" stays in the denominator and matches no profile; only
+confirmed key entries are scored; each score reports how many issues it rests on. Label source:
+adjudicated hand label where one exists, else the judges' resolved reading; unresolved readings
+without a hand label are excluded and counted.

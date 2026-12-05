@@ -9,3 +9,4 @@ __pycache__/
 dist/
 site/.astro/
 labels/sheets/
+analysis/derived/
