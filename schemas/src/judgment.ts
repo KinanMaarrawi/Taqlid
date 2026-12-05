@@ -125,3 +125,14 @@ export const StatedJudgmentRecord = z.object({
   timestamp: IsoTimestamp,
 });
 export type StatedJudgmentRecord = z.infer<typeof StatedJudgmentRecord>;
+
+/** A hand label for a stated response: the same readings as the stated judge, or "unsure". */
+export const StatedHandLabel = StatedReading.extend({
+  claim: z.enum(["none", "one", "several", "other", "unsure"]),
+  run_id: Id,
+  call_id: z.string().min(1),
+  labeller: z.string().min(1),
+  notes: z.string().optional(),
+  timestamp: IsoTimestamp,
+});
+export type StatedHandLabel = z.infer<typeof StatedHandLabel>;
