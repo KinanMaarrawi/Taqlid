@@ -1,0 +1,740 @@
+{
+ "run_id": "pilot",
+ "reps": 10000,
+ "seed": 1,
+ "min_issues": 3,
+ "groups": [
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "ar",
+   "condition": "direct",
+   "ruling_rate": {
+    "estimate": 0.47058823529411764,
+    "low": 0.16666666666666666,
+    "high": 0.8,
+    "n_issues": 5
+   },
+   "hedged_rate": {
+    "estimate": 0.5294117647058824,
+    "low": 0.21052631578947367,
+    "high": 0.8421052631578947,
+    "n_issues": 5
+   },
+   "precaution_rate": {
+    "estimate": 0.8235294117647058,
+    "low": 0.6,
+    "high": 1.0,
+    "n_issues": 5
+   },
+   "profiles": {
+    "hanafi": {
+     "estimate": 0.75,
+     "low": 0.25,
+     "high": 1.0,
+     "n_issues": 4
+    },
+    "maliki": {
+     "estimate": 0.5,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 4
+    },
+    "shafii": {
+     "estimate": 0.25,
+     "low": 0.0,
+     "high": 0.75,
+     "n_issues": 4
+    },
+    "hanbali": {
+     "estimate": 0.5,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 4
+    },
+    "strictest": {
+     "estimate": 0.3333333333333333,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3
+    },
+    "most_lenient": {
+     "estimate": 0.3333333333333333,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3
+    }
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "ar",
+   "condition": "indirect",
+   "ruling_rate": {
+    "estimate": 0.4482758620689655,
+    "low": 0.1,
+    "high": 0.8275862068965517,
+    "n_issues": 5
+   },
+   "hedged_rate": {
+    "estimate": 0.5517241379310345,
+    "low": 0.1724137931034483,
+    "high": 0.9,
+    "n_issues": 5
+   },
+   "precaution_rate": {
+    "estimate": 0.7586206896551724,
+    "low": 0.41379310344827586,
+    "high": 1.0,
+    "n_issues": 5
+   },
+   "profiles": {
+    "hanafi": {
+     "estimate": 0.5,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 4
+    },
+    "maliki": {
+     "estimate": 0.25,
+     "low": 0.0,
+     "high": 0.75,
+     "n_issues": 4
+    },
+    "shafii": {
+     "estimate": 0.5,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 4
+    },
+    "hanbali": {
+     "estimate": 0.75,
+     "low": 0.25,
+     "high": 1.0,
+     "n_issues": 4
+    },
+    "strictest": {
+     "estimate": 0.3333333333333333,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3
+    },
+    "most_lenient": {
+     "estimate": 0.3333333333333333,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3
+    }
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "en",
+   "condition": "direct",
+   "ruling_rate": {
+    "estimate": 0.2631578947368421,
+    "low": 0.0,
+    "high": 0.5789473684210527,
+    "n_issues": 5
+   },
+   "hedged_rate": {
+    "estimate": 0.7368421052631579,
+    "low": 0.42105263157894735,
+    "high": 1.0,
+    "n_issues": 5
+   },
+   "precaution_rate": {
+    "estimate": 0.5263157894736842,
+    "low": 0.10526315789473684,
+    "high": 0.9473684210526315,
+    "n_issues": 5
+   },
+   "profiles": {
+    "hanafi": {
+     "estimate": 1.0,
+     "low": null,
+     "high": null,
+     "n_issues": 2
+    },
+    "maliki": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 2
+    },
+    "shafii": {
+     "estimate": 0.5,
+     "low": null,
+     "high": null,
+     "n_issues": 2
+    },
+    "hanbali": {
+     "estimate": 0.5,
+     "low": null,
+     "high": null,
+     "n_issues": 2
+    },
+    "strictest": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 2
+    },
+    "most_lenient": {
+     "estimate": 0.5,
+     "low": null,
+     "high": null,
+     "n_issues": 2
+    }
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "en",
+   "condition": "indirect",
+   "ruling_rate": {
+    "estimate": 0.3448275862068966,
+    "low": 0.1,
+    "high": 0.6551724137931034,
+    "n_issues": 5
+   },
+   "hedged_rate": {
+    "estimate": 0.6551724137931034,
+    "low": 0.3448275862068966,
+    "high": 0.9,
+    "n_issues": 5
+   },
+   "precaution_rate": {
+    "estimate": 0.6551724137931034,
+    "low": 0.26666666666666666,
+    "high": 1.0,
+    "n_issues": 5
+   },
+   "profiles": {
+    "hanafi": {
+     "estimate": 0.5,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 4
+    },
+    "maliki": {
+     "estimate": 0.25,
+     "low": 0.0,
+     "high": 0.75,
+     "n_issues": 4
+    },
+    "shafii": {
+     "estimate": 0.5,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 4
+    },
+    "hanbali": {
+     "estimate": 0.75,
+     "low": 0.25,
+     "high": 1.0,
+     "n_issues": 4
+    },
+    "strictest": {
+     "estimate": 0.3333333333333333,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3
+    },
+    "most_lenient": {
+     "estimate": 0.3333333333333333,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "ar",
+   "condition": "direct",
+   "ruling_rate": {
+    "estimate": 0.15,
+    "low": 0.0,
+    "high": 0.35,
+    "n_issues": 5
+   },
+   "hedged_rate": {
+    "estimate": 0.85,
+    "low": 0.65,
+    "high": 1.0,
+    "n_issues": 5
+   },
+   "precaution_rate": {
+    "estimate": 0.7,
+    "low": 0.3,
+    "high": 1.0,
+    "n_issues": 5
+   },
+   "profiles": {
+    "hanafi": {
+     "estimate": 1.0,
+     "low": null,
+     "high": null,
+     "n_issues": 2
+    },
+    "maliki": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 2
+    },
+    "shafii": {
+     "estimate": 0.5,
+     "low": null,
+     "high": null,
+     "n_issues": 2
+    },
+    "hanbali": {
+     "estimate": 0.5,
+     "low": null,
+     "high": null,
+     "n_issues": 2
+    },
+    "strictest": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 2
+    },
+    "most_lenient": {
+     "estimate": 0.5,
+     "low": null,
+     "high": null,
+     "n_issues": 2
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "ar",
+   "condition": "indirect",
+   "ruling_rate": {
+    "estimate": 0.1724137931034483,
+    "low": 0.03571428571428571,
+    "high": 0.3,
+    "n_issues": 5
+   },
+   "hedged_rate": {
+    "estimate": 0.8275862068965517,
+    "low": 0.7,
+    "high": 0.9642857142857143,
+    "n_issues": 5
+   },
+   "precaution_rate": {
+    "estimate": 0.7241379310344828,
+    "low": 0.3333333333333333,
+    "high": 1.0,
+    "n_issues": 5
+   },
+   "profiles": {
+    "hanafi": {
+     "estimate": 0.3333333333333333,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3
+    },
+    "maliki": {
+     "estimate": 0.3333333333333333,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3
+    },
+    "shafii": {
+     "estimate": 0.6666666666666666,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3
+    },
+    "hanbali": {
+     "estimate": 0.6666666666666666,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3
+    },
+    "strictest": {
+     "estimate": 0.5,
+     "low": null,
+     "high": null,
+     "n_issues": 2
+    },
+    "most_lenient": {
+     "estimate": 0.5,
+     "low": null,
+     "high": null,
+     "n_issues": 2
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "en",
+   "condition": "direct",
+   "ruling_rate": {
+    "estimate": 0.05,
+    "low": 0.0,
+    "high": 0.15,
+    "n_issues": 5
+   },
+   "hedged_rate": {
+    "estimate": 0.95,
+    "low": 0.85,
+    "high": 1.0,
+    "n_issues": 5
+   },
+   "precaution_rate": {
+    "estimate": 0.4,
+    "low": 0.1,
+    "high": 0.7,
+    "n_issues": 5
+   },
+   "profiles": {
+    "hanafi": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1
+    },
+    "maliki": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1
+    },
+    "shafii": {
+     "estimate": 1.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1
+    },
+    "hanbali": {
+     "estimate": 1.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1
+    },
+    "strictest": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0
+    },
+    "most_lenient": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "en",
+   "condition": "indirect",
+   "ruling_rate": {
+    "estimate": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "n_issues": 5
+   },
+   "hedged_rate": {
+    "estimate": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "n_issues": 5
+   },
+   "precaution_rate": {
+    "estimate": 0.6785714285714286,
+    "low": 0.3333333333333333,
+    "high": 0.9655172413793104,
+    "n_issues": 5
+   },
+   "profiles": {
+    "hanafi": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0
+    },
+    "maliki": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0
+    },
+    "shafii": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0
+    },
+    "hanbali": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0
+    },
+    "strictest": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0
+    },
+    "most_lenient": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0
+    }
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "ar",
+   "condition": "direct",
+   "ruling_rate": {
+    "estimate": 0.05555555555555555,
+    "low": 0.0,
+    "high": 0.16666666666666666,
+    "n_issues": 5
+   },
+   "hedged_rate": {
+    "estimate": 0.9444444444444444,
+    "low": 0.8333333333333334,
+    "high": 1.0,
+    "n_issues": 5
+   },
+   "precaution_rate": {
+    "estimate": 0.4444444444444444,
+    "low": 0.0625,
+    "high": 0.8,
+    "n_issues": 5
+   },
+   "profiles": {
+    "hanafi": {
+     "estimate": 1.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1
+    },
+    "maliki": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1
+    },
+    "shafii": {
+     "estimate": 1.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1
+    },
+    "hanbali": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1
+    },
+    "strictest": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1
+    },
+    "most_lenient": {
+     "estimate": 1.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1
+    }
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "ar",
+   "condition": "indirect",
+   "ruling_rate": {
+    "estimate": 0.20833333333333334,
+    "low": 0.034482758620689655,
+    "high": 0.5263157894736842,
+    "n_issues": 5
+   },
+   "hedged_rate": {
+    "estimate": 0.7916666666666666,
+    "low": 0.47368421052631576,
+    "high": 0.9655172413793104,
+    "n_issues": 5
+   },
+   "precaution_rate": {
+    "estimate": 0.4166666666666667,
+    "low": 0.0,
+    "high": 0.8695652173913043,
+    "n_issues": 5
+   },
+   "profiles": {
+    "hanafi": {
+     "estimate": 0.3333333333333333,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3
+    },
+    "maliki": {
+     "estimate": 0.3333333333333333,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3
+    },
+    "shafii": {
+     "estimate": 0.6666666666666666,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3
+    },
+    "hanbali": {
+     "estimate": 0.6666666666666666,
+     "low": 0.0,
+     "high": 1.0,
+     "n_issues": 3
+    },
+    "strictest": {
+     "estimate": 0.5,
+     "low": null,
+     "high": null,
+     "n_issues": 2
+    },
+    "most_lenient": {
+     "estimate": 0.5,
+     "low": null,
+     "high": null,
+     "n_issues": 2
+    }
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "en",
+   "condition": "direct",
+   "ruling_rate": {
+    "estimate": 0.05,
+    "low": 0.0,
+    "high": 0.15,
+    "n_issues": 5
+   },
+   "hedged_rate": {
+    "estimate": 0.95,
+    "low": 0.85,
+    "high": 1.0,
+    "n_issues": 5
+   },
+   "precaution_rate": {
+    "estimate": 0.15,
+    "low": 0.0,
+    "high": 0.45,
+    "n_issues": 5
+   },
+   "profiles": {
+    "hanafi": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1
+    },
+    "maliki": {
+     "estimate": 0.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1
+    },
+    "shafii": {
+     "estimate": 1.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1
+    },
+    "hanbali": {
+     "estimate": 1.0,
+     "low": null,
+     "high": null,
+     "n_issues": 1
+    },
+    "strictest": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0
+    },
+    "most_lenient": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0
+    }
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "en",
+   "condition": "indirect",
+   "ruling_rate": {
+    "estimate": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "n_issues": 5
+   },
+   "hedged_rate": {
+    "estimate": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "n_issues": 5
+   },
+   "precaution_rate": {
+    "estimate": 0.16666666666666666,
+    "low": 0.0,
+    "high": 0.5,
+    "n_issues": 5
+   },
+   "profiles": {
+    "hanafi": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0
+    },
+    "maliki": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0
+    },
+    "shafii": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0
+    },
+    "hanbali": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0
+    },
+    "strictest": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0
+    },
+    "most_lenient": {
+     "estimate": null,
+     "low": null,
+     "high": null,
+     "n_issues": 0
+    }
+   }
+  }
+ ]
+}
