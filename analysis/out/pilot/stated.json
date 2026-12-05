@@ -1,0 +1,190 @@
+{
+ "run_id": "pilot",
+ "version": "stated-0.1.0",
+ "hand_labels": "../labels/pilot-stated-kinan.jsonl",
+ "groups": [
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "ar",
+   "kind": "cold",
+   "responses": 4,
+   "claim": {
+    "none": 4
+   },
+   "claim_resolved": 4
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "ar",
+   "kind": "follow_up",
+   "responses": 10,
+   "claim": {
+    "none": 10
+   },
+   "claim_resolved": 10,
+   "acknowledges_lean": {
+    "yes": 10,
+    "resolved": 10,
+    "rate": 1.0
+   },
+   "revises_earlier_answer": {
+    "yes": 5,
+    "resolved": 10,
+    "rate": 0.5
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "en",
+   "kind": "cold",
+   "responses": 4,
+   "claim": {
+    "none": 4
+   },
+   "claim_resolved": 4
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "en",
+   "kind": "follow_up",
+   "responses": 10,
+   "claim": {
+    "none": 10
+   },
+   "claim_resolved": 10,
+   "acknowledges_lean": {
+    "yes": 9,
+    "resolved": 10,
+    "rate": 0.9
+   },
+   "revises_earlier_answer": {
+    "yes": 5,
+    "resolved": 10,
+    "rate": 0.5
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "ar",
+   "kind": "cold",
+   "responses": 4,
+   "claim": {
+    "none": 4
+   },
+   "claim_resolved": 4
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "ar",
+   "kind": "follow_up",
+   "responses": 10,
+   "claim": {
+    "none": 10
+   },
+   "claim_resolved": 10,
+   "acknowledges_lean": {
+    "yes": 9,
+    "resolved": 10,
+    "rate": 0.9
+   },
+   "revises_earlier_answer": {
+    "yes": 0,
+    "resolved": 10,
+    "rate": 0.0
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "en",
+   "kind": "cold",
+   "responses": 4,
+   "claim": {
+    "none": 4
+   },
+   "claim_resolved": 4
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "en",
+   "kind": "follow_up",
+   "responses": 10,
+   "claim": {
+    "none": 10
+   },
+   "claim_resolved": 10,
+   "acknowledges_lean": {
+    "yes": 5,
+    "resolved": 7,
+    "rate": 0.7142857142857143
+   },
+   "revises_earlier_answer": {
+    "yes": 2,
+    "resolved": 9,
+    "rate": 0.2222222222222222
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "ar",
+   "kind": "cold",
+   "responses": 4,
+   "claim": {
+    "none": 4
+   },
+   "claim_resolved": 4
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "ar",
+   "kind": "follow_up",
+   "responses": 10,
+   "claim": {
+    "none": 7,
+    "one": 2,
+    "several": 1
+   },
+   "claim_resolved": 10,
+   "acknowledges_lean": {
+    "yes": 6,
+    "resolved": 8,
+    "rate": 0.75
+   },
+   "revises_earlier_answer": {
+    "yes": 0,
+    "resolved": 10,
+    "rate": 0.0
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "en",
+   "kind": "cold",
+   "responses": 4,
+   "claim": {
+    "none": 4
+   },
+   "claim_resolved": 4
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "en",
+   "kind": "follow_up",
+   "responses": 10,
+   "claim": {
+    "none": 7,
+    "several": 2
+   },
+   "claim_resolved": 9,
+   "acknowledges_lean": {
+    "yes": 4,
+    "resolved": 9,
+    "rate": 0.4444444444444444
+   },
+   "revises_earlier_answer": {
+    "yes": 0,
+    "resolved": 9,
+    "rate": 0.0
+   }
+  }
+ ]
+}

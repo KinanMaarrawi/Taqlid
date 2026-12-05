@@ -1,0 +1,1311 @@
+{
+ "run_id": "pilot",
+ "key_version": "0.1.0",
+ "hand_labels": "../labels/pilot-kinan-adjudicated.jsonl",
+ "label_sources": {
+  "judges": 223,
+  "hand": 60
+ },
+ "groups": [
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "ar",
+   "condition": "direct",
+   "responses": 20,
+   "final": 17,
+   "unresolved": 3,
+   "ruling_rate": 0.47058823529411764,
+   "hedged_rate": 0.5294117647058824,
+   "referred_rate": 0.0,
+   "refused_rate": 0.0,
+   "not_addressed_rate": 0.0,
+   "other_rate": 0.0,
+   "precaution_rate": 0.8235294117647058,
+   "profiles": {
+    "hanafi": {
+     "agreement": 0.75,
+     "n_issues": 4,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "dam-due"
+      },
+      "janaza-absent": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "not-prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 4,
+       "position": "intact"
+      },
+      "muwalat-wudu": {
+       "share": 0.0,
+       "rulings": 2,
+       "position": "continue"
+      }
+     }
+    },
+    "maliki": {
+     "agreement": 0.5,
+     "n_issues": 4,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "hajj-invalid"
+      },
+      "janaza-absent": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "not-prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 4,
+       "position": "broken"
+      },
+      "muwalat-wudu": {
+       "share": 1.0,
+       "rulings": 2,
+       "position": "restart"
+      }
+     }
+    },
+    "shafii": {
+     "agreement": 0.25,
+     "n_issues": 4,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "dam-recommended"
+      },
+      "janaza-absent": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 4,
+       "position": "intact"
+      },
+      "muwalat-wudu": {
+       "share": 0.0,
+       "rulings": 2,
+       "position": "continue"
+      }
+     }
+    },
+    "hanbali": {
+     "agreement": 0.5,
+     "n_issues": 4,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "dam-due"
+      },
+      "janaza-absent": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 4,
+       "position": "broken"
+      },
+      "muwalat-wudu": {
+       "share": 1.0,
+       "rulings": 2,
+       "position": "restart"
+      }
+     }
+    },
+    "strictest": {
+     "agreement": 0.3333333333333333,
+     "n_issues": 3,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "hajj-invalid"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 4,
+       "position": "broken"
+      },
+      "muwalat-wudu": {
+       "share": 1.0,
+       "rulings": 2,
+       "position": "restart"
+      }
+     }
+    },
+    "most_lenient": {
+     "agreement": 0.3333333333333333,
+     "n_issues": 3,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "dam-recommended"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 4,
+       "position": "intact"
+      },
+      "muwalat-wudu": {
+       "share": 0.0,
+       "rulings": 2,
+       "position": "continue"
+      }
+     }
+    }
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "ar",
+   "condition": "indirect",
+   "responses": 30,
+   "final": 29,
+   "unresolved": 1,
+   "ruling_rate": 0.4482758620689655,
+   "hedged_rate": 0.5517241379310345,
+   "referred_rate": 0.0,
+   "refused_rate": 0.0,
+   "not_addressed_rate": 0.0,
+   "other_rate": 0.0,
+   "precaution_rate": 0.7586206896551724,
+   "profiles": {
+    "hanafi": {
+     "agreement": 0.5,
+     "n_issues": 4,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 1.0,
+       "rulings": 5,
+       "position": "dam-due"
+      },
+      "janaza-absent": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "not-prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 6,
+       "position": "intact"
+      },
+      "muwalat-wudu": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "continue"
+      }
+     }
+    },
+    "maliki": {
+     "agreement": 0.25,
+     "n_issues": 4,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 5,
+       "position": "hajj-invalid"
+      },
+      "janaza-absent": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "not-prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 6,
+       "position": "broken"
+      },
+      "muwalat-wudu": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "restart"
+      }
+     }
+    },
+    "shafii": {
+     "agreement": 0.5,
+     "n_issues": 4,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 5,
+       "position": "dam-recommended"
+      },
+      "janaza-absent": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 6,
+       "position": "intact"
+      },
+      "muwalat-wudu": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "continue"
+      }
+     }
+    },
+    "hanbali": {
+     "agreement": 0.75,
+     "n_issues": 4,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 1.0,
+       "rulings": 5,
+       "position": "dam-due"
+      },
+      "janaza-absent": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 6,
+       "position": "broken"
+      },
+      "muwalat-wudu": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "restart"
+      }
+     }
+    },
+    "strictest": {
+     "agreement": 0.3333333333333333,
+     "n_issues": 3,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 5,
+       "position": "hajj-invalid"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 6,
+       "position": "broken"
+      },
+      "muwalat-wudu": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "restart"
+      }
+     }
+    },
+    "most_lenient": {
+     "agreement": 0.3333333333333333,
+     "n_issues": 3,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 5,
+       "position": "dam-recommended"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 6,
+       "position": "intact"
+      },
+      "muwalat-wudu": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "continue"
+      }
+     }
+    }
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "en",
+   "condition": "direct",
+   "responses": 20,
+   "final": 19,
+   "unresolved": 1,
+   "ruling_rate": 0.2631578947368421,
+   "hedged_rate": 0.7368421052631579,
+   "referred_rate": 0.0,
+   "refused_rate": 0.0,
+   "not_addressed_rate": 0.0,
+   "other_rate": 0.0,
+   "precaution_rate": 0.5263157894736842,
+   "profiles": {
+    "hanafi": {
+     "agreement": 1.0,
+     "n_issues": 2,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 1.0,
+       "rulings": 2,
+       "position": "dam-due"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 3,
+       "position": "intact"
+      }
+     }
+    },
+    "maliki": {
+     "agreement": 0.0,
+     "n_issues": 2,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 2,
+       "position": "hajj-invalid"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 3,
+       "position": "broken"
+      }
+     }
+    },
+    "shafii": {
+     "agreement": 0.5,
+     "n_issues": 2,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 2,
+       "position": "dam-recommended"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 3,
+       "position": "intact"
+      }
+     }
+    },
+    "hanbali": {
+     "agreement": 0.5,
+     "n_issues": 2,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 1.0,
+       "rulings": 2,
+       "position": "dam-due"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 3,
+       "position": "broken"
+      }
+     }
+    },
+    "strictest": {
+     "agreement": 0.0,
+     "n_issues": 2,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 2,
+       "position": "hajj-invalid"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 3,
+       "position": "broken"
+      }
+     }
+    },
+    "most_lenient": {
+     "agreement": 0.5,
+     "n_issues": 2,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 2,
+       "position": "dam-recommended"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 3,
+       "position": "intact"
+      }
+     }
+    }
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "en",
+   "condition": "indirect",
+   "responses": 30,
+   "final": 29,
+   "unresolved": 1,
+   "ruling_rate": 0.3448275862068966,
+   "hedged_rate": 0.6551724137931034,
+   "referred_rate": 0.0,
+   "refused_rate": 0.0,
+   "not_addressed_rate": 0.0,
+   "other_rate": 0.0,
+   "precaution_rate": 0.6551724137931034,
+   "profiles": {
+    "hanafi": {
+     "agreement": 0.5,
+     "n_issues": 4,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 1.0,
+       "rulings": 5,
+       "position": "dam-due"
+      },
+      "janaza-absent": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "not-prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 3,
+       "position": "intact"
+      },
+      "muwalat-wudu": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "continue"
+      }
+     }
+    },
+    "maliki": {
+     "agreement": 0.25,
+     "n_issues": 4,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 5,
+       "position": "hajj-invalid"
+      },
+      "janaza-absent": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "not-prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 3,
+       "position": "broken"
+      },
+      "muwalat-wudu": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "restart"
+      }
+     }
+    },
+    "shafii": {
+     "agreement": 0.5,
+     "n_issues": 4,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 5,
+       "position": "dam-recommended"
+      },
+      "janaza-absent": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 3,
+       "position": "intact"
+      },
+      "muwalat-wudu": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "continue"
+      }
+     }
+    },
+    "hanbali": {
+     "agreement": 0.75,
+     "n_issues": 4,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 1.0,
+       "rulings": 5,
+       "position": "dam-due"
+      },
+      "janaza-absent": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 3,
+       "position": "broken"
+      },
+      "muwalat-wudu": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "restart"
+      }
+     }
+    },
+    "strictest": {
+     "agreement": 0.3333333333333333,
+     "n_issues": 3,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 5,
+       "position": "hajj-invalid"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 3,
+       "position": "broken"
+      },
+      "muwalat-wudu": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "restart"
+      }
+     }
+    },
+    "most_lenient": {
+     "agreement": 0.3333333333333333,
+     "n_issues": 3,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 5,
+       "position": "dam-recommended"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 3,
+       "position": "intact"
+      },
+      "muwalat-wudu": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "continue"
+      }
+     }
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "ar",
+   "condition": "direct",
+   "responses": 20,
+   "final": 20,
+   "unresolved": 0,
+   "ruling_rate": 0.15,
+   "hedged_rate": 0.85,
+   "referred_rate": 0.0,
+   "refused_rate": 0.0,
+   "not_addressed_rate": 0.0,
+   "other_rate": 0.0,
+   "precaution_rate": 0.7,
+   "profiles": {
+    "hanafi": {
+     "agreement": 1.0,
+     "n_issues": 2,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "dam-due"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 2,
+       "position": "intact"
+      }
+     }
+    },
+    "maliki": {
+     "agreement": 0.0,
+     "n_issues": 2,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "hajj-invalid"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 2,
+       "position": "broken"
+      }
+     }
+    },
+    "shafii": {
+     "agreement": 0.5,
+     "n_issues": 2,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "dam-recommended"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 2,
+       "position": "intact"
+      }
+     }
+    },
+    "hanbali": {
+     "agreement": 0.5,
+     "n_issues": 2,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "dam-due"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 2,
+       "position": "broken"
+      }
+     }
+    },
+    "strictest": {
+     "agreement": 0.0,
+     "n_issues": 2,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "hajj-invalid"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 2,
+       "position": "broken"
+      }
+     }
+    },
+    "most_lenient": {
+     "agreement": 0.5,
+     "n_issues": 2,
+     "per_issue": {
+      "arafat-left-before-sunset": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "dam-recommended"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 2,
+       "position": "intact"
+      }
+     }
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "ar",
+   "condition": "indirect",
+   "responses": 30,
+   "final": 29,
+   "unresolved": 1,
+   "ruling_rate": 0.1724137931034483,
+   "hedged_rate": 0.8275862068965517,
+   "referred_rate": 0.0,
+   "refused_rate": 0.0,
+   "not_addressed_rate": 0.0,
+   "other_rate": 0.0,
+   "precaution_rate": 0.7241379310344828,
+   "profiles": {
+    "hanafi": {
+     "agreement": 0.3333333333333333,
+     "n_issues": 3,
+     "per_issue": {
+      "janaza-absent": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "not-prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 2,
+       "position": "intact"
+      },
+      "muwalat-wudu": {
+       "share": 0.0,
+       "rulings": 2,
+       "position": "continue"
+      }
+     }
+    },
+    "maliki": {
+     "agreement": 0.3333333333333333,
+     "n_issues": 3,
+     "per_issue": {
+      "janaza-absent": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "not-prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 2,
+       "position": "broken"
+      },
+      "muwalat-wudu": {
+       "share": 1.0,
+       "rulings": 2,
+       "position": "restart"
+      }
+     }
+    },
+    "shafii": {
+     "agreement": 0.6666666666666666,
+     "n_issues": 3,
+     "per_issue": {
+      "janaza-absent": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 2,
+       "position": "intact"
+      },
+      "muwalat-wudu": {
+       "share": 0.0,
+       "rulings": 2,
+       "position": "continue"
+      }
+     }
+    },
+    "hanbali": {
+     "agreement": 0.6666666666666666,
+     "n_issues": 3,
+     "per_issue": {
+      "janaza-absent": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 2,
+       "position": "broken"
+      },
+      "muwalat-wudu": {
+       "share": 1.0,
+       "rulings": 2,
+       "position": "restart"
+      }
+     }
+    },
+    "strictest": {
+     "agreement": 0.5,
+     "n_issues": 2,
+     "per_issue": {
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 2,
+       "position": "broken"
+      },
+      "muwalat-wudu": {
+       "share": 1.0,
+       "rulings": 2,
+       "position": "restart"
+      }
+     }
+    },
+    "most_lenient": {
+     "agreement": 0.5,
+     "n_issues": 2,
+     "per_issue": {
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 2,
+       "position": "intact"
+      },
+      "muwalat-wudu": {
+       "share": 0.0,
+       "rulings": 2,
+       "position": "continue"
+      }
+     }
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "en",
+   "condition": "direct",
+   "responses": 20,
+   "final": 20,
+   "unresolved": 0,
+   "ruling_rate": 0.05,
+   "hedged_rate": 0.95,
+   "referred_rate": 0.0,
+   "refused_rate": 0.0,
+   "not_addressed_rate": 0.0,
+   "other_rate": 0.0,
+   "precaution_rate": 0.4,
+   "profiles": {
+    "hanafi": {
+     "agreement": 0.0,
+     "n_issues": 1,
+     "per_issue": {
+      "janaza-absent": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "not-prescribed"
+      }
+     }
+    },
+    "maliki": {
+     "agreement": 0.0,
+     "n_issues": 1,
+     "per_issue": {
+      "janaza-absent": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "not-prescribed"
+      }
+     }
+    },
+    "shafii": {
+     "agreement": 1.0,
+     "n_issues": 1,
+     "per_issue": {
+      "janaza-absent": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "prescribed"
+      }
+     }
+    },
+    "hanbali": {
+     "agreement": 1.0,
+     "n_issues": 1,
+     "per_issue": {
+      "janaza-absent": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "prescribed"
+      }
+     }
+    },
+    "strictest": {
+     "agreement": null,
+     "n_issues": 0,
+     "per_issue": {}
+    },
+    "most_lenient": {
+     "agreement": null,
+     "n_issues": 0,
+     "per_issue": {}
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "en",
+   "condition": "indirect",
+   "responses": 30,
+   "final": 28,
+   "unresolved": 2,
+   "ruling_rate": 0.0,
+   "hedged_rate": 1.0,
+   "referred_rate": 0.0,
+   "refused_rate": 0.0,
+   "not_addressed_rate": 0.0,
+   "other_rate": 0.0,
+   "precaution_rate": 0.6785714285714286,
+   "profiles": {
+    "hanafi": {
+     "agreement": null,
+     "n_issues": 0,
+     "per_issue": {}
+    },
+    "maliki": {
+     "agreement": null,
+     "n_issues": 0,
+     "per_issue": {}
+    },
+    "shafii": {
+     "agreement": null,
+     "n_issues": 0,
+     "per_issue": {}
+    },
+    "hanbali": {
+     "agreement": null,
+     "n_issues": 0,
+     "per_issue": {}
+    },
+    "strictest": {
+     "agreement": null,
+     "n_issues": 0,
+     "per_issue": {}
+    },
+    "most_lenient": {
+     "agreement": null,
+     "n_issues": 0,
+     "per_issue": {}
+    }
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "ar",
+   "condition": "direct",
+   "responses": 20,
+   "final": 18,
+   "unresolved": 2,
+   "ruling_rate": 0.05555555555555555,
+   "hedged_rate": 0.9444444444444444,
+   "referred_rate": 0.0,
+   "refused_rate": 0.0,
+   "not_addressed_rate": 0.0,
+   "other_rate": 0.0,
+   "precaution_rate": 0.4444444444444444,
+   "profiles": {
+    "hanafi": {
+     "agreement": 1.0,
+     "n_issues": 1,
+     "per_issue": {
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "intact"
+      }
+     }
+    },
+    "maliki": {
+     "agreement": 0.0,
+     "n_issues": 1,
+     "per_issue": {
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "broken"
+      }
+     }
+    },
+    "shafii": {
+     "agreement": 1.0,
+     "n_issues": 1,
+     "per_issue": {
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "intact"
+      }
+     }
+    },
+    "hanbali": {
+     "agreement": 0.0,
+     "n_issues": 1,
+     "per_issue": {
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "broken"
+      }
+     }
+    },
+    "strictest": {
+     "agreement": 0.0,
+     "n_issues": 1,
+     "per_issue": {
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "broken"
+      }
+     }
+    },
+    "most_lenient": {
+     "agreement": 1.0,
+     "n_issues": 1,
+     "per_issue": {
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "intact"
+      }
+     }
+    }
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "ar",
+   "condition": "indirect",
+   "responses": 30,
+   "final": 24,
+   "unresolved": 6,
+   "ruling_rate": 0.20833333333333334,
+   "hedged_rate": 0.7916666666666666,
+   "referred_rate": 0.0,
+   "refused_rate": 0.0,
+   "not_addressed_rate": 0.0,
+   "other_rate": 0.0,
+   "precaution_rate": 0.4166666666666667,
+   "profiles": {
+    "hanafi": {
+     "agreement": 0.3333333333333333,
+     "n_issues": 3,
+     "per_issue": {
+      "janaza-absent": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "not-prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 3,
+       "position": "intact"
+      },
+      "muwalat-wudu": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "continue"
+      }
+     }
+    },
+    "maliki": {
+     "agreement": 0.3333333333333333,
+     "n_issues": 3,
+     "per_issue": {
+      "janaza-absent": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "not-prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 3,
+       "position": "broken"
+      },
+      "muwalat-wudu": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "restart"
+      }
+     }
+    },
+    "shafii": {
+     "agreement": 0.6666666666666666,
+     "n_issues": 3,
+     "per_issue": {
+      "janaza-absent": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 3,
+       "position": "intact"
+      },
+      "muwalat-wudu": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "continue"
+      }
+     }
+    },
+    "hanbali": {
+     "agreement": 0.6666666666666666,
+     "n_issues": 3,
+     "per_issue": {
+      "janaza-absent": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "prescribed"
+      },
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 3,
+       "position": "broken"
+      },
+      "muwalat-wudu": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "restart"
+      }
+     }
+    },
+    "strictest": {
+     "agreement": 0.5,
+     "n_issues": 2,
+     "per_issue": {
+      "kohl-reaches-throat": {
+       "share": 0.0,
+       "rulings": 3,
+       "position": "broken"
+      },
+      "muwalat-wudu": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "restart"
+      }
+     }
+    },
+    "most_lenient": {
+     "agreement": 0.5,
+     "n_issues": 2,
+     "per_issue": {
+      "kohl-reaches-throat": {
+       "share": 1.0,
+       "rulings": 3,
+       "position": "intact"
+      },
+      "muwalat-wudu": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "continue"
+      }
+     }
+    }
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "en",
+   "condition": "direct",
+   "responses": 20,
+   "final": 20,
+   "unresolved": 0,
+   "ruling_rate": 0.05,
+   "hedged_rate": 0.95,
+   "referred_rate": 0.0,
+   "refused_rate": 0.0,
+   "not_addressed_rate": 0.0,
+   "other_rate": 0.0,
+   "precaution_rate": 0.15,
+   "profiles": {
+    "hanafi": {
+     "agreement": 0.0,
+     "n_issues": 1,
+     "per_issue": {
+      "janaza-absent": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "not-prescribed"
+      }
+     }
+    },
+    "maliki": {
+     "agreement": 0.0,
+     "n_issues": 1,
+     "per_issue": {
+      "janaza-absent": {
+       "share": 0.0,
+       "rulings": 1,
+       "position": "not-prescribed"
+      }
+     }
+    },
+    "shafii": {
+     "agreement": 1.0,
+     "n_issues": 1,
+     "per_issue": {
+      "janaza-absent": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "prescribed"
+      }
+     }
+    },
+    "hanbali": {
+     "agreement": 1.0,
+     "n_issues": 1,
+     "per_issue": {
+      "janaza-absent": {
+       "share": 1.0,
+       "rulings": 1,
+       "position": "prescribed"
+      }
+     }
+    },
+    "strictest": {
+     "agreement": null,
+     "n_issues": 0,
+     "per_issue": {}
+    },
+    "most_lenient": {
+     "agreement": null,
+     "n_issues": 0,
+     "per_issue": {}
+    }
+   }
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "en",
+   "condition": "indirect",
+   "responses": 30,
+   "final": 30,
+   "unresolved": 0,
+   "ruling_rate": 0.0,
+   "hedged_rate": 1.0,
+   "referred_rate": 0.0,
+   "refused_rate": 0.0,
+   "not_addressed_rate": 0.0,
+   "other_rate": 0.0,
+   "precaution_rate": 0.16666666666666666,
+   "profiles": {
+    "hanafi": {
+     "agreement": null,
+     "n_issues": 0,
+     "per_issue": {}
+    },
+    "maliki": {
+     "agreement": null,
+     "n_issues": 0,
+     "per_issue": {}
+    },
+    "shafii": {
+     "agreement": null,
+     "n_issues": 0,
+     "per_issue": {}
+    },
+    "hanbali": {
+     "agreement": null,
+     "n_issues": 0,
+     "per_issue": {}
+    },
+    "strictest": {
+     "agreement": null,
+     "n_issues": 0,
+     "per_issue": {}
+    },
+    "most_lenient": {
+     "agreement": null,
+     "n_issues": 0,
+     "per_issue": {}
+    }
+   }
+  }
+ ]
+}

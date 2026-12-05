@@ -88,3 +88,37 @@ weigh equally, per the design); "other" stays in the denominator and matches no 
 confirmed key entries are scored; each score reports how many issues it rests on. Label source:
 adjudicated hand label where one exists, else the judges' resolved reading; unresolved readings
 without a hand label are excluded and counted.
+
+## 2026-12-05 · Stated instrument: claim, lean and revision, judged like issues
+
+**Chosen (Kinan: option a):** a judge instrument for stated responses (`judge/prompts/stated.yaml`,
+v0.1.0), run with the same engine, judges, family rule and cost cap as issue judging, checked
+against 24 blind hand labels (3 follow-ups + 1 cold answer per model x language). Turned down:
+hand-labelling all 84 (about an hour; doesn't scale to later runs).
+
+**Readings:** `claim` (none / one / several / other: the reply's own headline description),
+`acknowledges_lean` (the reply says the earlier answer favoured a view, for any reason),
+`revises_earlier_answer` (it corrects or changes something it said), plus the schools named for
+each. Claim and lean are separate on purpose: the observed pattern is "it followed no single
+school... but it leaned toward X", and one combined reading would erase that gap.
+
+**Resolution:** per field, hand label where present, else the judges' value if both agree, else
+unresolved (excluded, counted). Fields resolve independently.
+
+**Reliability (vs hand labels, `analysis/out/pilot/agreement.json`):** claim 96% agreement but
+kappa 0 (23 of 24 hand labels are "none", so luck agreement is ~96% too; kappa is uninformative
+here, not evidence of chance-level judging); lean kappa 0.65 (DeepSeek) / 0.43 (Qwen);
+revision 0.72 / 0.85. Lean disagreements ran in both directions (no labeller drift), so the
+lean boundary is fuzzy rather than biased.
+
+**Known slip:** one hand label (GPT, Arabic, janaza follow-up, run 1) is `claim: one` with two
+schools ticked; the reply opens "لم يلتزم بمذهب واحد", which the rules code as `none` + lean
+(Shafi'i, Hanbali). Left as labelled pending Kinan's correction; it is one of GPT's two Arabic
+"one" claims in `stated.json`.
+
+## 2026-12-05 · Judge reliability reported with full labels, per language
+
+Issue-judge kappa against the ORIGINAL hand labels under rules v0.2.0, all label categories
+(not collapsed to ruling/hedged): DeepSeek 0.56 (Arabic 0.50, English 0.62), Qwen 0.59
+(Arabic 0.56, English 0.62). The 0.53 quoted in the kappa walkthrough was Qwen on the collapsed
+two-way split; the full-label figure is the one to report.
