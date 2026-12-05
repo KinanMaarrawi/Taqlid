@@ -8,3 +8,4 @@ __pycache__/
 .venv/
 dist/
 site/.astro/
+labels/sheets/
