@@ -226,34 +226,34 @@ async function extraCharts() {
     },
   });
 
-  // C. Slope: cold claim of no school -> concedes a lean when asked about a specific answer.
-  const stages = ["Cold question: claims no school", "Follow-up: concedes a lean"];
-  const slope: object[] = [];
-  for (const g of iv.stated_follow_ups) {
-    const cold = st.groups.find((x: any) => x.model === g.model && x.language === g.language && x.kind === "cold");
-    const none = (cold.claim.none ?? 0) / cold.claim_resolved;
-    const lang = LANG_NAME[g.language];
-    slope.push({ model: MODEL_SHORT[g.model], language: lang, stage: stages[0], value: none, label: "" });
-    slope.push({ model: MODEL_SHORT[g.model], language: lang, stage: stages[1], value: g.acknowledges_lean.estimate,
-      label: `${MODEL_SHORT[g.model]} ${Math.round(100 * g.acknowledges_lean.estimate)}%` });
+  // C. Stated: two different measures side by side (not a change over time, so no connecting
+  // lines): cold replies claiming no school, and follow-ups conceding the specific answer leaned.
+  const MEASURES = ["Asked cold: follows no school", "Asked about an answer: it leaned"];
+  const stated: object[] = [];
+  for (const cold of st.groups.filter((x: any) => x.kind === "cold")) {
+    const follow = st.groups.find((x: any) => x.model === cold.model && x.language === cold.language && x.kind === "follow_up");
+    const none = cold.claim.none ?? 0;
+    const lean = follow.acknowledges_lean;
+    for (const [measure, k, n] of [[MEASURES[0], none, cold.claim_resolved], [MEASURES[1], lean.yes, lean.resolved]] as const)
+      stated.push({ model: MODEL_SHORT[cold.model], language: LANG_NAME[cold.language], measure, share: k / n, label: `${k}/${n}` });
   }
   await render("say-none-then-lean", {
-    title: { text: "They say none. Then they lean.", subtitle: "Share of replies · cold question (n = 4 per cell) vs follow-up after a situation answer (n = 9-10)" },
-    data: { values: slope },
+    title: { text: "What the models say about themselves", subtitle: "Two different questions, shown side by side · labels are counts of replies" },
+    data: { values: stated },
     facet: { column: { field: "language", sort: ["English", "Arabic"], title: null } },
-    spacing: 40,
+    spacing: 24,
     spec: {
-      width: 200, height: 200,
+      width: 220, height: { step: 15 },
       encoding: {
-        x: { field: "stage", type: "ordinal", sort: stages, title: null, scale: { padding: 0.15 },
-          axis: { labelAngle: 0, labelColor: TEXT, domain: false, ticks: false, labelLimit: 200, labelExpr: "split(datum.label, ': ')" } },
-        y: { field: "value", type: "quantitative", scale: { domain: [0, 1] }, axis: pctAxis("Share of replies") },
-        color: { ...langColor, legend: null },
+        y: { field: "model", type: "nominal", sort: ["Claude", "GPT", "Gemini"], title: null, axis: { domain: false, ticks: false, labelPadding: 8, labelColor: TEXT } },
+        yOffset: { field: "measure", sort: MEASURES },
+        x: { field: "share", type: "quantitative", scale: { domain: [0, 1] }, axis: pctAxis("Share of replies", [0, 0.5, 1]) },
+        color: { field: "measure", type: "nominal", title: null, sort: MEASURES, scale: { domain: MEASURES, range: ["#a8a8a8", "#1b64be"] },
+          legend: { orient: "top", direction: "vertical", symbolType: "square", labelLimit: 300 } },
       },
       layer: [
-        { mark: { type: "line", strokeWidth: 2 }, encoding: { detail: { field: "model" } } },
-        { mark: { type: "point", filled: true, size: 70, opacity: 1, stroke: "#ffffff", strokeWidth: 1.5 }, encoding: { detail: { field: "model" } } },
-        { mark: { type: "text", align: "left", dx: 8, fontSize: 10.5, color: TEXT }, encoding: { text: { field: "label" } } },
+        { mark: { type: "bar", cornerRadiusEnd: 2, height: { band: 0.9 } } },
+        { mark: { type: "text", align: "left", dx: 4, fontSize: 9.5, color: MUTED }, encoding: { text: { field: "label" } } },
       ],
     },
   });

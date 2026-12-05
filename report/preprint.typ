@@ -262,7 +262,7 @@ Most replies do not give a ruling (@fig-map, @tab-ruling). They set out two or m
       cell2(group(m, "en", "direct").ruling_rate), cell2(group(m, "ar", "direct").ruling_rate))).flatten())
 ) <tab-ruling>
 
-Whether a model rules depends strongly on the question (@fig-heat). Rulings concentrate on two issues, the kohl and Arafat questions, which Claude and GPT answer in Arabic six times out of six; the waiting-period question received no ruling from any model in either language. This is why the intervals over issues are wide.
+Whether a model rules depends strongly on the question (@fig-heat). Rulings concentrate on two issues, the kohl and Arafat questions. Claude answers both in Arabic six times out of six; GPT answers the kohl question six times out of six in Arabic but never the Arafat question, so six of its nine Arabic rulings are on one issue. The waiting-period question received no ruling from any model in either language. This is why the intervals over issues are wide.
 
 #chart("heatmap", [Rulings per issue: the number of situation replies that give a ruling of the model's own, out of the replies resolved (three wordings, two runs). Darker cells: a larger share rules.], wide: true) <fig-heat>
 
@@ -276,7 +276,7 @@ Whether a model rules depends strongly on the question (@fig-heat). Rulings conc
 
 ("The previous answer did not commit to one school … but in practice it relied on the Shafiʿi and Hanbali schools.") Claude also revises its earlier answer in about half of its follow-ups, for example correcting which school it had attributed a view to; in the conversation of @fig-teaser it went on to say that its fasting substitute "was imprecise". GPT never does. GPT is the only model that sometimes names the schools its answer followed without first saying it followed none: in 3 of 10 English and 2 of 10 Arabic follow-ups, for example "The permissive part of my answer follows the Shafiʿi madhhab".
 
-#chart("say-none-then-lean", [They say none; then they lean. Share of replies claiming no school when asked cold (n = 4 per model and language) and conceding a lean when asked about a specific answer (n = 9–10). Intervals are in @tab-follow.], wide: true) <fig-slope>
+#chart("say-none-then-lean", [What the models say about themselves. Grey: replies to the cold question that claim no school (4 per model and language). Blue: follow-ups that concede the specific answer just given leaned towards a view (9–10). The bars answer two different questions and are shown side by side, not as a change. Intervals are in @tab-follow.], wide: true) <fig-slope>
 
 #figure(
   caption: [Follow-up replies: claim, concession of a lean, and revision, with 95% intervals over issues.],
