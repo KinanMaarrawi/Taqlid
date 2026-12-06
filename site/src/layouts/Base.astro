@@ -1,0 +1,32 @@
+---
+import "../styles/forum.css";
+import "../styles/retro.css";
+import { LANGS, STRINGS, home } from "../i18n";
+import type { Lang } from "../lib/game";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = STRINGS[lang];
+const base = import.meta.env.BASE_URL;
+const url = (l: Lang) => new URL(home(l, base), Astro.site).href;
+---
+<!DOCTYPE html>
+<html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} class="crt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{s.title}</title>
+<meta name="description" content={s.description}>
+<link rel="canonical" href={url(lang)}>
+{LANGS.map((l) => <link rel="alternate" hreflang={l} href={url(l)}>)}
+<link rel="alternate" hreflang="x-default" href={url("en")}>
+<link rel="icon" href={`${base.replace(/\/?$/, "/")}favicon.svg`} type="image/svg+xml">
+<meta property="og:title" content={s.title}>
+<meta property="og:description" content={s.description}>
+<meta property="og:url" content={url(lang)}>
+<meta property="og:locale" content={lang === "ar" ? "ar_AR" : "en_GB"}>
+</head>
+<body>
+<slot />
+</body>
+</html>

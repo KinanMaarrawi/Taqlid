@@ -1,0 +1,13 @@
+# Netlify site for Taqlid. In the Netlify UI set the base directory to "site".
+# The pages live under /taqlid/ (see astro.config.mjs), so the bare domain redirects there.
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22.22.2"
+
+[[redirects]]
+  from = "/"
+  to = "/taqlid/"
+  status = 302

@@ -1,0 +1,85 @@
+---
+/* The whole page: board banner, the game thread, findings and links. Static text is rendered here;
+   src/scripts/game.ts fills in the rounds. */
+import { STRINGS, home } from "../i18n";
+import type { Lang } from "../lib/game";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = STRINGS[lang];
+const other: Lang = lang === "en" ? "ar" : "en";
+const base = import.meta.env.BASE_URL;
+const data = `${base.replace(/\/?$/, "/")}data/rounds.json`;
+// JSON inside <script> must not contain "</": escape "<" so a string can't close the tag.
+const gameStrings = JSON.stringify(s.game).replace(/</g, "\\u003c");
+---
+<div class="board">
+  <header class="banner gloss">
+    <div class="logo">{s.mark}<small>{s.tag}</small></div>
+    <nav>
+      <a class="btn" href="#findings">{s.skip}</a>
+      <button class="btn snd" id="snd" type="button" aria-pressed="true" data-nosfx hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M1 5h3l4-3v12l-4-3H1z" fill="currentColor"/><path class="wave" d="M10 5.5q2 2.5 0 5M12 3.5q4 4.5 0 9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        <span id="sndl">{s.sndOn}</span>
+      </button>
+      <a class="btn" href={home(other, base)} hreflang={other} lang={other}>{s.other}</a>
+    </nav>
+  </header>
+  <div class="welcome" id="welcome">{s.welcome}</div>
+
+  <main>
+    <section id="game" aria-labelledby="t" data-lang={lang} data-rounds={data}>
+      <p class="crumbs">{s.mark} › {s.forum} › <strong id="t">{s.thread}</strong></p>
+      <div class="nav">
+        <div class="pages" id="pages" aria-label={s.rounds}></div>
+        <div class="score" id="score" aria-live="polite"></div>
+      </div>
+
+      <article class="post">
+        <div class="phead gloss"><b>{s.thread}</b><span>#1</span></div>
+        <div class="prow">
+          <div class="who"><div class="av op" aria-hidden="true">{s.opav}</div><div class="name">{s.opname}</div><div class="rank">{s.oprank}</div><div class="stat" id="opstat"></div></div>
+          <div class="msg"><p class="q" id="q">{s.game.loading}</p></div>
+        </div>
+      </article>
+
+      <div id="replies"></div>
+
+      <div class="actions">
+        <button class="btn big" id="check" type="button" disabled hidden>{s.check}</button>
+        <button class="btn big" id="next" type="button" hidden>{s.next}</button>
+        <button class="btn" id="show" type="button" hidden>{s.show}</button>
+      </div>
+      <p class="result" id="result" aria-live="polite"></p>
+      <div class="online"><h3>{s.online}</h3><p><b id="me">{s.game.grank}</b></p></div>
+      <script type="application/json" id="game-strings" set:html={gameStrings}></script>
+    </section>
+
+    <section class="cat" id="findings" aria-labelledby="f">
+      <h2 class="gloss" id="f">{s.fh}</h2>
+      <table class="list">
+        <thead><tr><th>{s.c1}</th><th>{s.c2}</th></tr></thead>
+        <tbody>
+          {s.findings.map(([n, text]) => <tr><td class="fig">{n}</td><td>{text}</td></tr>)}
+        </tbody>
+      </table>
+      <p class="note">{s.scope}</p>
+    </section>
+
+    <section class="cat" aria-labelledby="l">
+      <h2 class="gloss" id="l">{s.lh}</h2>
+      <table class="list">
+        <tbody>
+          {s.links.map(([name, blurb, href]) => <tr><td><a href={href}>{name}</a><br><span>{blurb}</span></td></tr>)}
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="foot"><span>{s.upd}</span></footer>
+</div>
+
+<script>
+  import "../scripts/retro";
+  import "../scripts/game";
+</script>
