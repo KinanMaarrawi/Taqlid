@@ -205,3 +205,16 @@ the model that concedes least, had the steepest drop.
   "building the key is the bottleneck" (not true once the library existed).
 - *Counts beside rates:* the ruling table shows share (k/n) and states "no ruling on any issue"
   instead of a [0–0] interval; the follow-up table shows counts only.
+
+## 2026-12-06 · Paper pass 2 (deep-research gaps)
+
+**Chosen (Kinan):**
+- *Judge error shown as bounds.* The adjudication changed 11 of 60 hand labels, all ruling → hedged, with the judges' labels visible. The paper reports the panel's misses against both label sets (12/23 original, 1/12 adjudicated) and drops "ruling rates are, if anything, too low". Turned down: adjudicated labels as the single reference (the re-check only ever moved towards the judges).
+- *Intervals:* bootstrap over issues kept for figures, with a caveat (runs narrow with 5 issues; issues not sampled) and a t-interval table. Turned down: switching every interval to t (mostly 0–70%+, uninformative); caveat only.
+- *Title:* "Taqlid: Do Large Language Models Follow a Madhab? A Pilot Audit of Stated and Revealed Behaviour on Practical Fiqh Questions".
+- *Release:* the repo URL is in the paper now (the repo goes public before posting); providers not notified, since the paper claims no defect.
+- *Byline* date only; *voice* sparing "I"; *Appendix B* one issue in full plus a repo link.
+
+**Defaults applied (no objection needed):** Arafat 2–1–1 corrections; model identifiers and unknown temperature stated; audit design named; AI-assistance note names Claude and the overlap with an audited provider; ethics/risks/funding/licences; no-refusal finding reported; hard-coded numbers computed; FaithfulBench, Mittal, Blandfort & Pawar, Hesterberg, Miller, Chen et al., Raji & Buolamwini, Casper et al. cited.
+
+**Deferred:** Fig. 2 stacked bars; data statement; Epistemic Framing Tilt (unverified metadata); labeller background (needs Kinan); Pitman (1937).
