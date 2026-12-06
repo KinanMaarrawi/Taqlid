@@ -131,7 +131,7 @@ const ar: Strings = {
   lh: "للاستزادة",
   links: [
     ["البحث", "المنهج والأرقام والتحفظات، للباحثين.", "https://github.com/KinanMaarrawi/Taqlid/blob/main/report/out/taqlid-preprint.pdf"],
-    ["الشيفرة", "كل رد وكل قراءة وكل سكربت، للمبرمجين.", "https://github.com/KinanMaarrawi/Taqlid"],
+    ["الكود", "كل رد وكل قراءة وكل سكربت، للمبرمجين.", "https://github.com/KinanMaarrawi/Taqlid"],
     ["كنان المعراوي", "من صنع هذا، وماذا يبني أيضًا.", "https://kinan.maarrawi.com/ar/"],
   ],
   upd: "آخر تحديث: ٦ ديسمبر ٢٠٢٦.",
