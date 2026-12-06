@@ -24,7 +24,7 @@ pnpm typecheck
 
 1. New Netlify site from this repo, base directory `site` (build settings come from `netlify.toml`).
    It then serves `<name>.netlify.app/taqlid/`.
-2. In the portfolio's `netlify.toml` (~/PersonalWebsiteMK3), above any catch-all `/*` rule:
+2. In the portfolio site's `netlify.toml`, above any catch-all `/*` rule:
 
 ```toml
 [[redirects]]
