@@ -25,7 +25,7 @@ runs/<run-id>/    manifest.json, responses.jsonl, judgments.jsonl
 labels/           hand labels + labelling guide
 analysis/         Python: scoring, bootstrap, kappa, charts -> results.json + SVGs
 report/           Typst source; pulls SVGs from analysis
-site/             Astro static site; reads results.json only
+site/             Astro static site; reads derived JSON only (public/data/rounds.json, results.json later)
 ```
 
 ## Stack
