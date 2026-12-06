@@ -87,7 +87,8 @@
 
 // ---------------------------------------------------------------- page and type (ACL-like)
 #let serif = ("Nimbus Roman", "Liberation Serif")
-#set document(title: "Taqlid: Do Large Language Models Follow a Madhab? A Pilot Audit", author: "Kinan Maarrawi")
+// A fixed date keeps rebuilds byte-identical; change it when a new version of the paper is released.
+#set document(title: "Taqlid: Do Large Language Models Follow a Madhab? A Pilot Audit", author: "Kinan Maarrawi", date: datetime(year: 2026, month: 12, day: 6))
 #set page(paper: "a4", margin: (x: 1.9cm, top: 2.3cm, bottom: 2.4cm), columns: 2, numbering: "1")
 #set columns(gutter: 0.65cm)
 #set text(font: serif, size: 10.5pt, lang: "en")
