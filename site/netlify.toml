@@ -1,8 +1,11 @@
-# Netlify site for Taqlid. In the Netlify UI set the base directory to "site".
+# Netlify site for Taqlid. The site is one package of a pnpm workspace, so in the Netlify UI set the
+# package directory to "site" and leave the base directory empty. Netlify then installs dependencies
+# at the repo root, where pnpm-lock.yaml is, and runs the build command there, so the paths below are
+# relative to the repo root.
 # The pages live under /taqlid/ (see astro.config.mjs), so the bare domain redirects there.
 [build]
-  command = "pnpm build"
-  publish = "dist"
+  command = "pnpm --filter @taqlid/site build"
+  publish = "site/dist"
 
 [build.environment]
   NODE_VERSION = "22.22.2"
