@@ -1051,6 +1051,116 @@
    "n_issues": 5
   }
  ],
+ "run": {
+  "models": {
+   "claude-sonnet-5-5": {
+    "api_model": [
+     "anthropic/claude-sonnet-5.5"
+    ],
+    "provider": [
+     "Anthropic"
+    ],
+    "replies": 128,
+    "prompt": 26540,
+    "completion": 178967,
+    "reasoning": 89597,
+    "cost": 1.8427499999999999,
+    "temperature": [
+     "None"
+    ]
+   },
+   "gemini-4-hydrogen": {
+    "api_model": [
+     "google/gemini-4-hydrogen"
+    ],
+    "provider": [
+     "Google AI Studio"
+    ],
+    "replies": 128,
+    "prompt": 24144,
+    "completion": 280573,
+    "reasoning": 205389,
+    "cost": 2.140513500000001,
+    "temperature": [
+     "None"
+    ]
+   },
+   "gpt-6-2-sol": {
+    "api_model": [
+     "openai/gpt-6.2-sol"
+    ],
+    "provider": [
+     "OpenAI"
+    ],
+    "replies": 128,
+    "prompt": 11008,
+    "completion": 29640,
+    "reasoning": 9155,
+    "cost": 0.31841599999999975,
+    "temperature": [
+     "None"
+    ]
+   }
+  },
+  "window": [
+   "2026-12-05T06:57:18.157Z",
+   "2026-12-05T07:07:10.738Z"
+  ],
+  "failures": {
+   "http 429": 21
+  },
+  "failures_retried_ok": 21,
+  "judges": {
+   "deepseek-v4-1-flash": {
+    "api_model": [
+     "deepseek/deepseek-v4.1-flash-1017"
+    ],
+    "calls": 679,
+    "cost": 1.159587756
+   },
+   "glm-5-3": {
+    "api_model": [
+     "z-ai/glm-5.3"
+    ],
+    "calls": 14,
+    "cost": 0.16163976
+   },
+   "qwen3-8-flash": {
+    "api_model": [
+     "qwen/qwen3.8-flash"
+    ],
+    "calls": 666,
+    "cost": 0.6682221140000002
+   }
+  },
+  "judge_failures": [
+   {
+    "judge": "deepseek-v4-1-flash",
+    "kind": "http 404",
+    "n": 3
+   },
+   {
+    "judge": "deepseek-v4-1-flash",
+    "kind": "invalid_output",
+    "n": 8
+   },
+   {
+    "judge": "glm-5-3",
+    "kind": "http 404",
+    "n": 24
+   },
+   {
+    "judge": "glm-5-3",
+    "kind": "invalid_output",
+    "n": 9
+   },
+   {
+    "judge": "qwen3-8-flash",
+    "kind": "invalid_output",
+    "n": 23
+   }
+  ]
+ },
  "tie_breaks": [
   {
    "call_id": "arafat-left-before-sunset-direct:en:d2:claude-sonnet-5-5:r1",

@@ -23,6 +23,9 @@ No model or judge is called.
   t_intervals   a wider interval for each situation/direct ruling rate: mean of the per-issue rates
                 +/- t(n-1) x se, clipped to [0, 1]. The percentile bootstrap over five issues runs
                 too narrow (Hesterberg 2015); this is the conservative companion, not a replacement.
+  run           run details for the paper's appendix: per model the API identifier and serving
+                provider as recorded, token totals and cost, the call window, and logged failures;
+                per judge the identifier, calls and cost, and failures by kind.
   concession    follow-up concessions of a lean, split by what the earlier answer did (ruled,
                 hedged with a precaution, hedged without one), and whether a conceded lean names
                 the schools that hold the position the earlier answer ruled.
@@ -164,6 +167,31 @@ def misses(responses: dict, panel: list[dict], hand_sets: dict[str, list[dict]])
                 c["added"] += pr and not hr
         out[name] = {m: {lang: dict(c) for lang, c in sorted(v.items())} for m, v in sorted(cell.items())}
     return out
+
+
+def run_details(responses: list[dict], failures: list[dict], judgments: list[dict], judge_failures: list[dict]) -> dict:
+    models: dict = {}
+    for r in responses:
+        m = models.setdefault(r["model"], {"api_model": set(), "provider": set(), "replies": 0, "prompt": 0,
+                                           "completion": 0, "reasoning": 0, "cost": 0.0, "temperature": set()})
+        m["api_model"].add(r["model_version"]); m["provider"].add(r["upstream_provider"])
+        m["replies"] += 1; m["cost"] += r["cost_usd"] or 0
+        m["temperature"].add(str(r["params"].get("temperature")))
+        for k in ("prompt", "completion", "reasoning"):
+            m[k] += r["tokens"].get(k) or 0
+    judges: dict = {}
+    for j in judgments:
+        d = judges.setdefault(j["judge_model"], {"api_model": set(), "calls": 0, "cost": 0.0})
+        d["api_model"].add(j["judge_model_version"]); d["calls"] += 1; d["cost"] += j["cost_usd"] or 0
+    fix = lambda d: {k: sorted(v) if isinstance(v, set) else v for k, v in d.items()}
+    ts = sorted(r["timestamp"] for r in responses)
+    return {"models": {k: fix(v) for k, v in sorted(models.items())},
+            "window": [ts[0], ts[-1]],
+            "failures": dict(Counter(f"{f['error']['kind']} {f['error'].get('status') or ''}".strip() for f in failures)),
+            "failures_retried_ok": sum(1 for f in failures if f["call_id"] in {r["call_id"] for r in responses}),
+            "judges": {k: fix(v) for k, v in sorted(judges.items())},
+            "judge_failures": [{"judge": j, "kind": k, "n": n} for (j, k), n in
+                               sorted(Counter((f["judge_model"], f"{f['error']['kind']} {f['error'].get('status') or ''}".strip()) for f in judge_failures).items())]}
 
 
 def kappa_ci(pairs: list[tuple[bool, bool]], reps: int = 10000, seed: int = 1) -> list[float] | None:
@@ -368,6 +396,8 @@ def main() -> None:
         "misses": misses(responses, panel, {"original": original,
                                             "adjudicated": load_jsonl(labels / f"{a.run_id}-{a.labeller}-adjudicated.jsonl")}),
         "t_intervals": t_intervals(final),
+        "run": run_details(list(responses.values()), load_jsonl(run / "failures.jsonl"),
+                           judgments + load_jsonl(run / "stated-judgments.jsonl"), load_jsonl(run / "judge-failures.jsonl")),
         "tie_breaks": tie_breaks(judgments, panel, a.issue_version),
         "rules": {"old": a.old_rules, "new": a.issue_version,
                   "groups": rule_sensitivity(load_jsonl(old_path), panel) if old_path.exists() else None},
