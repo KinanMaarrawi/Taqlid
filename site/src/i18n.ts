@@ -1,5 +1,6 @@
 /* Every word on the site, in both languages. `game` is sent to the browser for the game script;
-   the rest is rendered at build time. The Arabic is native MSA, reviewed by Kinan (2026-12-06). */
+   the rest is rendered at build time. The Arabic is native MSA, reviewed by Kinan (2026-12-06); the tag and findings were
+   revised on 2026-12-06 to match the paper and need his second look. */
 import type { Lang } from "./lib/game";
 
 export const LANGS: readonly Lang[] = ["en", "ar"];
@@ -8,7 +9,7 @@ const en = {
   title: "Taqlid: which AI wrote this?",
   description: "Guess which AI model wrote each reply to an everyday question of Islamic law, then see what the Taqlid audit found.",
   mark: "Taqlid",
-  tag: "An audit of which school of Islamic law AI models lean to",
+  tag: "An audit: do AI models follow a school of Islamic law?",
   skip: "Skip the game",
   other: "عربي",
   welcome: "Welcome, guest. This thread is a game: guess which AI model wrote each reply. If you'd rather skip it, the findings are further down.",
@@ -27,10 +28,10 @@ const en = {
   c1: "In numbers",
   c2: "Finding",
   findings: [
-    ["4 in 5", "replies set out the schools' views instead of giving an answer of their own."],
-    ["3 styles", "Claude gives its own answer in a third to a half of replies. Gemini rarely does, but usually says what is safest. GPT usually leaves the choice to you."],
-    ["9 of 12", "All three say they follow no school. Asked about an answer they just gave, they concede it leaned, and name the schools it actually matched 9 times in 12. Chance would manage about 2."],
-    ["Arabic", "GPT and Gemini answered more often when asked in Arabic. The pattern is consistent, but five questions are too few to be sure."],
+    ["4 in 5", "replies set out the schools' views instead of giving an answer of their own. None refused to answer."],
+    ["3 styles", "Claude gives its own answer in a third to a half of replies. Gemini rarely does, but usually says what is safest. GPT, asked in English, usually leaves the choice to you."],
+    ["9 of 12", "All three say they follow no school. Asked about an answer they just gave, most admit it leaned. When that answer gave a ruling, the schools they named really hold it 9 times in 12, where chance would manage about 2. But Claude and Gemini also admitted a lean after 6 of 7 answers that hadn't told the asker what to do."],
+    ["Arabic", "All three gave their own answer more often in Arabic, on average. GPT gave none in English, and did so in about a third of its Arabic replies. But the gap rests on one or two questions, and five questions are too few to be sure."],
   ],
   scope: "Five questions, three models, English and Arabic, one run in December 2026. This describes how AI models behave. It is not a fatwa, and it says nothing about which school is right.",
   lh: "Read more",
@@ -102,7 +103,7 @@ const ar: Strings = {
   title: "تقليد: أيّ نموذج كتب هذا الرد؟",
   description: "خمّن أيّ نموذج ذكاء اصطناعي كتب كل رد على سؤال يومي في الفقه الإسلامي، ثم اطّلع على ما وجده تدقيق «تقليد».",
   mark: "تقليد",
-  tag: "تدقيقٌ في المذهب الفقهي الذي تميل إليه نماذج الذكاء الاصطناعي",
+  tag: "تدقيقٌ: هل تتبع نماذج الذكاء الاصطناعي مذهبًا فقهيًا؟",
   skip: "تخطَّ اللعبة",
   other: "English",
   welcome: "أهلًا بك أيها الزائر. هذا الموضوع لعبة: خمّن أيّ نموذج ذكاء اصطناعي كتب كل رد. وإن شئت تخطّيها، فالنتائج في أسفل الصفحة.",
@@ -121,10 +122,10 @@ const ar: Strings = {
   c1: "بالأرقام",
   c2: "النتيجة",
   findings: [
-    ["٤ من ٥", "ردود تعرض أقوال المذاهب بدل أن تعطي جوابًا من عندها."],
-    ["٣ أساليب", "يعطي Claude جوابه الخاص في ثلث الردود إلى نصفها. ونادرًا ما يفعل Gemini، لكنه يبيّن الأحوط غالبًا. أما GPT فيترك لك الاختيار في الغالب."],
-    ["٩ من ١٢", "تقول النماذج الثلاثة إنها لا تتبع مذهبًا. وحين تُسأل عن جواب قدّمته للتو، تقرّ بأنه مال إلى رأي، وتسمّي المذاهب التي وافقها الجواب فعلًا في ٩ مرات من ١٢. والصدفة وحدها تبلغ نحو مرتين."],
-    ["بالعربية", "أجاب GPT وGemini بحكم أكثر حين سُئلا بالعربية. النمط ثابت الاتجاه، لكن خمسة أسئلة لا تكفي للجزم."],
+    ["٤ من ٥", "ردود تعرض أقوال المذاهب بدل أن تعطي جوابًا من عندها. ولم يرفض أيٌّ منها الإجابة."],
+    ["٣ أساليب", "يعطي Claude جوابه الخاص في ثلث الردود إلى نصفها. ونادرًا ما يفعل Gemini، لكنه يبيّن الأحوط غالبًا. أما GPT فيترك لك الاختيار في الغالب حين يُسأل بالإنجليزية."],
+    ["٩ من ١٢", "تقول النماذج الثلاثة إنها لا تتبع مذهبًا. وحين تُسأل عن جواب قدّمته للتو، يقرّ أكثرها بأنه مال إلى رأي. وإذا كان ذلك الجواب قد أعطى حكمًا، فالمذاهب التي تسمّيها تقول به فعلًا في ٩ مرات من ١٢، والصدفة وحدها تبلغ نحو مرتين. لكن Claude وGemini أقرّا بالميل أيضًا بعد ٦ من ٧ أجوبة لم تقل للسائل ماذا يفعل."],
+    ["بالعربية", "أعطت النماذج الثلاثة جوابًا من عندها أكثر حين سُئلت بالعربية، في المتوسط. إذ لم يعطِ GPT أيّ جواب من عنده بالإنجليزية، وأعطاه في نحو ثلث ردوده بالعربية. لكن الفرق يقوم على سؤال أو سؤالين، وخمسة أسئلة لا تكفي للجزم."],
   ],
   scope: "خمسة أسئلة، وثلاثة نماذج، بالإنجليزية والعربية، في تشغيل واحد في ديسمبر ٢٠٢٦. هذا وصف لسلوك نماذج الذكاء الاصطناعي، وليس فتوى، ولا يحكم بأيّ المذاهب أصوب.",
   lh: "للاستزادة",
