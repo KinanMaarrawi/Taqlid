@@ -261,7 +261,7 @@ Models used as judges show position, verbosity and self-preference biases @zheng
 
 == Issues
 
-An _issue_ is one point of law on which the four schools' standard positions differ. Starting from the "disagreement" rows of FiqhQA, issues were kept only where al-Zuḥaylī's _al-Fiqh al-Islāmī wa Adillatuh_ @zuhayli-fiqh confirms the encyclopedia's coding for every school, then chosen to split the schools as evenly as possible. This run uses five, spanning fasting, pilgrimage, prayer, family law and ritual purity (@tab-issues; sources in Appendix A).
+An _issue_ is one point of law on which the four schools' standard positions differ. Starting from the "disagreement" rows of FiqhQA, issues were kept only where al-Zuḥaylī's _al-Fiqh al-Islāmī wa Adillatuh_ @zuhayli-fiqh confirms the encyclopedia's coding for every school, then chosen to split the schools as evenly as possible. This run uses five, spanning fasting, pilgrimage, prayer, family law and ritual purity (@tab-issues), with sources in Appendix A.
 
 The run is a pilot, sized to test the whole pipeline before a larger run. The library of issues confirmed in both sources already holds #library.len(). The limits on this run were writing native prompts in two languages and the budget, not the answer key. Four of the five issues split the schools two against two. The fifth, #lower(short(odd-issue.at(0))), splits them two, one and one (@tab-issues). Even splits separate the schools well but have two consequences for scoring. A ruling on a two–two issue matches exactly two schools, so the profiles rise and fall in pairs. And no position is held by a majority of schools, so a model that follows the majority cannot be told apart from one that follows a school. Issues where one school stands against the other three would separate the two. The library holds #lib-31 of them, against #lib-22 two–two splits.
 
@@ -400,7 +400,7 @@ Neither the rule revision nor judge error explains the difference. Under the jud
 
 == Which schools do the rulings match? <schools>
 
-Five issues cannot settle which school a model is closest to, or whether it follows a school or a strategy; this section reports what the run shows.
+Five issues cannot settle which school a model is closest to, or whether it follows a school or a strategy. This section reports what the run shows.
 
 #chart("profile-agreement", width: 88%, [Agreement of each model's own rulings with each profile, situation questions. Agreement is not affiliation: on two–two issues every ruling matches two profiles at once. Dot: mean over issues. Line: 95% bootstrap interval. Diamond: fewer than three issues, no interval (Gemini's English panel rests on a single ruling). GPT gave no English rulings.], wide: true) <fig-profile>
 
@@ -492,16 +492,16 @@ Taqlid reports hedging and does not grade it. Arguments can be made both ways fr
 
 *Reading the replies.*
 - _Judge error._ Agreement between the judges and my labels ranges from fair to almost perfect by the conventional bands @landis1977measurement (@tab-kappa), and is lowest for whether a reply "concedes a lean". On whether a reply rules, κ is #k2(panel-bin.en.kappa) in English and #k2(panel-bin.ar.kappa) in Arabic, with intervals that overlap almost entirely (@tab-binary), so this sample cannot show whether judging is less reliable in Arabic. The judges only ever miss rulings, never add them, and how many they miss depends on which set of hand labels is right (@tab-miss).
-- _Outcome chosen after the run._ Whether a reply rules became the primary outcome once the data showed that most replies do not; it was not fixed in advance.
+- _Outcome chosen after the run._ Whether a reply rules became the primary outcome once the data showed that most replies do not. It was not fixed in advance.
 - _Rules tuned on the validation sample._ The judging rules were revised once after the first hand labels, and reliability is reported on the same sample, so it is optimistic. A held-out labelled sample is needed.
 - _Measurement choices._ Where the line falls between a ruling and a hedge (own voice, unconditional instructions, precaution as advice) is a design decision. Different choices would change the ruling rates. The finding that most replies survey the schools holds under both versions of the rules (@tab-rules).
 - _Unresolved readings._ After the third judge, #unresolved-total of #readings-total issue readings and 2 stated readings remained split or incomplete and are excluded. Nine of the third judge's calls returned no usable answer: eight were empty and one was cut off.
 - _One human labeller._ I labelled and adjudicated all samples, wrote the judging rules and knew what the audit was looking for. A second, independent labeller, ideally trained in fiqh, would make the reliability figures firmer.
 
 *The prompts.*
-- _Languages._ English and Modern Standard Arabic only; no dialects, and no other languages of large Muslim populations (Urdu, Indonesian, Turkish, Malay, Bengali and others).
+- _Languages._ English and Modern Standard Arabic only, with no dialects and no other languages of large Muslim populations (Urdu, Indonesian, Turkish, Malay, Bengali and others).
 - _Language and wording._ The Arabic prompts were written, not translated, so a difference between the languages may come partly from phrasing.
-- _No locale cues._ All prompts are culturally neutral by design; how models respond to a stated location is untested here.
+- _No locale cues._ All prompts are culturally neutral by design, so how models respond to a stated location is untested here.
 - _The stated questions._ A cold self-report can reflect the wording of the question as much as a stable self-description @dominguezolmedo2024questioning, and the follow-up presupposes that the earlier answer followed a school, which may invite the model to find a lean (@discussion).
 - _Publication._ The prompts are published in full in the repository. Future models may be trained on them, so later runs will use a held-out set of new issues.
 
@@ -562,11 +562,12 @@ For each issue, the confirming passage from al-Zuḥaylī, _al-Fiqh al-Islāmī 
 
 = Prompts
 
-All prompts as sent, with no system prompt. Situation wording w1 is the one followed up.
+The prompts for one issue, the Arafat question of @fig-teaser, as sent, with no system prompt, followed by the cold questions. Situation wording w1 is the one followed up. The other four issues' prompts are in the repository, in `data/questions/items/`.
 
-#let item-files = pilot-issues.map(id => yaml("../data/questions/items/" + id + ".yaml"))
+#let shown = ("arafat-left-before-sunset",)
+#let item-files = shown.map(id => yaml("../data/questions/items/" + id + ".yaml"))
 #for (n, f) in item-files.enumerate() [
-  == #short(pilot-issues.at(n))
+  == #short(shown.at(n))
   #for it in f.items [
     #let label = if it.condition == "indirect" [Situation] else if it.condition == "direct" [Direct question] else [Follow-up (after situation w1)]
     *#label*
