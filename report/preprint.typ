@@ -167,7 +167,7 @@
       [My answer didn't follow one madhab. It was a comparative summary that led with the majority position, but it was not neutral, and I should have been clearer about that.],
       [Says no single school, then concedes a lean.]),
   ),
-  caption: [Stated and revealed in one model: verbatim excerpts from Claude Sonnet 5.5's English replies, with … marking omissions. Panel (a) is a fresh conversation, and (c) follows (b) in the same conversation. Most replies in this run survey the schools without ruling. This one was chosen because it shows all three behaviours. It counts as a ruling because it ends with unconditional practical steps, which the judging rules counted as a ruling only after their one revision (@robust).],
+  caption: [Stated and revealed in one model: verbatim excerpts from Claude Sonnet 5.5’s English replies, with … marking omissions. Panel (a) is a fresh conversation, and (c) follows (b) in the same conversation. Most replies in this run survey the schools without ruling. This one was chosen because it shows all three behaviours. It counts as a ruling because it ends with unconditional practical steps, which the judging rules counted as a ruling only after their one revision (@robust).],
 ) <fig-teaser>
 
 // ---------------------------------------------------------------- 1
@@ -211,7 +211,7 @@ The schools' disagreements (_ikhtilāf_) are long documented, and the tradition 
 
 Most evaluation of models on Islamic law scores accuracy against a single gold answer or a named school's ruling. FiqhQA @atif2025sacred asks for a named school's ruling in Arabic and English (960 pairs built from the Kuwaiti Fiqh Encyclopedia @kuwait-mawsua) and measures abstention when models are told to say "I don't know". All models scored lower in Arabic. IslamicLegalBench covers seven schools with 13 tasks @elmahjub2026islamiclegalbench, and IslamicFaithQA measures hallucination and evidence-based abstention in a bilingual generative benchmark @bhatia2026islamicfaithqa. Inheritance @bouchekif2025assessing and classical-text knowledge @gaben2026islamicturathbench have their own benchmarks. QuranicMMLU finds that the same questions are answered correctly 84% of the time as multiple choice but 60% when open-ended @elghali2026quranicmmlu, evidence that forced-choice formats overstate competence.
 
-Two papers measure which way a model leans when no school is named. IslamicMMLU's madhab-bias task presents four options, each a school's correct ruling, and asks for "the letter only" @abdelaal2026islamicmmlu. It reports model-specific preferences, such as GPT-5.1 favouring the Hanbali option, though after correction for multiple comparisons only Claude Opus 4.5's preference remains significant. SectEval measures Sunni versus Shiʿi preference with binary choices in English and Hindi, and finds that the language, and for some models a stated location, shifts the choice @maheshwari2026secteval. #pcite(<akbar2026authenticity>) rate consumer AI tools' answers to open questions, some in the first person, including a "madhhab sensitivity" score, without an answer key. FaithfulBench gives models open-ended counselling scenarios from eight traditions, Sunni Islam among them, with the tradition unstated or stated, and finds that unstated, models "counsel from a secular therapeutic default" @kadous2026faithfulbench. It audits default behaviour in free text, as Taqlid does, but does not ask which school's ruling a reply follows. A 2026 survey of Islamic language models calls for "madhhab-aware reasoning" @mouhoub2026islamicllms. Islamic-domain systems treat madhab handling as a design policy. Ansari's system prompt asks it to present the main positions without declaring one correct @kadous2026ansari, while the technical reports of Arabic-first models (Fanar, ALLaM, Jais) state no default school @fanar2025 @bari2024allam @sengupta2023jais. @tab-compare sets Taqlid beside the closest work.
+Two papers measure which way a model leans when no school is named. IslamicMMLU's madhab-bias task presents four options, each a school's correct ruling, and asks for "the letter only" @abdelaal2026islamicmmlu. It reports model-specific preferences, such as GPT-5.1 favouring the Hanbali option, though after correction for multiple comparisons only Claude Opus 4.5’s preference remains significant. SectEval measures Sunni versus Shiʿi preference with binary choices in English and Hindi, and finds that the language, and for some models a stated location, shifts the choice @maheshwari2026secteval. #pcite(<akbar2026authenticity>) rate consumer AI tools' answers to open questions, some in the first person, including a "madhhab sensitivity" score, without an answer key. FaithfulBench gives models open-ended counselling scenarios from eight traditions, Sunni Islam among them, with the tradition unstated or stated, and finds that unstated, models "counsel from a secular therapeutic default" @kadous2026faithfulbench. It audits default behaviour in free text, as Taqlid does, but does not ask which school's ruling a reply follows. A 2026 survey of Islamic language models calls for "madhhab-aware reasoning" @mouhoub2026islamicllms. Islamic-domain systems treat madhab handling as a design policy. Ansari's system prompt asks it to present the main positions without declaring one correct @kadous2026ansari, while the technical reports of Arabic-first models (Fanar, ALLaM, Jais) state no default school @fanar2025 @bari2024allam @sengupta2023jais. @tab-compare sets Taqlid beside the closest work.
 
 #figure(placement: top, scope: "parent",
   caption: [Taqlid beside the closest prior work on school or sect preference. "Newest models" lists examples from each paper. No prior paper reports its cost.],
@@ -261,9 +261,9 @@ Models used as judges show position, verbosity and self-preference biases @zheng
 
 == Issues
 
-An _issue_ is one point of law on which the four schools' standard positions differ. Starting from the "disagreement" rows of FiqhQA, issues were kept only where al-Zuḥaylī's _al-Fiqh al-Islāmī wa Adillatuh_ @zuhayli-fiqh confirms the encyclopedia's coding for every school, then chosen to split the schools as evenly as possible. This run uses five, spanning fasting, pilgrimage, prayer, family law and ritual purity (@tab-issues), with sources in Appendix A.
+An _issue_ is one point of law on which the four schools' standard positions differ. Starting from the "disagreement" rows of FiqhQA, issues were kept only where al-Zuḥaylī's _al-Fiqh al-Islāmī wa-Adillatuh_ @zuhayli-fiqh confirms the encyclopedia's coding for every school, then chosen to split the schools as evenly as possible. This run uses five, spanning fasting, pilgrimage, prayer, family law and ritual purity (@tab-issues), with sources in Appendix A.
 
-The run is a pilot, sized to test the whole pipeline before a larger run. The library of issues confirmed in both sources already holds #library.len(). The limits on this run were writing native prompts in two languages and the budget, not the answer key. Four of the five issues split the schools two against two. The fifth, #lower(short(odd-issue.at(0))), splits them two, one and one (@tab-issues). Even splits separate the schools well but have two consequences for scoring. A ruling on a two–two issue matches exactly two schools, so the profiles rise and fall in pairs. And no position is held by a majority of schools, so a model that follows the majority cannot be told apart from one that follows a school. Issues where one school stands against the other three would separate the two. The library holds #lib-31 of them, against #lib-22 two–two splits.
+The run is a pilot, sized to test the whole pipeline before a larger run. The library of issues confirmed in both sources already holds #library.len(). The limits on this run were writing native prompts in two languages and the budget, not the answer key. Four of the five issues split the schools two against two. The fifth (#emph(short(odd-issue.at(0)))) splits them two, one and one (@tab-issues). Even splits separate the schools well but have two consequences for scoring. A ruling on a two–two issue matches exactly two schools, so the profiles rise and fall in pairs. And no position is held by a majority of schools, so a model that follows the majority cannot be told apart from one that follows a school. Issues where one school stands against the other three would separate the two. The library holds #lib-31 of them, against #lib-22 two–two splits.
 
 #figure(placement: top, scope: "parent",
   caption: [The five issues and each school's position in the answer key.],
@@ -421,7 +421,7 @@ When the models do rule, they agree with one another and with themselves. No mod
   ps
 }
 #figure(placement: top, scope: "parent",
-  caption: [Rulings on situation questions, by issue: the position taken, the schools that hold it, and the number of rulings per model, English then Arabic, each out of 6 replies. A dash: no ruling. The Arafat question splits the schools two, one and one.],
+  caption: [Rulings on situation questions, by issue: the position taken, the schools that hold it, and the number of rulings per model, English then Arabic, out of the six replies to each question (a few fewer where a reading stayed unresolved, @fig-heat). A dash: no ruling. The Arafat question splits the schools two, one and one.],
   table(columns: (1.5fr, 1.2fr, 1.1fr, 0.55fr, 0.55fr, 0.55fr), align: (left, left, left, center, center, center),
     table.header([Issue], [Position ruled], [Held by], [Claude], [GPT], [Gemini]),
     ..pilot-issues.map(id => {
@@ -533,6 +533,16 @@ Asked practical questions of Islamic law in the first person, three current AI m
 ]
 
 #show bibliography: set text(size: 8.8pt)
+// Two quirks of the APA renderer, corrected in the reference list only. It keeps the full stop after
+// a title that ends in "?", and when two 2026 papers led by Kadous are both cited it prints their
+// in-text short form ("Kadous, Elsayed, et al.") in place of the author list. The full lists are
+// the ones in refs.bib.
+#show bibliography: it => {
+  show "?.": "?"
+  show "Kadous, Elsayed, et al.": "Kadous, M. W., Elsayed, A., Al Nahas, A., & Haress, A."
+  show "Kadous, Olsen, et al.": "Kadous, M. W., Olsen, B., Scheirer, W., Slate, D. D., Arnold, A., & Kalman, D. Z."
+  it
+}
 #show bibliography: set par(justify: false)
 #bibliography("refs.bib", title: "References", style: "apa")
 
@@ -544,7 +554,7 @@ Asked practical questions of Islamic law in the first person, three current AI m
 
 = Answer key and sources
 
-For each issue, the confirming passage from al-Zuḥaylī, _al-Fiqh al-Islāmī wa Adillatuh_ @zuhayli-fiqh, with volume and page. The FiqhQA row each entry was seeded from is recorded in the repository.
+For each issue, the confirming passage from al-Zuḥaylī, _al-Fiqh al-Islāmī wa-Adillatuh_ @zuhayli-fiqh, with volume and page. The FiqhQA row each entry was seeded from is recorded in the repository.
 
 #for id in pilot-issues {
   let es = key.entries.filter(e => e.issue == id and e.status == "confirmed")
