@@ -196,6 +196,45 @@ async function extraCharts() {
     ],
   });
 
+  // A2. What the asker is told to do: one tall segmented bar per model x language, split into a
+  // ruling, a precaution without a ruling, or no instruction (checks.json "instruction"). The three
+  // parts are ordered (strongest instruction first), so they take an ordinal blue ramp, validated
+  // with validate_palette.js --ordinal. The table beside it in the paper carries the counts.
+  const ck = JSON.parse(readFileSync(join(REPO, "analysis/out", RUN, "checks.json"), "utf8"));
+  const TOLD = ["Ruling", "Precaution only", "No instruction"];
+  const TOLD_KEY = ["ruling", "precaution_only", "no_instruction"];
+  const TOLD_FILL = ["#0f4a96", "#257de0", "#84b9f3"];
+  const ROW_ORDER: string[] = [];
+  const told: object[] = [];
+  for (const m of Object.keys(MODEL_NAME)) for (const l of ["en", "ar"]) {
+    const g = ck.instruction.find((x: any) => x.model === m && x.language === l && x.condition === "indirect");
+    const row = `${MODEL_SHORT[m]} · ${l === "en" ? "English" : "Arabic"}`;
+    ROW_ORDER.push(row);
+    TOLD_KEY.forEach((k, i) => {
+      const share = g[k] / g.final;
+      told.push({ row, part: TOLD[i], order: i, share, label: share >= 0.12 ? `${Math.round(100 * share)}%` : "", ink: i === 2 ? TEXT : "#ffffff", n: `${g[k]}/${g.final}` });
+    });
+  }
+  await render("told", {
+    title: { text: "What the asker is told to do", subtitle: "Situation questions · share of replies read" },
+    data: { values: told },
+    width: 250, height: { step: 26 },
+    encoding: {
+      y: { field: "row", type: "nominal", sort: ROW_ORDER, title: null, axis: { domain: false, ticks: false, labelPadding: 6, labelColor: TEXT } },
+      x: { field: "share", type: "quantitative", stack: "normalize", axis: pctAxis("Share of replies", [0, 0.25, 0.5, 0.75, 1]) },
+      order: { field: "order" },
+    },
+    layer: [
+      { mark: { type: "bar", height: 20, cornerRadius: 4, stroke: "#ffffff", strokeWidth: 2 },
+        encoding: { color: { field: "part", type: "nominal", title: null, sort: TOLD, scale: { domain: TOLD, range: TOLD_FILL },
+          legend: { orient: "top", direction: "horizontal", symbolType: "square", labelLimit: 0, columnPadding: 12, offset: 6 } } } },
+      { mark: { type: "text", align: "left", dx: 5, fontSize: 10.5 },
+        encoding: { x: { field: "share", type: "quantitative", stack: "normalize", bandPosition: 0 },
+          text: { field: "label" }, color: { field: "ink", type: "nominal", scale: null } },
+        transform: [] },
+    ],
+  });
+
   // B. Heatmap: share of replies that rule, per issue and model x language (situation questions).
   const cells: object[] = [];
   for (const g of cs.labels_by_issue.filter((g: any) => g.condition === "indirect"))

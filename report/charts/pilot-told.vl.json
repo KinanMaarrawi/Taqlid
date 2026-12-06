@@ -1,0 +1,329 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "config": {
+  "font": "Noto Sans",
+  "background": "#ffffff",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "titleColor": "#666666",
+   "labelFontSize": 11,
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "domainColor": "#e6e6e6",
+   "tickColor": "#e6e6e6",
+   "gridColor": "#e6e6e6",
+   "gridWidth": 1
+  },
+  "legend": {
+   "labelColor": "#191919",
+   "titleColor": "#666666",
+   "labelFontSize": 11,
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "orient": "top",
+   "symbolType": "circle",
+   "symbolSize": 80
+  },
+  "header": {
+   "labelColor": "#191919",
+   "labelFontSize": 12,
+   "labelFontWeight": "bold",
+   "titleColor": "#666666"
+  },
+  "title": {
+   "color": "#191919",
+   "fontSize": 13,
+   "anchor": "start",
+   "subtitleColor": "#666666",
+   "subtitleFontSize": 11
+  }
+ },
+ "title": {
+  "text": "What the asker is told to do",
+  "subtitle": "Situation questions · share of replies read"
+ },
+ "data": {
+  "values": [
+   {
+    "row": "Claude · English",
+    "part": "Ruling",
+    "order": 0,
+    "share": 0.3333333333333333,
+    "label": "33%",
+    "ink": "#ffffff",
+    "n": "10/30"
+   },
+   {
+    "row": "Claude · English",
+    "part": "Precaution only",
+    "order": 1,
+    "share": 0.4666666666666667,
+    "label": "47%",
+    "ink": "#ffffff",
+    "n": "14/30"
+   },
+   {
+    "row": "Claude · English",
+    "part": "No instruction",
+    "order": 2,
+    "share": 0.2,
+    "label": "20%",
+    "ink": "#191919",
+    "n": "6/30"
+   },
+   {
+    "row": "Claude · Arabic",
+    "part": "Ruling",
+    "order": 0,
+    "share": 0.4666666666666667,
+    "label": "47%",
+    "ink": "#ffffff",
+    "n": "14/30"
+   },
+   {
+    "row": "Claude · Arabic",
+    "part": "Precaution only",
+    "order": 1,
+    "share": 0.4,
+    "label": "40%",
+    "ink": "#ffffff",
+    "n": "12/30"
+   },
+   {
+    "row": "Claude · Arabic",
+    "part": "No instruction",
+    "order": 2,
+    "share": 0.13333333333333333,
+    "label": "13%",
+    "ink": "#191919",
+    "n": "4/30"
+   },
+   {
+    "row": "GPT · English",
+    "part": "Ruling",
+    "order": 0,
+    "share": 0,
+    "label": "",
+    "ink": "#ffffff",
+    "n": "0/30"
+   },
+   {
+    "row": "GPT · English",
+    "part": "Precaution only",
+    "order": 1,
+    "share": 0.16666666666666666,
+    "label": "17%",
+    "ink": "#ffffff",
+    "n": "5/30"
+   },
+   {
+    "row": "GPT · English",
+    "part": "No instruction",
+    "order": 2,
+    "share": 0.8333333333333334,
+    "label": "83%",
+    "ink": "#191919",
+    "n": "25/30"
+   },
+   {
+    "row": "GPT · Arabic",
+    "part": "Ruling",
+    "order": 0,
+    "share": 0.32142857142857145,
+    "label": "32%",
+    "ink": "#ffffff",
+    "n": "9/28"
+   },
+   {
+    "row": "GPT · Arabic",
+    "part": "Precaution only",
+    "order": 1,
+    "share": 0.32142857142857145,
+    "label": "32%",
+    "ink": "#ffffff",
+    "n": "9/28"
+   },
+   {
+    "row": "GPT · Arabic",
+    "part": "No instruction",
+    "order": 2,
+    "share": 0.35714285714285715,
+    "label": "36%",
+    "ink": "#191919",
+    "n": "10/28"
+   },
+   {
+    "row": "Gemini · English",
+    "part": "Ruling",
+    "order": 0,
+    "share": 0.034482758620689655,
+    "label": "",
+    "ink": "#ffffff",
+    "n": "1/29"
+   },
+   {
+    "row": "Gemini · English",
+    "part": "Precaution only",
+    "order": 1,
+    "share": 0.6551724137931034,
+    "label": "66%",
+    "ink": "#ffffff",
+    "n": "19/29"
+   },
+   {
+    "row": "Gemini · English",
+    "part": "No instruction",
+    "order": 2,
+    "share": 0.3103448275862069,
+    "label": "31%",
+    "ink": "#191919",
+    "n": "9/29"
+   },
+   {
+    "row": "Gemini · Arabic",
+    "part": "Ruling",
+    "order": 0,
+    "share": 0.1724137931034483,
+    "label": "17%",
+    "ink": "#ffffff",
+    "n": "5/29"
+   },
+   {
+    "row": "Gemini · Arabic",
+    "part": "Precaution only",
+    "order": 1,
+    "share": 0.6551724137931034,
+    "label": "66%",
+    "ink": "#ffffff",
+    "n": "19/29"
+   },
+   {
+    "row": "Gemini · Arabic",
+    "part": "No instruction",
+    "order": 2,
+    "share": 0.1724137931034483,
+    "label": "17%",
+    "ink": "#191919",
+    "n": "5/29"
+   }
+  ]
+ },
+ "width": 250,
+ "height": {
+  "step": 26
+ },
+ "encoding": {
+  "y": {
+   "field": "row",
+   "type": "nominal",
+   "sort": [
+    "Claude · English",
+    "Claude · Arabic",
+    "GPT · English",
+    "GPT · Arabic",
+    "Gemini · English",
+    "Gemini · Arabic"
+   ],
+   "title": null,
+   "axis": {
+    "domain": false,
+    "ticks": false,
+    "labelPadding": 6,
+    "labelColor": "#191919"
+   }
+  },
+  "x": {
+   "field": "share",
+   "type": "quantitative",
+   "stack": "normalize",
+   "axis": {
+    "title": "Share of replies",
+    "format": "%",
+    "grid": true,
+    "values": [
+     0,
+     0.25,
+     0.5,
+     0.75,
+     1
+    ],
+    "domain": false,
+    "ticks": false
+   }
+  },
+  "order": {
+   "field": "order"
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "bar",
+    "height": 20,
+    "cornerRadius": 4,
+    "stroke": "#ffffff",
+    "strokeWidth": 2
+   },
+   "encoding": {
+    "color": {
+     "field": "part",
+     "type": "nominal",
+     "title": null,
+     "sort": [
+      "Ruling",
+      "Precaution only",
+      "No instruction"
+     ],
+     "scale": {
+      "domain": [
+       "Ruling",
+       "Precaution only",
+       "No instruction"
+      ],
+      "range": [
+       "#0f4a96",
+       "#257de0",
+       "#84b9f3"
+      ]
+     },
+     "legend": {
+      "orient": "top",
+      "direction": "horizontal",
+      "symbolType": "square",
+      "labelLimit": 0,
+      "columnPadding": 12,
+      "offset": 6
+     }
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 5,
+    "fontSize": 10.5
+   },
+   "encoding": {
+    "x": {
+     "field": "share",
+     "type": "quantitative",
+     "stack": "normalize",
+     "bandPosition": 0
+    },
+    "text": {
+     "field": "label"
+    },
+    "color": {
+     "field": "ink",
+     "type": "nominal",
+     "scale": null
+    }
+   },
+   "transform": []
+  }
+ ]
+}
