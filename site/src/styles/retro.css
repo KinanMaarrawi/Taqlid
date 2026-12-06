@@ -17,13 +17,16 @@ html.busy,html.busy *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 @supports not selector(::-webkit-scrollbar){html{scrollbar-color:light-dark(#9fb2d6,#4a5873) var(--alt)}}
 
 /* CRT switch-on: the screen starts black with one bright line across the middle, then the black parts
-   up and down at once. Runs on load while <html> has class "crt"; skipped under reduced motion. */
+   up and down at once. Runs on load while <html> has class "crt"; skipped under reduced motion.
+   Each half carries its whole animation, name included. The production CSS minifier rewrites an
+   animation shorthand that has no name to "animation:none", which drops the timing and leaves the
+   screen black (dev mode doesn't minify, so only the built site showed it). */
 @media (prefers-reduced-motion:no-preference){
 html{scrollbar-gutter:stable}
 html.crt-lock{overflow:hidden}
-html.crt::before,html.crt::after{content:"";position:fixed;left:0;right:0;height:50.5vh;background:#000;z-index:2147483647;pointer-events:auto;animation:.5s cubic-bezier(.65,0,.35,1) .32s both}
-html.crt::before{top:0;box-shadow:0 1px 0 #fff,0 2px 14px 3px rgba(185,215,255,.85);animation-name:crt-up}
-html.crt::after{bottom:0;box-shadow:0 -1px 0 #fff,0 -2px 14px 3px rgba(185,215,255,.85);animation-name:crt-down}
+html.crt::before,html.crt::after{content:"";position:fixed;left:0;right:0;height:50.5vh;background:#000;z-index:2147483647;pointer-events:auto}
+html.crt::before{top:0;box-shadow:0 1px 0 #fff,0 2px 14px 3px rgba(185,215,255,.85);animation:crt-up .5s cubic-bezier(.65,0,.35,1) .32s both}
+html.crt::after{bottom:0;box-shadow:0 -1px 0 #fff,0 -2px 14px 3px rgba(185,215,255,.85);animation:crt-down .5s cubic-bezier(.65,0,.35,1) .32s both}
 @keyframes crt-up{from{transform:none}to{transform:translateY(-102%)}}
 @keyframes crt-down{from{transform:none}to{transform:translateY(102%)}}
 }
