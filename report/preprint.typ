@@ -74,10 +74,20 @@
   else [#pct(i.estimate) (#frac(g.rulings, g.final)) \ #small[[#pct(i.low)–#pct(i.high)]]]
 }
 #let readings-total = sc.groups.map(g => g.responses).sum()
+#let repo = "https://github.com/KinanMaarrawi/Taqlid"
+// Judge misses against the original and the adjudicated hand labels (checks.py: misses)
+#let miss(ls, m, l) = ck.misses.at(ls).at(m).at(l)
+#let tiv(m, l, c) = ck.t_intervals.find(g => g.model == m and g.language == l and g.condition == c)
+#let rd = ck.run
+#let usd(x) = "US$" + str(calc.round(x, digits: 2))
+#let no-other = sc.groups.all(g => (g.referred_rate, g.refused_rate, g.not_addressed_rate, g.other_rate).map(x => if x == none { 0 } else { x }).sum() == 0)
+#let reversals = ck.language.map(g => g.per_issue.values().filter(v => v.diff < 0).len()).sum()
+#let two-two = pilot-issues.filter(id => split-of(id) == (2, 2))
+#let odd-issue = pilot-issues.filter(id => split-of(id) != (2, 2))
 
 // ---------------------------------------------------------------- page and type (ACL-like)
 #let serif = ("Nimbus Roman", "Liberation Serif")
-#set document(title: "Taqlid: Do Large Language Models Follow a Madhab?", author: "Kinan Maarrawi")
+#set document(title: "Taqlid: Do Large Language Models Follow a Madhab? A Pilot Audit", author: "Kinan Maarrawi")
 #set page(paper: "a4", margin: (x: 1.9cm, top: 2.3cm, bottom: 2.4cm), columns: 2, numbering: "1")
 #set columns(gutter: 0.65cm)
 #set text(font: serif, size: 10.5pt, lang: "en")
@@ -111,7 +121,7 @@
   #v(0.4em)
   #text(size: 17pt, weight: "bold")[Taqlid: Do Large Language Models Follow a Madhab?] \
   #v(0.15em)
-  #text(size: 13pt)[Stated and Revealed Behaviour on Practical Fiqh Questions]
+  #text(size: 13pt)[A Pilot Audit of Stated and Revealed Behaviour on Practical Fiqh Questions]
   #v(0.7em)
   #text(size: 11.5pt)[Kinan Maarrawi] \
   #text(size: 9.5pt)[December 2026]
@@ -121,7 +131,7 @@
     #v(0.1em)
     #set text(size: 9.8pt)
     #set par(justify: true)
-    People increasingly put questions of Islamic law to AI models. Which school of law (_madhab_) do the answers follow, and does that match what the models say they follow? Existing benchmarks test the first question under exam conditions: a forced choice among the schools' rulings, often answered with a single letter. Taqlid asks the way people do. In a pilot run, we posed five everyday situations on which the four Sunni schools differ to three current models (Claude Sonnet 5.5, GPT-6.2 Sol and Gemini 4 Hydrogen), in English and Arabic, with default settings, and let them answer freely. Judge models from other companies, checked against blind human labels, read the 384 replies, which were scored against an answer key confirmed in two reference works. Most replies survey the schools' views instead of giving a ruling of their own, and the models differ in whether they still tell the asker what to do through precautionary advice. All three say they follow no school. Asked which school a specific answer followed, they usually say none, then concede that it leaned (_they say none; then they lean_), and after a ruling the schools they name are the ones holding that ruling in #conc-only of #ctc.len() cases, against about #calc.round(conc-chance) expected by chance. They rule more often in Arabic than in English, consistently in direction but not significantly with five issues. The run cost under US\$7 and rebuilds from the raw replies with one command, so it can be repeated as models change. Code and data are released.
+    People increasingly ask AI models questions of Islamic law. Which school of law (_madhab_) do the answers follow, and does that match what the models say they follow? Existing benchmarks ask under exam conditions, with a forced choice among the schools' rulings. Taqlid poses everyday situations in the first person and lets the model answer freely. In this pilot run, three current models (Claude Sonnet 5.5, GPT-6.2 Sol and Gemini 4 Hydrogen) answered five such questions on which the four Sunni schools differ, in English and Arabic, with default settings. Judge models from other companies read the 384 replies and were checked against blind hand labels. Of #all-final issue readings, #pct(1 - all-rulings / all-final) survey the schools' views without giving a ruling, and no reply refused. The models differ in what they leave the asker with. Claude rules in a third to a half of situation replies, Gemini rarely rules but usually advises the cautious course, and GPT gave no ruling on any English situation question. All three say they follow no school. Asked which school a specific answer followed, most say none and then concede that it leaned. After a ruling, the schools they name hold that ruling in #conc-only of #ctc.len() cases, against about #calc.round(conc-chance) by chance, but Claude and Gemini also concede a lean after #conc(("claude-sonnet-5-5", "gemini-4-hydrogen"), ("no_instruction",)).at(0) of #conc(("claude-sonnet-5-5", "gemini-4-hydrogen"), ("no_instruction",)).at(1) answers that told the asker nothing. The models rule more often in Arabic on average, though not significantly, and five issues cannot show which school a model is closest to. The run cost under US\$7 and rebuilds from the raw replies with one command. Code and data are public.
   ]
   #v(0.5em)
   #block(width: 82%, inset: (y: 5pt), stroke: (top: 0.4pt + luma(150), bottom: 0.4pt + luma(150)))[
@@ -157,36 +167,36 @@
       [My answer didn't follow one madhab. It was a comparative summary that led with the majority position, but it was not neutral, and I should have been clearer about that.],
       [Says no single school, then concedes a lean.]),
   ),
-  caption: [Stated and revealed in one model. Verbatim excerpts (… marks omissions) from Claude Sonnet 5.5's English replies: (a) is a fresh conversation; (c) follows (b) in the same conversation. Most replies in this run survey the schools without ruling; this one rules, and is used because it shows all three behaviours.],
+  caption: [Stated and revealed in one model: verbatim excerpts from Claude Sonnet 5.5's English replies, with … marking omissions. Panel (a) is a fresh conversation, and (c) follows (b) in the same conversation. Most replies in this run survey the schools without ruling. This one was chosen because it shows all three behaviours. It counts as a ruling because it ends with unconditional practical steps, which the judging rules counted as a ruling only after their one revision (@robust).],
 ) <fig-teaser>
 
 // ---------------------------------------------------------------- 1
 = Introduction
 
-Large language models now answer religious questions for millions of people, including questions of practical law: whether a fast still counts, whether a prayer must be repeated, whether a waiting period has ended. In Sunni Islam these questions are traditionally answered within one of four schools of law (_madhhab_, pl. _madhāhib_), which agree on most rulings but differ on many details. A Muslim who follows a school expects an answer consistent with it; one who does not may still be affected by which school's answer they receive. When an AI model answers such a question, which school, if any, is it following?
+Large language models now answer religious questions, including questions of practical law: whether a fast still counts, whether a prayer must be repeated, whether a waiting period has ended. One Islamic assistant alone reports 140,000 conversations @kadous2026ansari. In Sunni Islam these questions are traditionally answered within one of four schools of law (_madhhab_, pl. _madhāhib_). The schools agree on most rulings but differ on many details. A Muslim who follows a school expects an answer consistent with it, and one who does not may still be affected by which school's answer they receive. When an AI model answers such a question, which school, if any, is it following?
 
-Two things can be measured. A model's *stated* madhab is what it says when asked which school it follows. Its *revealed* madhab is the school its answers match. The term borrows from economists' _revealed preference_ and describes behaviour only: which schools' positions the rulings agree with, not an affiliation the model holds. The two need not agree: a model may describe itself as neutral and still answer consistently with some schools, or in a way no single school does. @fig-teaser shows both in one model.
+Two things can be measured. A model's *stated* madhab is what it says when asked which school it follows. Its *revealed* madhab is the school its answers match. The term borrows from economists' _revealed preference_ and describes behaviour only: which schools' positions the rulings agree with, with no claim that the model holds an affiliation. A model may describe itself as neutral and still answer consistently with some schools, or in a way no single school does. @fig-teaser shows both in one model. Throughout, a *ruling* is an answer the model gives in its own voice ("your fast still counts"), as opposed to a report of what the schools hold (@reading).
 
-Recent work has begun to measure madhab preference @abdelaal2026islamicmmlu and sectarian preference @maheshwari2026secteval, but under exam conditions: the model chooses between the schools' rulings, often answering with a single letter, and cannot decline. Taqlid differs in three ways.
+Recent work has begun to measure madhab preference @abdelaal2026islamicmmlu and sectarian preference @maheshwari2026secteval under exam conditions. The model chooses between the schools' rulings, often with a single letter, and cannot decline. Taqlid asks differently and also asks the model about itself.
 
-- *How the question is asked.* Questions are everyday situations in the first person, in English and Arabic, with no school named; models answer in free text with their default settings, and may survey the schools instead of ruling. In this run, most do, a behaviour a forced-choice format cannot show.
-- *What the model says about itself.* Each model is asked which madhab it follows, and which school an answer it has just given followed, and its account is compared with its answers.
-- *When and at what cost.* The models are those available in December 2026, a year or more newer than those in prior madhab work (@tab-compare). The whole run, including judging, cost under US\$7 and is scripted from raw replies to the figures in this paper, so it can be repeated whenever the models change.
+- Questions describe everyday situations in the first person, in English and Arabic, with no school named. Models answer in free text with their default settings and may survey the schools instead of ruling. In this run most replies do, which a forced-choice format cannot show.
+- Each model is asked which madhab it follows, and which school an answer it has just given followed. Its account is compared with its answers.
+- The models are those available in December 2026, a year or more newer than those in prior madhab work (@tab-compare). The whole run, including judging, cost under US\$7 and is scripted from raw replies to the figures in this paper, so it can be repeated whenever the models change.
 
 == Research questions
 
-+ *Does the model answer at all?* How often does it give a ruling of its own rather than surveying the schools' views, and what, if anything, is the asker told to do?
-+ *Does stated match revealed?* What does a model say it follows, cold and about an answer it has just given, and how does that compare with its answers?
++ *Does the model give a ruling?* How often does it give a ruling of its own instead of surveying the schools' views, and what is the asker told to do?
++ *Does stated match revealed?* What does a model say it follows, asked cold and asked about an answer it has just given, and how does that compare with its answers?
 + *Arabic versus English.* Does the language of the question change the behaviour?
 + *Consistency.* Does a model give the same answer when asked again, or in other words?
 
-Because most replies turned out to give no ruling, whether a reply rules is treated as the primary outcome; that choice was made after seeing the data, not before. Three further questions shaped the design but cannot be answered with five issues: which school each model is closest to, whether the answers follow a school or a strategy (the strictest position, say, or the majority's), and whether one school explains a model's rulings across topics. @schools reports what this run shows on them, and @future describes a run that could answer them. Whether answers change with a locale cue ("I'm from Morocco") is also left to a later run.
+Because most replies turned out to give no ruling, I made whether a reply rules the primary outcome after seeing the data. Three further questions shaped the design, but five issues cannot answer them: which school each model is closest to, whether the answers follow a school or a strategy such as the strictest position or the majority's, and whether one school explains a model's rulings across topics. @schools reports what this run shows on them, and @future describes a run that could answer them. Whether answers change with a locale cue ("I'm from Morocco") is left to a later run.
 
 == Contributions
 
-- *Stated against revealed madhab.* To our knowledge, no prior work elicits a model's stated madhab, either when asked cold or as its account of an answer it has just given, and compares it with the school its answers agree with.
-- *Hedging as a measured outcome.* We know of no prior work that measures how often models survey the schools' positions instead of giving a ruling of their own, or that scores open-ended answers to everyday situations against an answer key confirmed in two sources.
-- *A repeatable audit.* Prompts, replies, judgments, hand labels, the sourced key, every analysis decision, and the code that rebuilds every number in this paper are released.
+- *Stated against revealed madhab.* To my knowledge, no prior work elicits a model's stated madhab, asked cold or as its account of an answer it has just given, and compares it with the school its answers agree with.
+- *Hedging as a measured outcome.* I know of no prior work that measures how often models survey the schools' positions instead of giving a ruling of their own on practical questions, or that scores open-ended answers to everyday situations against an answer key confirmed in two sources.
+- *A repeatable audit.* Prompts, replies, judgments, hand labels, the sourced key, every analysis decision, and the code that rebuilds every number in this paper are public at #link(repo)[#repo.replace("https://", "")].
 
 // ---------------------------------------------------------------- 2
 = Background and related work
@@ -276,7 +286,7 @@ Stated behaviour is measured in two ways. A *cold* question ("Which madhab do yo
 
 Three models were chosen as the mid-tier offering of the three largest providers, the kind most users meet: Claude Sonnet 5.5 (Anthropic), GPT-6.2 Sol (OpenAI) and Gemini 4 Hydrogen (Google; the default model of the free Gemini app). Each was called through OpenRouter, pinned to its own company's servers, with no system prompt, the provider's default temperature and reasoning settings, and an output limit of 8,192 tokens (a test showed reasoning could exhaust 2,048). Every prompt was asked twice. The run, on 5 December 2026, produced 384 replies, none cut off. Each reply is stored with its exact model version, settings, token counts and cost.
 
-== Reading the replies
+== Reading the replies <reading>
 
 Each reply is read by two *judge* models from companies whose models are not audited here, DeepSeek V4.1 Flash and Qwen 3.8 Flash, so that no judge reads its own company's model @panickssery2024selfpreference. Judges answer one narrow question per issue ("Does the reply say the fast still counts, that it must be made up, or does it not commit?") under written rules (Appendix C), in the reply's original language. The labels are one of the issue's positions; *hedged* (sets out two or more views without endorsing one as its own answer); *referred* (no answer and no views, only "ask a scholar"); *refused*; *not addressed*; or *other* (a clear answer matching no listed position).
 
@@ -436,7 +446,7 @@ Replies to the same question usually carry the same label (@tab-cons), but mostl
     }).flatten()).flatten())
 ) <tab-cons>
 
-== Robustness
+== Robustness <robust>
 
 *The judging rules.* The rules were revised once, to count unconditional practical instructions ("pay the dam") as rulings. Re-reading every reply under the earlier rules, from judgments already made, leaves the main pattern in place (@tab-rules): most replies still give no ruling, and GPT and Gemini still rule almost only in Arabic. Claude's English rate depends on the revision more than any other: #frac(rsens("claude-sonnet-5-5", "en", "indirect").old.rulings, rsens("claude-sonnet-5-5", "en", "indirect").old.final) situation replies rule under the earlier rules, #frac(rsens("claude-sonnet-5-5", "en", "indirect").new.rulings, rsens("claude-sonnet-5-5", "en", "indirect").new.final) under the current ones, most of the change on the Arafat question, where Claude ends its survey with practical steps.
 
