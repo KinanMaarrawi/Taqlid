@@ -114,7 +114,7 @@
   #text(size: 13pt)[Stated and Revealed Behaviour on Practical Fiqh Questions]
   #v(0.7em)
   #text(size: 11.5pt)[Kinan Maarrawi] \
-  #text(size: 9.5pt)[Independent · December 2026]
+  #text(size: 9.5pt)[December 2026]
   #v(0.9em)
   #block(width: 82%)[
     #align(center, text(weight: "bold", size: 10.5pt)[Abstract])
