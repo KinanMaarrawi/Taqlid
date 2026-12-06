@@ -1,6 +1,6 @@
 import unittest
 
-from taqlid_analysis.checks import (chance_a_holder, chance_only_holders, concession, confusion, counts, instruction,
+from taqlid_analysis.checks import (misses, t_intervals, chance_a_holder, chance_only_holders, concession, confusion, counts, instruction,
                                     language_effect, matrix, rule_sensitivity, sign_flip, tie_breaks)
 
 
@@ -123,3 +123,28 @@ class Concession(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MissesAndTIntervals(unittest.TestCase):
+    def test_misses_counted_against_each_label_set(self):
+        responses = {"a": {"model": "m", "language": "en"}, "b": {"model": "m", "language": "ar"}}
+        panel = [r("a", "kohl", "hedged"), r("b", "kohl", "intact")]
+        hand = {"original": [{"call_id": "a", "issue": "kohl", "label": "intact"}, {"call_id": "b", "issue": "kohl", "label": "intact"}],
+                "adjudicated": [{"call_id": "a", "issue": "kohl", "label": "hedged"}, {"call_id": "b", "issue": "kohl", "label": "intact"}]}
+        out = misses(responses, panel, hand)
+        self.assertEqual(out["original"]["all"]["all"]["missed"], 1)
+        self.assertEqual(out["original"]["all"]["all"]["hand_rulings"], 2)
+        self.assertEqual(out["adjudicated"]["all"]["all"]["missed"], 0)
+        self.assertEqual(out["adjudicated"]["m"]["en"]["hand_non_rulings"], 1)
+
+    def test_t_interval_is_wider_than_zero_and_clipped(self):
+        rs = [r(f"{i}{k}", i, "intact" if k < h else "hedged") for i, h in (("a", 2), ("b", 0), ("c", 1)) for k in range(2)]
+        g = t_intervals(rs)[0]
+        self.assertAlmostEqual(g["estimate"], 0.5)
+        self.assertEqual(g["low"], 0.0)
+        self.assertGreater(g["high"], 0.9)
+        self.assertEqual(g["n_issues"], 3)
+
+    def test_t_interval_needs_three_issues(self):
+        g = t_intervals([r("x", "a", "intact"), r("y", "b", "hedged")])[0]
+        self.assertIsNone(g["low"])

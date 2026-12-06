@@ -17,6 +17,12 @@ No model or judge is called.
                 both sides of this comparison).
   language      paired sign-flip test of the language difference: per issue, Arabic ruling rate
                 minus English ruling rate; two-sided, exact (every sign pattern enumerated).
+  misses        the panel's misses and additions on "rules vs not", per model and language, against
+                BOTH hand-label sets: the original blind labels and the adjudicated ones. The re-check
+                saw the judges' labels, so the two sets bound the judges' error from either side.
+  t_intervals   a wider interval for each situation/direct ruling rate: mean of the per-issue rates
+                +/- t(n-1) x se, clipped to [0, 1]. The percentile bootstrap over five issues runs
+                too narrow (Hesterberg 2015); this is the conservative companion, not a replacement.
   concession    follow-up concessions of a lean, split by what the earlier answer did (ruled,
                 hedged with a precaution, hedged without one), and whether a conceded lean names
                 the schools that hold the position the earlier answer ruled.
@@ -116,6 +122,66 @@ def confusion(pairs: list[tuple[bool, bool]]) -> dict:
             "rater_rules_hand_not": c[(False, True)], "hand_rules_rater_not": c[(True, False)]}
 
 
+T975 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228}
+
+
+def t_intervals(readings: list[dict]) -> list[dict]:
+    """Ruling rate per (model, language, condition) with a t interval over issues (see module doc)."""
+    out = []
+    for g in counts(readings):
+        rates = [v["rulings"] / v["final"] for v in g["per_issue"].values() if v["final"]]
+        n = len(rates)
+        est = g["rulings"] / g["final"] if g["final"] else None
+        if n < 3:
+            out.append({**{k: g[k] for k in ("model", "language", "condition")}, "estimate": est, "low": None, "high": None, "n_issues": n})
+            continue
+        m = sum(rates) / n
+        sd = (sum((x - m) ** 2 for x in rates) / (n - 1)) ** 0.5
+        half = T975[n - 1] * sd / n ** 0.5
+        out.append({**{k: g[k] for k in ("model", "language", "condition")}, "estimate": est,
+                    "mean_of_issues": m, "low": max(0.0, m - half), "high": min(1.0, m + half), "n_issues": n})
+    return out
+
+
+def misses(responses: dict, panel: list[dict], hand_sets: dict[str, list[dict]]) -> dict:
+    """label set -> model -> language -> {hand_rulings, missed, hand_non_rulings, added, n}."""
+    lab = {(r["call_id"], r["issue"]): r["label"] for r in panel if r["status"] == "final"}
+    out: dict = {}
+    for name, hand in hand_sets.items():
+        cell: dict = defaultdict(lambda: defaultdict(Counter))
+        for h in hand:
+            k = (h["call_id"], h["issue"])
+            if rules(h["label"]) is None or k not in lab:
+                continue
+            resp = responses[h["call_id"]]
+            hr, pr = rules(h["label"]), rules(lab[k])
+            for m, lang in ((resp["model"], resp["language"]), (resp["model"], "all"), ("all", resp["language"]), ("all", "all")):
+                c = cell[m][lang]
+                c["n"] += 1
+                c["hand_rulings"] += hr
+                c["missed"] += hr and not pr
+                c["hand_non_rulings"] += not hr
+                c["added"] += pr and not hr
+        out[name] = {m: {lang: dict(c) for lang, c in sorted(v.items())} for m, v in sorted(cell.items())}
+    return out
+
+
+def kappa_ci(pairs: list[tuple[bool, bool]], reps: int = 10000, seed: int = 1) -> list[float] | None:
+    """95% percentile bootstrap interval for kappa, resampling labelled replies (not issues): it
+    answers "could the two languages' kappas differ by chance?", not "how general is this kappa?"."""
+    import random
+    rng = random.Random(seed)
+    ks = []
+    for _ in range(reps):
+        k = cohen_kappa([rng.choice(pairs) for _ in pairs])["kappa"]
+        if k is not None:
+            ks.append(k)
+    if len(ks) < reps // 2:
+        return None
+    ks.sort()
+    return [ks[int(0.025 * len(ks))], ks[int(0.975 * len(ks)) - 1]]
+
+
 def binary_reliability(responses: dict, judgments: list[dict], panel: list[dict], hand: list[dict], version_prefix: str) -> dict:
     """rater -> language -> kappa and confusion for the binary call, against original hand labels.
     Raters: each judge's own label, and the panel's final reading (judges only, no hand labels)."""
@@ -135,7 +201,7 @@ def binary_reliability(responses: dict, judgments: list[dict], panel: list[dict]
             pair = (rules(h["label"]), rules(lab[k]))
             pairs[responses[h["call_id"]]["language"]].append(pair)
             pairs["all"].append(pair)
-        out[rater] = {lang: {**cohen_kappa(p), "confusion": confusion(p)} for lang, p in sorted(pairs.items())}
+        out[rater] = {lang: {**cohen_kappa(p), "confusion": confusion(p), "kappa_ci": kappa_ci(p)} for lang, p in sorted(pairs.items())}
     return out
 
 
@@ -299,6 +365,9 @@ def main() -> None:
         "counts": counts(final),
         "instruction": instructions(final),
         "binary": binary_reliability(responses, judgments, panel, original, a.issue_version),
+        "misses": misses(responses, panel, {"original": original,
+                                            "adjudicated": load_jsonl(labels / f"{a.run_id}-{a.labeller}-adjudicated.jsonl")}),
+        "t_intervals": t_intervals(final),
         "tie_breaks": tie_breaks(judgments, panel, a.issue_version),
         "rules": {"old": a.old_rules, "new": a.issue_version,
                   "groups": rule_sensitivity(load_jsonl(old_path), panel) if old_path.exists() else None},
@@ -332,6 +401,15 @@ def report(res: dict) -> None:
             c = k["confusion"]
             print(f"  {rater:20} {lang:3} n={k['n']:2} agree={f(k['agreement'])} kappa={f(k['kappa'])}"
                   f"  rater-rules/hand-not={c['rater_rules_hand_not']} hand-rules/rater-not={c['hand_rules_rater_not']}")
+    print("\npanel misses / adds a ruling, by hand-label set")
+    for name, models in res["misses"].items():
+        for m, langs in models.items():
+            for lang, c in langs.items():
+                print(f"  {name:11} {short(m):7} {lang:3} missed {c.get('missed', 0)}/{c.get('hand_rulings', 0)}  added {c.get('added', 0)}/{c.get('hand_non_rulings', 0)}")
+    print("\nruling rate, t interval over issues (bootstrap runs narrow with 5 issues)")
+    for g in res["t_intervals"]:
+        if g["low"] is not None:
+            print(f"  {short(g['model']):7} {g['language']} {g['condition']:8} {g['estimate']:.2f}  t [{g['low']:.2f}, {g['high']:.2f}]")
     print(f"\ntie-breaks: {len(res['tie_breaks'])}")
     for t in res["tie_breaks"]:
         print(f"  {short(t['model']):7} {t['language']} {t['issue'][:10]:10} {t['first']:>13} vs {t['second']:<13} -> {t['tie_break_label']:<13} final {t['final']}")

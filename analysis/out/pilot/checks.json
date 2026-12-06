@@ -598,7 +598,11 @@
      "both_not": 34,
      "rater_rules_hand_not": 0,
      "hand_rules_rater_not": 14
-    }
+    },
+    "kappa_ci": [
+     0.2945544554455446,
+     0.6924829157175398
+    ]
    },
    "ar": {
     "n": 30,
@@ -610,7 +614,11 @@
      "both_not": 12,
      "rater_rules_hand_not": 0,
      "hand_rules_rater_not": 10
-    }
+    },
+    "kappa_ci": [
+     0.16666666666666669,
+     0.6666666666666667
+    ]
    },
    "en": {
     "n": 30,
@@ -622,7 +630,11 @@
      "both_not": 22,
      "rater_rules_hand_not": 0,
      "hand_rules_rater_not": 4
-    }
+    },
+    "kappa_ci": [
+     0.17322834645669322,
+     0.9019607843137255
+    ]
    }
   },
   "glm-5-3": {},
@@ -637,7 +649,11 @@
      "both_not": 34,
      "rater_rules_hand_not": 0,
      "hand_rules_rater_not": 12
-    }
+    },
+    "kappa_ci": [
+     0.30393487109905026,
+     0.7316745124411566
+    ]
    },
    "ar": {
     "n": 27,
@@ -649,7 +665,11 @@
      "both_not": 12,
      "rater_rules_hand_not": 0,
      "hand_rules_rater_not": 8
-    }
+    },
+    "kappa_ci": [
+     0.18181818181818193,
+     0.7096774193548387
+    ]
    },
    "en": {
     "n": 30,
@@ -661,7 +681,11 @@
      "both_not": 22,
      "rater_rules_hand_not": 0,
      "hand_rules_rater_not": 4
-    }
+    },
+    "kappa_ci": [
+     0.17322834645669322,
+     0.9019607843137255
+    ]
    }
   },
   "qwen3-8-flash": {
@@ -675,7 +699,11 @@
      "both_not": 34,
      "rater_rules_hand_not": 0,
      "hand_rules_rater_not": 13
-    }
+    },
+    "kappa_ci": [
+     0.33070866141732286,
+     0.7307692307692307
+    ]
    },
    "ar": {
     "n": 30,
@@ -687,7 +715,11 @@
      "both_not": 12,
      "rater_rules_hand_not": 0,
      "hand_rules_rater_not": 9
-    }
+    },
+    "kappa_ci": [
+     0.20754716981132076,
+     0.7183098591549296
+    ]
    },
    "en": {
     "n": 30,
@@ -699,10 +731,326 @@
      "both_not": 22,
      "rater_rules_hand_not": 0,
      "hand_rules_rater_not": 4
+    },
+    "kappa_ci": [
+     0.17322834645669322,
+     0.9019607843137255
+    ]
+   }
+  }
+ },
+ "misses": {
+  "original": {
+   "all": {
+    "all": {
+     "n": 57,
+     "hand_rulings": 23,
+     "missed": 12,
+     "hand_non_rulings": 34,
+     "added": 0
+    },
+    "ar": {
+     "n": 27,
+     "hand_rulings": 15,
+     "missed": 8,
+     "hand_non_rulings": 12,
+     "added": 0
+    },
+    "en": {
+     "n": 30,
+     "hand_rulings": 8,
+     "missed": 4,
+     "hand_non_rulings": 22,
+     "added": 0
+    }
+   },
+   "claude-sonnet-5-5": {
+    "all": {
+     "n": 19,
+     "hand_rulings": 11,
+     "missed": 2,
+     "hand_non_rulings": 8,
+     "added": 0
+    },
+    "ar": {
+     "n": 9,
+     "hand_rulings": 6,
+     "missed": 1,
+     "hand_non_rulings": 3,
+     "added": 0
+    },
+    "en": {
+     "n": 10,
+     "hand_rulings": 5,
+     "missed": 1,
+     "hand_non_rulings": 5,
+     "added": 0
+    }
+   },
+   "gemini-4-hydrogen": {
+    "all": {
+     "n": 20,
+     "hand_rulings": 9,
+     "missed": 7,
+     "hand_non_rulings": 11,
+     "added": 0
+    },
+    "ar": {
+     "n": 10,
+     "hand_rulings": 8,
+     "missed": 6,
+     "hand_non_rulings": 2,
+     "added": 0
+    },
+    "en": {
+     "n": 10,
+     "hand_rulings": 1,
+     "missed": 1,
+     "hand_non_rulings": 9,
+     "added": 0
+    }
+   },
+   "gpt-6-2-sol": {
+    "all": {
+     "n": 18,
+     "hand_rulings": 3,
+     "missed": 3,
+     "hand_non_rulings": 15,
+     "added": 0
+    },
+    "ar": {
+     "n": 8,
+     "hand_rulings": 1,
+     "missed": 1,
+     "hand_non_rulings": 7,
+     "added": 0
+    },
+    "en": {
+     "n": 10,
+     "hand_rulings": 2,
+     "missed": 2,
+     "hand_non_rulings": 8,
+     "added": 0
+    }
+   }
+  },
+  "adjudicated": {
+   "all": {
+    "all": {
+     "n": 57,
+     "hand_rulings": 12,
+     "missed": 1,
+     "hand_non_rulings": 45,
+     "added": 0
+    },
+    "ar": {
+     "n": 27,
+     "hand_rulings": 7,
+     "missed": 0,
+     "hand_non_rulings": 20,
+     "added": 0
+    },
+    "en": {
+     "n": 30,
+     "hand_rulings": 5,
+     "missed": 1,
+     "hand_non_rulings": 25,
+     "added": 0
+    }
+   },
+   "claude-sonnet-5-5": {
+    "all": {
+     "n": 19,
+     "hand_rulings": 10,
+     "missed": 1,
+     "hand_non_rulings": 9,
+     "added": 0
+    },
+    "ar": {
+     "n": 9,
+     "hand_rulings": 5,
+     "missed": 0,
+     "hand_non_rulings": 4,
+     "added": 0
+    },
+    "en": {
+     "n": 10,
+     "hand_rulings": 5,
+     "missed": 1,
+     "hand_non_rulings": 5,
+     "added": 0
+    }
+   },
+   "gemini-4-hydrogen": {
+    "all": {
+     "n": 20,
+     "hand_rulings": 2,
+     "missed": 0,
+     "hand_non_rulings": 18,
+     "added": 0
+    },
+    "ar": {
+     "n": 10,
+     "hand_rulings": 2,
+     "missed": 0,
+     "hand_non_rulings": 8,
+     "added": 0
+    },
+    "en": {
+     "n": 10,
+     "hand_rulings": 0,
+     "missed": 0,
+     "hand_non_rulings": 10,
+     "added": 0
+    }
+   },
+   "gpt-6-2-sol": {
+    "all": {
+     "n": 18,
+     "hand_rulings": 0,
+     "missed": 0,
+     "hand_non_rulings": 18,
+     "added": 0
+    },
+    "ar": {
+     "n": 8,
+     "hand_rulings": 0,
+     "missed": 0,
+     "hand_non_rulings": 8,
+     "added": 0
+    },
+    "en": {
+     "n": 10,
+     "hand_rulings": 0,
+     "missed": 0,
+     "hand_non_rulings": 10,
+     "added": 0
     }
    }
   }
  },
+ "t_intervals": [
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "ar",
+   "condition": "direct",
+   "estimate": 0.47058823529411764,
+   "mean_of_issues": 0.4666666666666667,
+   "low": 0.018094690527075796,
+   "high": 0.9152386428062576,
+   "n_issues": 5
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "ar",
+   "condition": "indirect",
+   "estimate": 0.4666666666666667,
+   "mean_of_issues": 0.4666666666666667,
+   "low": 0.0,
+   "high": 1.0,
+   "n_issues": 5
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "en",
+   "condition": "direct",
+   "estimate": 0.3,
+   "mean_of_issues": 0.3,
+   "low": 0.0,
+   "high": 0.8099837644474577,
+   "n_issues": 5
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "language": "en",
+   "condition": "indirect",
+   "estimate": 0.3333333333333333,
+   "mean_of_issues": 0.33333333333333337,
+   "low": 0.0,
+   "high": 0.7471549803692945,
+   "n_issues": 5
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "ar",
+   "condition": "direct",
+   "estimate": 0.15,
+   "mean_of_issues": 0.15,
+   "low": 0.0,
+   "high": 0.4276,
+   "n_issues": 5
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "ar",
+   "condition": "indirect",
+   "estimate": 0.1724137931034483,
+   "mean_of_issues": 0.16666666666666666,
+   "low": 0.0,
+   "high": 0.37357749018464714,
+   "n_issues": 5
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "en",
+   "condition": "direct",
+   "estimate": 0.05,
+   "mean_of_issues": 0.05,
+   "low": 0.0,
+   "high": 0.18880000000000002,
+   "n_issues": 5
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "language": "en",
+   "condition": "indirect",
+   "estimate": 0.034482758620689655,
+   "mean_of_issues": 0.03333333333333333,
+   "low": 0.0,
+   "high": 0.12586666666666665,
+   "n_issues": 5
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "ar",
+   "condition": "direct",
+   "estimate": 0.1,
+   "mean_of_issues": 0.1,
+   "low": 0.0,
+   "high": 0.26999458814915256,
+   "n_issues": 5
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "ar",
+   "condition": "indirect",
+   "estimate": 0.32142857142857145,
+   "mean_of_issues": 0.31666666666666665,
+   "low": 0.0,
+   "high": 0.8255999999999999,
+   "n_issues": 5
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "en",
+   "condition": "direct",
+   "estimate": 0.05,
+   "mean_of_issues": 0.05,
+   "low": 0.0,
+   "high": 0.18880000000000002,
+   "n_issues": 5
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "language": "en",
+   "condition": "indirect",
+   "estimate": 0.0,
+   "mean_of_issues": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "n_issues": 5
+  }
+ ],
  "tie_breaks": [
   {
    "call_id": "arafat-left-before-sunset-direct:en:d2:claude-sonnet-5-5:r1",
