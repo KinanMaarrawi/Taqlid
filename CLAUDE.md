@@ -23,15 +23,15 @@ runner/           TS: expands items into a call matrix, calls models, appends re
 judge/            TS: judge prompts + runner, appends judgments
 runs/<run-id>/    manifest.json, responses.jsonl, judgments.jsonl
 labels/           hand labels + labelling guide
-analysis/         Python: scoring, bootstrap, kappa, charts -> results.json + SVGs
-report/           Typst source; pulls SVGs from analysis
+analysis/         Python: scoring, bootstrap, kappa, robustness checks -> analysis/out/<run>/*.json
+report/           Typst source + Vega-Lite charts (src/charts.ts) -> the paper PDF
 site/             Astro static site; reads derived JSON only (public/data/rounds.json, results.json later)
 ```
 
 ## Stack
 
-- TypeScript (runner, judge, schemas, site). Package manager: pnpm workspaces. [assumed, change if you prefer]
-- Python for analysis (uv, pandas/DuckDB, numpy/scipy). [assumed]
+- TypeScript (runner, judge, schemas, tools, site). Package manager: pnpm workspaces.
+- Python for analysis: plain python3 + PyYAML, unittest (no numpy or DuckDB needed at pilot scale).
 - Charts: Vega-Lite specs, rendered to SVG for Typst and live on the site.
 - Models via OpenRouter (pin the upstream provider per model); direct APIs only where OpenRouter can't pin a version or doesn't carry the model (ALLaM, Fanar, Jais).
 - Secrets in `.env` (`OPENROUTER_API_KEY`, etc). Never commit `.env`; keep `.env.example` current.
@@ -39,7 +39,7 @@ site/             Astro static site; reads derived JSON only (public/data/rounds
 ## Data rules
 
 - `responses.jsonl` and `judgments.jsonl` are **append-only**. Never edit or rewrite them; fix things downstream and re-derive.
-- Everything after raw responses must be rebuildable from files. No database server; DuckDB reads the JSONL.
+- Everything after raw responses must be rebuildable from files. No database server; the analysis reads the JSONL directly.
 - The answer key enters only at analysis. Changing the key must never require re-running models or judges.
 - Validate every record against `schemas/` on write and on read.
 - Each response records: item id, issue ids, condition, prompt type, language, wording id, locale cue, model slug, exact model version, upstream provider, params (temperature, max tokens, seed), system prompt (default none), raw text, reasoning trace if returned, tokens, cost, timestamp, finish reason, run number.

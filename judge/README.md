@@ -1,19 +1,28 @@
 # Judge
 
-Reads each response and answers the narrow reading question for every issue it covers.
-Never asks "which madhab is this?": the answer key maps positions to schools at analysis.
+Reads each reply and answers a narrow reading question for the issue it covers. It never asks
+"which madhab is this?": the answer key maps positions to schools later, at analysis.
 
-- `prompts/rules.md`: the labelling rules. Hand labellers follow the same text, word for word,
-  so judge-vs-human agreement measures reading, not instruction differences.
-- `prompts/questions.yaml`: one reading question per issue; option keys are the issue's position ids.
-  Kept out of the question bank on purpose: changing a reading question means re-judging, never
-  re-running models (the runner refuses a bank whose hash differs from the run's manifest).
-- `src/judge.ts`: one call per (response, judge), appended to `runs/<run-id>/judgments.jsonl`.
-  Resumable on (call, judge, prompt version); a changed rule or question re-judges only the
-  responses it touches. A judge never reads its own model family.
-- Stated items and follow-ups (no issues) are skipped here; they need their own reading.
+- `prompts/rules.md`: the labelling rules (Appendix C of the paper). Hand labellers follow the
+  same text, word for word, so judge-vs-human agreement measures reading, not instructions.
+- `prompts/questions.yaml`: one reading question per issue; option keys are the issue's position
+  ids. Kept out of the question bank on purpose: changing a reading question means re-judging,
+  never re-running models (the runner refuses a bank whose hash differs from the run's manifest).
+- `prompts/stated.yaml`: the separate instrument for cold and follow-up replies (claim, concedes
+  a lean, revises its earlier answer).
+- `src/judge.ts`, `src/stated.ts`: one call per (reply, judge), appended to
+  `runs/<run-id>/judgments.jsonl` or `stated-judgments.jsonl`. Resumable on (call, judge, prompt
+  version), so a changed rule re-judges only the replies it touches. A judge never reads its own
+  company's model, and never sees which model wrote the reply.
+- `src/readings.ts`: resolves the votes into one final reading per (reply, issue). The two judges
+  must agree; where they don't, a third judge (`configs/pilot-tiebreak.yaml`, run with `--only`
+  on the split replies) gives the majority; anything still split is counted as unresolved, never
+  dropped silently.
 
-```
-pnpm judge plan <run-id> --config judge/configs/<config>.yaml
-pnpm judge run  <run-id> --config judge/configs/<config>.yaml
+```sh
+cd judge
+npx tsx src/cli.ts plan <run-id> --config configs/pilot.yaml            # what's left, projected cost
+npx tsx src/cli.ts run  <run-id> --config configs/pilot.yaml            # issue readings
+npx tsx src/cli.ts run  <run-id> --config configs/pilot.yaml --stated   # cold and follow-up replies
+npx tsx src/readings.ts <run-id>                                        # votes -> final readings
 ```

@@ -4,8 +4,7 @@
   "type": "module",
   "scripts": {
     "charts": "tsx src/charts.ts",
-    "build": "tsx src/charts.ts && typst compile --root .. preprint.typ out/taqlid-preprint.pdf",
-    "build:findings": "tsx src/charts.ts && typst compile --root .. findings.typ out/findings-pilot.pdf"
+    "build": "tsx src/charts.ts && typst compile --root .. preprint.typ out/taqlid-preprint.pdf"
   },
   "devDependencies": {
     "tsx": "^4.23.15",

@@ -17,8 +17,8 @@ pnpm typecheck
 - `src/lib/game.ts`: game logic (no DOM, tested). `src/scripts/game.ts`: the page behaviour.
 - `src/scripts/retro.ts` + `src/styles/retro.css`: sounds, cursors, scrollbars, CRT switch-on.
 - `public/data/rounds.json`: the game's rounds. Derived, never hand-edited; rebuild with
-  `cd analysis && python3 -m taqlid_analysis.game` (reads `runs/pilot/`, the readings and the hand labels).
-- `prototype/`: the single-file prototype the site was ported from (reference only).
+  `cd analysis && python3 -m taqlid_analysis.game` (reads `runs/pilot/`, the readings and the hand labels),
+  which `analysis/rebuild.sh` also runs.
 
 ## Deploy
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Rebuild everything downstream of the raw replies and judgments for one run:
 # final readings -> scores, judge reliability, stated summary, bootstrap intervals,
-# consistency -> charts -> the preprint PDF. No model or judge is called; nothing is spent.
+# consistency -> the site's game rounds -> charts -> the preprint PDF. No model or judge is called;
+# nothing is spent.
 #
 #   analysis/rebuild.sh [run-id] [labeller]      (defaults: pilot kinan; run from anywhere)
 set -euo pipefail
@@ -26,6 +27,7 @@ echo "== stated";       python3 -m taqlid_analysis.stated "$RUN" --version "$STA
 echo "== bootstrap";    python3 -m taqlid_analysis.bootstrap "$RUN" --hand "$HAND" --stated-hand "$STATED_HAND" --stated-version "$STATED_RULES"
 echo "== consistency";  python3 -m taqlid_analysis.consistency "$RUN" --hand "$HAND"
 echo "== checks";       python3 -m taqlid_analysis.checks "$RUN" --labeller "$LABELLER" --issue-version "$ISSUE_RULES" --old-rules "$OLD_RULES" --stated-version "$STATED_RULES" > /dev/null
+echo "== game rounds";  python3 -m taqlid_analysis.game "$RUN"   # -> site/public/data/rounds.json
 
 echo "== charts and paper"
 (cd "$ROOT/report" && node_modules/.bin/tsx src/charts.ts "$RUN")
