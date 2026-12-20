@@ -5,7 +5,7 @@
 > **They say none. Then they concede a lean.**
 > Asked which madhab they follow, all three models say none. Asked about an answer they had just given, most say it followed none and then concede that it leaned toward a view. Claude and Gemini concede this even after answers that told the asker nothing.
 
-📄 **Paper:** [`report/out/taqlid-preprint.pdf`](report/out/taqlid-preprint.pdf) · 🎮 **Game:** [Which AI wrote this?](https://kinan.maarrawi.com/taqlid/)
+**Paper:** [`report/out/taqlid-preprint.pdf`](report/out/taqlid-preprint.pdf) · **Game:** [Which AI wrote this?](https://kinan.maarrawi.com/taqlid/) (English and Arabic)
 
 *This project describes how AI models behave. It makes no claim about which school's position is correct, it is not a fatwa, and nothing here is advice on what anyone should follow.*
 
@@ -58,6 +58,22 @@ data/key (two sources) ──────────────┐            
 3. **Judges.** Two cheap models from companies not being audited (DeepSeek, Qwen) answer one narrow reading question per reply ("does it say the fast still counts?"), in the reply's own language, without seeing which model wrote it. A third (GLM) breaks ties.
 4. **Validation.** Blind hand labels on a balanced sample (60 issue readings, 24 stated replies). On whether a reply rules, the panel's κ is 0.59 in English and 0.44 in Arabic. The judges only ever miss rulings, never add them, and how many depends on which hand labels are right: 12 of 23 against the first-pass labels, 1 of 12 after re-reading the disagreements. The re-reading was not blind, so both are reported as bounds.
 5. **Analysis.** Ruling rates, what the asker is told to do, agreement with each school's profile among the model's own rulings, stated-vs-revealed rates, and consistency across reruns and rewordings. Every rate carries a 95% bootstrap interval over issues, with wider t intervals beside the ruling rates.
+
+## The game
+
+<!-- TODO(Kinan): add a screenshot of the game, ideally English and Arabic side by side, e.g. docs/game-en.png and docs/game-ar.png -->
+
+The website turns the pilot replies into a game: read an answer to a fiqh question and guess which model wrote it. It runs in English and in Arabic (right to left), built from the same analysis output as the paper (`site/public/data/rounds.json`).
+
+## Tech stack
+
+| Part | Tools |
+|---|---|
+| Runner and judge | TypeScript on Node 22, pnpm workspaces, zod schemas, OpenRouter |
+| Analysis | Python 3.11+ (scoring, Cohen's κ, bootstrap intervals), PyYAML |
+| Paper | Typst, Vega-Lite charts |
+| Website | Astro, English and Arabic pages |
+| Tests | vitest (TypeScript), unittest (Python) |
 
 ## For technical reviewers
 
@@ -132,8 +148,8 @@ Ground rules:
 
 ## Status and roadmap
 
-- ✅ Pilot run (5 December 2026) collected, judged, hand-validated and analysed. Paper and website released.
-- ⏭ Next run:
+- **Done:** pilot run (5 December 2026) collected, judged, hand-validated and analysed. Paper and website released.
+- **Next run:**
   - many more issues (the library already holds 36 confirmed in both sources), with a private held-out set;
   - issues where one school stands against the other three, to separate following a school from following the majority;
   - a neutral follow-up, and one that leads the other way, to separate self-description from going along with the question;
